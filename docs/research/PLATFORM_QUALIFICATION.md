@@ -25,7 +25,7 @@ StationAPI transitively requires exact UnsafeEvents `e31096e`, TypeTools `0.8.3`
 
 ## Build evidence
 
-With `JAVA_HOME` set only for the process to the absolute Temurin 17 path and `GRADLE_USER_HOME` inside workspace `_downloads`, `gradlew.bat clean check build` completed 10 tasks successfully. The minimal remapped artifact was 4,769 bytes with SHA-256 `C6F375ED97048EAADFD75A351CE2A787C94144DA1345D008CA6D5C08B91BEF67`. It contains only metadata, empty Mixin configuration, three entrypoint classes, and the audit-pending license notice.
+With `JAVA_HOME` set only for the process to the absolute Temurin 17 path and `GRADLE_USER_HOME` inside workspace `_downloads`, `gradlew.bat clean check build` completed 10 tasks successfully. The final minimal remapped artifact was 4,765 bytes with SHA-256 `DDFCF9E0D970B292D18D7F8592CEA6FCAAE85E03EB873A644CCFAE8C3AF2EA0F`. It contains only metadata with exact dependency predicates, empty Mixin configuration, three entrypoint classes, and the audit-pending license notice.
 
 ## Rejected alternatives and conflicts
 
