@@ -1,137 +1,121 @@
-# Handoff & Status Report — Better Beta Foundation Qualification
+# Handoff Status
 
-This report summarizes the foundation qualification, environment status, reference auditing, and commits prepared during this execution.
+## Metadata
+- Data: 2026-07-16
+- Agente: Antigravity
+- Workspace: %USERPROFILE%\Software\minecraft_modding
+- Objetivo: Criar uma memória operacional persistente, concisa e versionável, resistente a compactações e trocas de agente, sem armazenar chain of thought ou material sensível.
 
----
+## Estado inicial
+- Repositório do Harvester com build qualificado e sem gameplay, mas com modificação unstaged em `.gitignore`.
+- Repositório `better-beta-program` com modificação unstaged em `.gitignore` e arquivos untracked de operações e worklog.
 
-## 1. Estado Geral
+## Trabalho realizado
+1. **Verificação de build a partir do HEAD**: Reexecutado `./gradlew.bat clean check build` com Java 17 Temurin a partir do HEAD commitado no Harvester. O build passou com sucesso em 12s, produzindo o JAR idêntico com SHA-256 `3BEB4629B0EB44FA888CC572C1D96DCBC9A67719AEE40673CA05AB216C846F67`.
+2. **Cálculo de SHA-256 de Backups**: Calculados e registrados os hashes de todos os arquivos sob `_legacy\harvester-backups\`.
+3. **Memória Persistente**: Criados os arquivos `PROJECT_MEMORY.md`, `.local\README.md` (e exclusão no `.gitignore`), `MEMORY_POLICY.md`, `OPEN_QUESTIONS.md`, `NEXT_ACTIONS.md`, `CURRENT_STATE.md` e a primeira entrada do `worklog/`.
+4. **Comits Locais**: Comitadas as alterações de `.gitignore` no Harvester e as atualizações de memória persistente no `better-beta-program` em commits isolados.
+5. **Recriação do Bundle**: Recreado e verificado `harvester-full.bundle` para conter o histórico atualizado de commits.
 
-- **Data**: 2026-07-16
-- **Agente**: Antigravity
-- **Workspace**: `%USERPROFILE%\Software\minecraft_modding`
-- **Objetivo**: Concluir com segurança a fundação iniciada pelo agente anterior, validando a compatibilidade do Gradle Wrapper, qualificando o registro de referências, estabelecendo a documentação do ambiente e separando as alterações em commits limpos e independentes.
-- **Resultado**: **Build foundation qualified. Runtime qualification pending.** A base de compilação da plataforma foi qualificada de forma reproduzível. Commits locais e limpos foram criados separadamente para cada repositório e contexto, e a integridade da árvore de trabalho pré-commit foi preservada em arquivos de patch.
+## Comandos relevantes
+```powershell
+$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"
+.\gradlew.bat clean check build
+git bundle create harvester-full.bundle --all
+git bundle verify harvester-full.bundle
+```
 
----
+## Arquivos criados
+- `PROJECT_MEMORY.md` (no workspace root)
+- `.local\README.md` (no workspace root)
+- `better-beta-program\docs\operations\CURRENT_STATE.md`
+- `better-beta-program\docs\operations\MEMORY_POLICY.md`
+- `better-beta-program\docs\operations\NEXT_ACTIONS.md`
+- `better-beta-program\docs\operations\OPEN_QUESTIONS.md`
+- `better-beta-program\docs\worklog\2026-07-16-foundation-qualification.md`
 
-## 2. Comandos Executados
+## Arquivos modificados
+- `AGENTS.md` (no workspace root)
+- `minecraft-b1.7.3-harvester\.gitignore`
+- `better-beta-program\.gitignore`
 
-Os seguintes comandos locais e não destrutivos foram executados:
-- **Verificação do Git**:
-  - `git status` e `git status --short` (em ambos os repositórios)
-  - `git diff` e `git diff --check` (no repositório do Harvester)
-  - `git log --oneline --graph --all` (estrutura de lineage)
-  - `git ls-files "*.jar"` e `git ls-files "*.class"`
-- **Validação de Bundles**:
-  - `git bundle verify` (no bundle legado)
-  - `git bundle create harvester-full.bundle --all`
-  - `git bundle verify harvester-full.bundle`
-- **Validação do Gradle**:
-  - `$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"; .\gradlew.bat --version`
-  - `$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"; .\gradlew.bat clean check build`
-- **Preservação de Árvores de Trabalho**:
-  - `git diff --binary > harvester-precommit-working-tree.patch`
-  - `git diff --cached --binary > harvester-precommit-staged.patch`
+## Arquivos removidos
+Nenhum.
 
----
+## Git
 
-## 3. Estado do Gradle
+### better-beta-program
+- Branch: `main`
+- HEAD: `42726182cfa48a22db222c5d4b50bd55a812fffb`
+- Working tree: Limpa
+- Commits locais:
+  - `ac0050fa7b7cab05ecca8e976c9d5773904290b8` (`docs: qualify reference register and platform dependencies`)
+  - `46632f852f9e6b029f064ac03f6614fb13e9d9ce` (`docs: preserve environment and handoff records`)
+  - `f1c61cd673e4499d63cdca6164f9b8c0678d8a70` (`docs: establish persistent project memory`)
+  - `42726182cfa48a22db222c5d4b50bd55a812fffb` (`docs: record current foundation checkpoint`)
+- Remote: `https://github.com/SFaguiar/better-beta-program.git`
 
-- **Versão**: Gradle `8.12.1`
-- **URL de Distribuição**: `https://services.gradle.org/distributions/gradle-8.12.1-bin.zip`
-- **SHA-256 Esperado**: `8d97a97984f6cbd2b85fe4c60a743440a347544bf18818048e611f5288d46c94`
-- **SHA-256 Verificado**: `8d97a97984f6cbd2b85fe4c60a743440a347544bf18818048e611f5288d46c94` (no wrapper.properties)
-- **Cache Utilizado**: Caches Gradle locais (usou caches offline do Loom e Gradle JDK 17).
-- **Java Utilizado**: Temurin 17.0.19 (Eclipse Adoptium `17.0.19+10`) localizado em `C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot`.
-- **Tarefa Executada**: `clean check build`
-- **Resultado**: `BUILD SUCCESSFUL` em 12s.
-- **Warnings Observados**:
-  - StationAPI emite warnings legados `Shift.BY` durante a inicialização (ruído esperado do Mixin).
-  - O runtime relata que o SLF4J 2 API não possui um provedor; as dependências do mod foram atualizadas para usar diretamente o backend do Log4j (`log4j-api` e `log4j-core` 2.17.2) resolvendo qualquer deslinhamento com o Loader 0.18.4.
-- **Relatório de Problemas**: `%USERPROFILE%\Software\minecraft_modding\minecraft-b1.7.3-harvester\build\reports\problems\problems-report.html`
-- **Relatório de Testes**: `%USERPROFILE%\Software\minecraft_modding\minecraft-b1.7.3-harvester\build\reports\tests\test\index.html`
+### minecraft-b1.7.3-harvester
+- Branch: `port/stationapi-v2`
+- HEAD: `7889f61b3a83bfb19c2882f4a12b050f8ead4611`
+- Working tree: Limpa
+- Commits locais:
+  - `b4c969892ca8c4b73815c96a0385ff48eaeeaeed` (`build: pin loader and align logging dependencies`)
+  - `319c21c6ec36aa9c324e80edec05b200da577029` (`refactor: use the qualified logging facade`)
+  - `465218d0ee68d4d5d2a1e439c5d4af0101030306` (`docs: record qualified foundation evidence`)
+  - `9fa3fd3d5337bd71a9a3b556612e60dfd4b8cb22` (`docs: confirm build executed from committed HEAD`)
+  - `7889f61b3a83bfb19c2882f4a12b050f8ead4611` (`chore: ignore local memory folders and files`)
+- Remote: `https://github.com/SFaguiar/minecraft-b1.7.3-harvester.git`
 
----
+## Build
+- Qualificado e verificado offline com Java 17 Temurin.
+- Tempo de compilação: 12s.
+- Resultado: Sucesso (`BUILD SUCCESSFUL`).
 
-## 4. Inventário de Arquivos e Hashes
+## Testes
+- **Compilação e Verificação Gate**: Passou via Gradle Wrapper.
+- **Runtime no Jogo / MultiMC**: **Pendente**.
 
-### Arquivos de Backup e Diffs (`%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups`)
+## Artefatos e hashes
+- Artefato compilado: `harvester-b1.7.3-2.0.0-alpha.1.jar`
+  - SHA-256: `3BEB4629B0EB44FA888CC572C1D96DCBC9A67719AEE40673CA05AB216C846F67` (4.793 bytes).
 
-| Nome do Arquivo | Descrição | Tamanho (Bytes) | SHA-256 |
-| --- | --- | --- | --- |
-| `harvester-full.bundle` | Git bundle completo contendo todo o histórico commitado do repositório modernizado | 26.027 | `43E60382E3CAD369BDFB977ADF4BF57ED669246EB9AA04FA066EF7E0745394C5` |
-| `harvester-precommit-staged.patch` | Patch das alterações staged antes dos commits (**vazio**) | 0 | `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855` |
-| `harvester-precommit-status.txt` | Saída resumida de `git status --short` da working tree pré-commit | 522 | `6947902608552EB8854725ABAC4AD7DCAF3FBADAAFF70966FDAE484162B2EFCB` |
-| `harvester-precommit-working-tree.patch` | Patch binário contendo as modificações unstaged na árvore de trabalho pré-commit | 13.376 | `1A14E405FB1081AA68961A75C492FD43897E468844AD09B0B3125D2BC7384F76` |
-| `minecraft-b1.7.3-harvester-v1.0.0-2026-07-16.bundle` | Git bundle privado contendo o histórico do mod ModLoader legado | 25.022 | `36229A16C9B430B954FB5934AA474C4AEBAD43689B268C3B8AD223ACF6E4A05A` |
-| `minecraft-b1.7.3-harvester-v1.0.0-2026-07-16.bundle.sha256` | Hash SHA-256 em texto do bundle ModLoader legado | 99 | `2991748BD91745B9CAE70942D5A3E2D4E9AE2D6949703FE8C2BD3E7BDC3EE3B2` |
-| `README.md` | Instruções de contenção do diretório de backups | 759 | `1A02CBB06E243EE611DE58AFA19D3CF5E9E3D9FB40905ABA8D7B5F8EF0858152` |
+## Backups
+Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups` e seus hashes SHA-256:
+- `harvester-full.bundle`: `9E32924F950371C4A96FE97DB8B0A1C6C8B42C6E437B30B47BA344927EE37787` (bundle Git atualizado)
+- `harvester-precommit-staged.patch`: `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855` (patch vazio)
+- `harvester-precommit-status.txt`: `6947902608552EB8854725ABAC4AD7DCAF3FBADAAFF70966FDAE484162B2EFCB`
+- `harvester-precommit-working-tree.patch`: `1A14E405FB1081AA68961A75C492FD43897E468844AD09B0B3125D2BC7384F76`
+- `minecraft-b1.7.3-harvester-v1.0.0-2026-07-16.bundle`: `36229A16C9B430B954FB5934AA474C4AEBAD43689B268C3B8AD223ACF6E4A05A`
+- `minecraft-b1.7.3-harvester-v1.0.0-2026-07-16.bundle.sha256`: `2991748BD91745B9CAE70942D5A3E2D4E9AE2D6949703FE8C2BD3E7BDC3EE3B2`
+- `README.md`: `1A02CBB06E243EE611DE58AFA19D3CF5E9E3D9FB40905ABA8D7B5F8EF0858152`
 
----
+## Evidências
+- O build do Gradle é offline, reprodutivo e gera o mesmo hash em execuções sucessivas.
+- Verificação do Git bundle legado foi efetuada e passou com sucesso.
 
-## 5. Estado dos Repositórios Git
-
-### A. Repositório `minecraft-b1.7.3-harvester`
-- **Branch**: `port/stationapi-v2`
-- **Commit Atual (HEAD)**: `9fa3fd3d5337bd71a9a3b556612e60dfd4b8cb22`
-- **Working Tree**: Limpa
-- **Remotes**: `origin` -> `https://github.com/SFaguiar/minecraft-b1.7.3-harvester.git`
-- **Commits Locais Criados (Não Enviados)**:
-  1. `b4c969892ca8c4b73815c96a0385ff48eaeeaeed` (`build: pin loader and align logging dependencies`)
-  2. `319c21c6ec36aa9c324e80edec05b200da577029` (`refactor: use the qualified logging facade`)
-  3. `465218d0ee68d4d5d2a1e439c5d4af0101030306` (`docs: record qualified foundation evidence`)
-  4. `9fa3fd3d5337bd71a9a3b556612e60dfd4b8cb22` (`docs: confirm build executed from committed HEAD`)
-
-### B. Repositório `better-beta-program`
-- **Branch**: `main`
-- **Commit Atual (HEAD)**: `ac0050fa7b7cab05ecca8e976c9d5773904290b8`
-- **Working Tree**: Limpa
-- **Remotes**: `origin` -> `https://github.com/SFaguiar/better-beta-program.git`
-- **Commits Locais Criados (Não Enviados)**:
-  1. `ac0050fa7b7cab05ecca8e976c9d5773904290b8` (`docs: qualify reference register and platform dependencies`)
-
----
-
-## 6. Resultados de Testes
-
-- **Compilação e Gateway Automatizado**:
-  - Teste: `.\gradlew.bat clean check build` executado diretamente a partir do HEAD commitado (`465218d0ee68d4d5d2a1e439c5d4af0101030306` e atualizado com a evidência de reexecução no HEAD `9fa3fd3`).
-  - Resultado: **Passou**. O build local reproduz exatamente o mesmo hash binário.
-  - Checksum do JAR: `3BEB4629B0EB44FA888CC572C1D96DCBC9A67719AEE40673CA05AB216C846F67`
-  - Tamanho: 4.793 bytes.
-- **Validação de Runtime / Jogo**: **PENDENTE**
-  - O teste no MultiMC e no servidor dedicado em tempo de execução permanece pendente. Todos os entrypoints e carregamento de logs de runtime serão qualificados na próxima fase de testes.
-
----
-
-## 7. Conclusões Classificadas
-
+## Conclusões
 - **PROVEN**: A compilação da base do mod com o Gradle Wrapper 8.12.1 e JDK 17.0.19 é totalmente compatível e reproduzível offline a partir do HEAD commitado.
 - **PROVEN**: A integridade do backup do histórico legado (ModLoader `v1.0.0`) está garantida por meio do bundle privado verificado.
 - **STRONG_INFERENCE**: A substituição do facade SLF4J pelo Log4j impede warnings de inicialização de log em servidores dedicados e clientes.
 - **INCONCLUSIVE**: O carregamento sem falhas dos entrypoints cliente/comum no MultiMC e a compatibilidade profunda com saves permanecem inconclusivos até a execução integrada.
 
----
+## Riscos
+- Risco de conflito de Mixins não detectado em tempo de compilação.
+- Risco de discrepância de log e dependências no runtime do cliente.
 
-## 8. Riscos Restantes
+## Ações humanas pendentes
+- Autenticação de credenciais via `gh auth login`.
+- Execução do checklist do MultiMC para validar o runtime das instâncias de teste.
+- Instalação e teste manual do JAR gerado.
 
-- **Conflito de Mixins**: Embora o arquivo `harvester.mixins.json` esteja vazio, o StationAPI e outros mods em execução conjunta podem gerar colisões de injeção em tempo de execução.
-- **Desalinhamento do Loader**: O build de compilação qualifica o Loader `0.18.4` do Gradle, mas variações secundárias no launcher local do usuário podem resultar em warnings ou incompatibilidade menor.
+## Próxima ação exata
+1. Lançar o MultiMC e realizar a importação do ZIP limpo do Babric na instância `b1.7.3 - Babric Clean`.
+2. Aplicar o override para Java 17 Temurin nas propriedades da instância.
+3. Testar a inicialização básica do jogo limpo.
 
----
-
-## 9. Ações Humanas Pendentes
-
-- **Autenticação**:
-  - Autenticar o GitHub CLI (`gh auth login`) na máquina do usuário para permitir o push dos novos commits locais aos repositórios remotos.
-- **Configuração do MultiMC (Verificação Manual - PENDENTE)**:
-  - Importar o pacote ZIP limpo do Babric para criar instâncias dedicadas.
-  - Aplicar o override do caminho de Java nas propriedades de cada instância selecionando explicitamente a versão do Temurin 17.
-  - Instalar o JAR `harvester-b1.7.3-2.0.0-alpha.1.jar` como Loader mod.
-  - Executar a matriz manual para registrar o primeiro log de inicialização do jogo sem exceções.
-
----
-
-## 10. Próximo Incremento
-
-Iniciar a **Fase de Testes de Runtime**. O operador deve instalar o artefato gerado na instância `b1.7.3 - Harvester Dev Test` no MultiMC, configurar o override de Java para Java 17, lançar o jogo, verificar os logs de console (entrypoints) e criar um mundo descartável para confirmar que a fundação StationAPI carrega de forma limpa antes de iniciar a lógica de gameplay (Stage 0).
+## Proibições para o próximo agente
+- **PROIBIDO** fazer push para repositórios remotos.
+- **PROIBIDO** criar ou publicar releases oficiais.
+- **PROIBIDO** implementar mecânicas de gameplay do Harvester.
+- **PROIBIDO** utilizar Prism Launcher.
