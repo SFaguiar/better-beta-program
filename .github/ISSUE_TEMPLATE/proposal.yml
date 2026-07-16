@@ -1,0 +1,23 @@
+name: Module or program proposal
+description: Propose a bounded change to Better Beta.
+title: "proposal: "
+labels: [proposal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Compatibility, save, client/server, and test impact
+    validations:
+      required: true
