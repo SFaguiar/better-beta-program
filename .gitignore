@@ -20,3 +20,7 @@ mmc-pack.json
 !.env.example
 Thumbs.db
 Desktop.ini
+
+# Local memory folders and files
+.local/
+*.local.md
