@@ -7,11 +7,11 @@
 - Objetivo: Criar uma memória operacional persistente, concisa e versionável, resistente a compactações e trocas de agente, sem armazenar chain of thought ou material sensível.
 
 ## Estado inicial
-- Repositório do Harvester com build qualificado e sem gameplay, mas com modificação unstaged em `.gitignore`.
-- Repositório `better-beta-program` com modificação unstaged em `.gitignore` e arquivos untracked de operações e worklog.
+- Repositório do Harvester com build qualificado e sem gameplay, no HEAD `465218d`.
+- Repositório `better-beta-program` no HEAD `ac0050f`.
 
 ## Trabalho realizado
-1. **Verificação de build a partir do HEAD**: Reexecutado `./gradlew.bat clean check build` com Java 17 Temurin a partir do HEAD commitado no Harvester. O build passou com sucesso em 12s, produzindo o JAR idêntico com SHA-256 `3BEB4629B0EB44FA888CC572C1D96DCBC9A67719AEE40673CA05AB216C846F67`.
+1. **Verificação de build a partir do HEAD**: Reexecutado `./gradlew.bat clean check build` com Java 17 Temurin a partir do HEAD commitado no Harvester (`7889f61`). O build passou com sucesso em 14s, produzindo o JAR idêntico com SHA-256 `3BEB4629B0EB44FA888CC572C1D96DCBC9A67719AEE40673CA05AB216C846F67`.
 2. **Cálculo de SHA-256 de Backups**: Calculados e registrados os hashes de todos os arquivos sob `_legacy\harvester-backups\`.
 3. **Memória Persistente**: Criados os arquivos `PROJECT_MEMORY.md`, `.local\README.md` (e exclusão no `.gitignore`), `MEMORY_POLICY.md`, `OPEN_QUESTIONS.md`, `NEXT_ACTIONS.md`, `CURRENT_STATE.md` e a primeira entrada do `worklog/`.
 4. **Comits Locais**: Comitadas as alterações de `.gitignore` no Harvester e as atualizações de memória persistente no `better-beta-program` em commits isolados.
@@ -33,6 +33,9 @@ git bundle verify harvester-full.bundle
 - `better-beta-program\docs\operations\NEXT_ACTIONS.md`
 - `better-beta-program\docs\operations\OPEN_QUESTIONS.md`
 - `better-beta-program\docs\worklog\2026-07-16-foundation-qualification.md`
+- `better-beta-program\workspace-template\AGENTS.md`
+- `better-beta-program\workspace-template\PROJECT_MEMORY.md`
+- `better-beta-program\workspace-template\.local\README.md`
 
 ## Arquivos modificados
 - `AGENTS.md` (no workspace root)
@@ -46,13 +49,13 @@ Nenhum.
 
 ### better-beta-program
 - Branch: `main`
-- HEAD: `42726182cfa48a22db222c5d4b50bd55a812fffb`
+- HEAD: `5a579e1cc2ff708661839d1eca3c5c03d02c6d62` (será atualizado no commit final)
 - Working tree: Limpa
 - Commits locais:
   - `ac0050fa7b7cab05ecca8e976c9d5773904290b8` (`docs: qualify reference register and platform dependencies`)
   - `46632f852f9e6b029f064ac03f6614fb13e9d9ce` (`docs: preserve environment and handoff records`)
   - `f1c61cd673e4499d63cdca6164f9b8c0678d8a70` (`docs: establish persistent project memory`)
-  - `42726182cfa48a22db222c5d4b50bd55a812fffb` (`docs: record current foundation checkpoint`)
+  - `5a579e1cc2ff708661839d1eca3c5c03d02c6d62` (`docs: record current foundation checkpoint`)
 - Remote: `https://github.com/SFaguiar/better-beta-program.git`
 
 ### minecraft-b1.7.3-harvester
@@ -68,8 +71,8 @@ Nenhum.
 - Remote: `https://github.com/SFaguiar/minecraft-b1.7.3-harvester.git`
 
 ## Build
-- Qualificado e verificado offline com Java 17 Temurin.
-- Tempo de compilação: 12s.
+- Qualificado e verificado offline com Java 17 Temurin no commit HEAD `7889f61`.
+- Tempo de compilação: 14s.
 - Resultado: Sucesso (`BUILD SUCCESSFUL`).
 
 ## Testes
@@ -95,7 +98,7 @@ Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups`
 - Verificação do Git bundle legado foi efetuada e passou com sucesso.
 
 ## Conclusões
-- **PROVEN**: A compilação da base do mod com o Gradle Wrapper 8.12.1 e JDK 17.0.19 é totalmente compatível e reproduzível offline a partir do HEAD commitado.
+- **PROVEN**: O build do mod compilou com sucesso a partir do HEAD commitado `7889f61b3a83bfb19c2882f4a12b050f8ead4611` com a working tree limpa.
 - **PROVEN**: A integridade do backup do histórico legado (ModLoader `v1.0.0`) está garantida por meio do bundle privado verificado.
 - **STRONG_INFERENCE**: A substituição do facade SLF4J pelo Log4j impede warnings de inicialização de log em servidores dedicados e clientes.
 - **INCONCLUSIVE**: O carregamento sem falhas dos entrypoints cliente/comum no MultiMC e a compatibilidade profunda com saves permanecem inconclusivos até a execução integrada.

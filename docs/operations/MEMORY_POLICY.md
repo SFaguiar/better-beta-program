@@ -4,19 +4,26 @@ Esta política regulamenta a escrita e manutenção do sistema de memória persi
 
 ---
 
-## 1. Arquivos Canônicos e Precedência
+## 1. Precedência Geral e Precedência Técnica
 
-O sistema de memória é estruturado nos seguintes níveis de responsabilidade:
+### Precedência Geral do Programa
+Ao resolver ambiguidades ou conflitos, siga rigorosamente esta hierarquia de autoridade:
+1. Leis, contratos e políticas da plataforma (EULA da Mojang, Usage Guidelines, etc.);
+2. Ética;
+3. Licenciamento e jurídico;
+4. Segurança;
+5. [AGENTS.md](file:///C:/Users/Samuel/Software/minecraft_modding/AGENTS.md) global do workspace;
+6. `AGENTS.md` específico do repositório;
+7. Registro de Decisões de Arquitetura (ADRs) e documentação técnica;
+8. Memória persistente e estado operacional;
+9. Instruções da tarefa atual.
 
-1. **[PROJECT_MEMORY.md](file:///C:/Users/Samuel/Software/minecraft_modding/PROJECT_MEMORY.md)** (Memória Curta): Índice e fotografia executiva de alto nível (100–200 linhas).
-2. **[CURRENT_STATE.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/CURRENT_STATE.md)** (Fotografia Operacional): Estado real das branches, commits, hashes e compilações atualizado a cada checkpoint.
-3. **[HANDOFF_STATUS.md](file:///C:/Users/Samuel/Software/minecraft_modding/HANDOFF_STATUS.md)** (Relatório de Transferência): Checkpoint exato da última troca de agente.
-4. **[NEXT_ACTIONS.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/NEXT_ACTIONS.md)** (Fila Imediata): Próximos passos operacionais e proibições vigentes.
-5. **[OPEN_QUESTIONS.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/OPEN_QUESTIONS.md)** (Questões em Aberto): Questões pendentes classificadas e estruturadas.
-6. **[docs/worklog/](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog)** (Histórico Permanente): Entradas append-only a cada avanço significativo.
-7. **[docs/decisions/](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/decisions)** (Registro de Decisões): ADRs arquiteturais detalhados.
-8. **Git Repositories**: Fonte primária e incontestável de verdade para o código-fonte.
-9. **Evidências de Teste**: Fonte primária de verdade para validação de estabilidade e compatibilidade.
+### Precedência para o Estado Técnico
+Para determinar o estado real da engenharia, utilize a seguinte precedência:
+1. **Git e arquivos reais**: O código-fonte na árvore de trabalho é a fonte de verdade do estado implementado (não uma fonte de verdade absoluta e teórica);
+2. **Evidências reproduzíveis**: logs gerados, hashes de arquivos e builds qualificantes;
+3. **Documentação canônica**: especificações e diagramas;
+4. **Memória e worklogs**: histórico de avanços e notas operacionais.
 
 ---
 
@@ -40,3 +47,22 @@ A memória persistente deve ser obrigatoriamente atualizada quando:
 - **Sem Caminhos Pessoais**: Use o formato de variável de ambiente genérica (ex: `%USERPROFILE%`) em documentos públicos. Absolutos locais devem residir apenas em `.local/` (não versionado).
 - **Sem Propaganda**: Evite adjetivos ou narrativas autoelogiosas. Escreva de forma puramente técnica e vinculada a evidências verificáveis.
 - **Classificação Estrita de Evidência**: Use apenas os termos `PROVEN`, `STRONG_INFERENCE`, `INCONCLUSIVE`, `REFUTED` ou `SUPERSEDED` para qualificar conclusões.
+
+---
+
+## 4. Auditoria de Hashes após Operações de Risco
+
+Qualquer operação do Git que possa alterar, remover ou reescrever hashes de commits ou bundles exige uma auditoria obrigatória em todos os documentos mutáveis para identificar e corrigir hashes obsoletos.
+As operações críticas incluem:
+- **Amend** (`git commit --amend`)
+- **Rebase** (`git rebase`)
+- **Cherry-pick** (`git cherry-pick`)
+- **Reset** (`git reset`)
+- **Mudança de branch**
+- **Recriação de bundle** (`git bundle create`)
+
+Após a conclusão de qualquer uma das ações acima, verifique e atualize as referências a hashes em:
+- [PROJECT_MEMORY.md](file:///C:/Users/Samuel/Software/minecraft_modding/PROJECT_MEMORY.md)
+- [HANDOFF_STATUS.md](file:///C:/Users/Samuel/Software/minecraft_modding/HANDOFF_STATUS.md)
+- [CURRENT_STATE.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/CURRENT_STATE.md)
+- [NEXT_ACTIONS.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/NEXT_ACTIONS.md)
