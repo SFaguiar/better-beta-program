@@ -1,5 +1,16 @@
 # Reference acquisition register
 
+> [!NOTE]
+> This register predates and is narrower than the full technical reference
+> corpus established 2026-07-16. The canonical, complete index (all sources,
+> applicability classification, exact pinned commits, and known checkout
+> mismatches) is
+> [`better-beta-program/docs/sources/TECHNICAL_REFERENCE_INDEX.md`](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/sources/TECHNICAL_REFERENCE_INDEX.md),
+> with a compact lookup table in
+> [`REFERENCE_MANIFEST.md`](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/sources/REFERENCE_MANIFEST.md).
+> This file remains accurate for the StationAPI-focused acquisitions it
+> already documents but is no longer updated as the general manifest.
+
 This register documents all independent research references checked out in `_reference/`. These repositories are used solely for understanding APIs, structure patterns, and tool configurations. **No code has been copied from any reference into the Harvester mod.**
 
 ## Checked Out References Registry
