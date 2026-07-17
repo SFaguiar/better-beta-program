@@ -58,7 +58,13 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
 - **Condição de Fechamento**: Decisão registrada (mesmo que seja "seguir o
   padrão recomendado, sem objeção") e `PARITY_SPEC.md` atualizado para
   remover a ambiguidade textual, coerente com a decisão.
-- **Estado**: `OPEN` (fato comprovado; decisão de adoção pendente)
+- **Estado**: `PROVEN — o limite inclui o bloco original` (fato de
+  comportamento legado, fechado por leitura direta de código; permanece
+  aberta **apenas** a possibilidade de uma divergência deliberada
+  — Alternativa B — que ninguém propôs ativamente até agora. Se essa
+  divergência não for levantada explicitamente, a Alternativa A é o padrão
+  adotado por omissão, não uma decisão silenciosa inventada por este
+  documento.)
 
 ---
 
@@ -96,7 +102,13 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
 - **Quem pode decidir**: Samuel Aguiar.
 - **Condição de Fechamento**: Decisão registrada antes da implementação do
   hook de quebra de bloco.
-- **Estado**: `OPEN` (fato comprovado; decisão de adoção pendente)
+- **Estado**: `PROVEN — espécies diferentes de tronco podem integrar a
+  mesma cadeia` (fato de comportamento legado, fechado por leitura direta
+  de código; permanece aberta **apenas** a decisão de granularidade via
+  `BlockState` para o 2.x — Alternativa B — que ninguém propôs ativamente
+  até agora. Se essa divergência não for levantada explicitamente, a
+  Alternativa A é o padrão adotado por omissão, não uma decisão silenciosa
+  inventada por este documento.)
 
 ---
 
