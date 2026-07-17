@@ -33,6 +33,12 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
   legado (`mod_Harvester.java`) comprova o oposto: `int broken = 1; // the
   block vanilla already broke counts toward the limit`. Há um conflito direto
   entre o texto do spec e o comportamento legado comprovado.
+- **Reclassificação de evidência (2026-07-16)**: o **fato** de que o legado
+  inclui o bloco original no limite é `PROVEN` (leitura direta de código,
+  linha `int broken = 1`), não mais uma hipótese. A **decisão de design**
+  para o 2.x — seguir esse comportamento provado ou divergir deliberadamente
+  — permanece aberta, mas o padrão recomendado é seguir o legado (`Alternativa
+  A`) salvo decisão explícita em contrário.
 - **Impacto**: Muda a UX percebida do limite (ex.: "64" significa "63 blocos
   extras" ou "64 blocos no total, incluindo o que você quebrou"). Afeta a
   interpretação da configuração e qualquer teste de paridade futuro.
@@ -42,15 +48,17 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
     `int broken = 1`, uso apenas como evidência de comportamento, não como
     código-fonte do port).
 - **Alternativas**:
-  - **Alternativa A**: Seguir o legado — o limite inclui o bloco original
-    (`broken` começa em 1).
+  - **Alternativa A (recomendada — `PROVEN` como comportamento legado)**:
+    Seguir o legado — o limite inclui o bloco original (`broken` começa em
+    1).
   - **Alternativa B**: Divergir intencionalmente — o limite conta só os
     blocos extras, exigindo atualização do texto do spec e comunicação clara
     na UI de configuração futura.
 - **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada e `PARITY_SPEC.md`
-  atualizado para remover a ambiguidade textual, coerente com a decisão.
-- **Estado**: `OPEN`
+- **Condição de Fechamento**: Decisão registrada (mesmo que seja "seguir o
+  padrão recomendado, sem objeção") e `PARITY_SPEC.md` atualizado para
+  remover a ambiguidade textual, coerente com a decisão.
+- **Estado**: `OPEN` (fato comprovado; decisão de adoção pendente)
 
 ---
 
@@ -66,6 +74,11 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
   StationAPI introduz um sistema de `BlockState`/"flattening" que pode
   expor espécies de forma mais granular do que o block ID cru usado no
   legado.
+- **Reclassificação de evidência (2026-07-16)**: `PROVEN` que o legado
+  encadeia todas as espécies juntas, confirmado por leitura direta de
+  `HarvesterGroup.contains(int id)` — comparação é feita apenas por block ID,
+  sem qualquer checagem de metadata. A decisão de granularidade para o 2.x
+  (manter por block ID ou migrar para `BlockState`/espécie) permanece aberta.
 - **Impacto**: Decide se o Harvester 2.x replica o comportamento
   "todas as espécies juntas" do legado ou se adota uma granularidade nova
   (por `BlockState`) que separaria espécies — mudando o resultado observável
@@ -75,14 +88,15 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
   - `_legacy/harvester-remediation/src/minecraft/HarvesterGroup.java` (método
     `contains`, comparação apenas por `blockIds[i] == id`).
 - **Alternativas**:
-  - **Alternativa A**: Seguir o legado — grupo por block ID, espécies
-    misturadas encadeiam juntas.
+  - **Alternativa A (recomendada — `PROVEN` como comportamento legado)**:
+    Seguir o legado — grupo por block ID, espécies misturadas encadeiam
+    juntas.
   - **Alternativa B**: Granularidade por `BlockState`/espécie, exigindo nova
     definição de grupo compatível com a StationAPI.
 - **Quem pode decidir**: Samuel Aguiar.
 - **Condição de Fechamento**: Decisão registrada antes da implementação do
   hook de quebra de bloco.
-- **Estado**: `OPEN`
+- **Estado**: `OPEN` (fato comprovado; decisão de adoção pendente)
 
 ---
 
@@ -180,27 +194,32 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
   jogo?
 - **Contexto**: O legado aplica exatamente uma chamada
   `ItemStack.onDestroyBlock` por bloco extra — o mesmo mecanismo vanilla usa
-  por bloco quebrado, sem multiplicador customizado. Quanto a Unbreaking:
-  Beta 1.7.3 antecede a introdução de encantamentos no jogo (mesa de
-  encantamento foi adicionada em uma pré-release da Beta 1.9), então a
-  interação é `STRONG_INFERENCE` inaplicável — não verificado por teste
-  direto nesta versão.
-- **Impacto**: Baixo se a inferência sobre Unbreaking se confirmar; deve ser
-  validado antes de qualquer implementação de durabilidade no 2.x.
+  por bloco quebrado, sem multiplicador customizado.
+- **Reclassificação (2026-07-16)**: a parte sobre Unbreaking é reclassificada
+  de `STRONG_INFERENCE` para **`NOT_APPLICABLE`** — Beta 1.7.3 antecede a
+  introdução de encantamentos no jogo por completo (mesa de encantamento foi
+  adicionada em uma pré-release da Beta 1.9); não há mecanismo de Unbreaking
+  para interagir. Esta parte da questão está **resolvida**, não apenas
+  inferida.
+- **Impacto**: Nenhum quanto a Unbreaking (não aplicável). O custo exato de
+  durabilidade por bloco (replicar a chamada vanilla única, sem
+  multiplicador) permanece a decidir na implementação.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
   - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (bloco
     `if(costDurability) { held.onDestroyBlock(...); ... }`).
 - **Alternativas**:
-  - **Alternativa A**: Replicar exatamente o custo legado (uma chamada
-    vanilla por bloco extra), sem considerar Unbreaking.
-  - **Alternativa B**: Se a versão-alvo do jogo ganhar encantamentos em
-    algum backport futuro, definir a interação explicitamente nessa ocasião.
+  - **Alternativa A (recomendada)**: Replicar exatamente o custo legado (uma
+    chamada vanilla por bloco extra). Unbreaking não é uma consideração
+    válida nesta versão do jogo.
+  - **Alternativa B**: Se um backport futuro adicionar encantamentos ao
+    Better Beta, revisitar esta questão nessa ocasião — fora do escopo atual.
 - **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Confirmação de que Beta 1.7.3 não possui
-  encantamentos (validação simples), registrada antes da implementação de
-  durabilidade.
-- **Estado**: `OPEN`
+- **Condição de Fechamento**: Parte de Unbreaking já fechada
+  (`NOT_APPLICABLE`). Parte do custo exato por bloco fecha na implementação
+  do hook, adotando a Alternativa A salvo objeção.
+- **Estado**: `OPEN` (apenas quanto ao custo exato por bloco; Unbreaking
+  resolvido como `NOT_APPLICABLE`)
 
 ---
 
@@ -211,30 +230,46 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
   segurando a tecla de ativação, dado que o estado da tecla é inerentemente
   local ao cliente?
 - **Contexto**: O legado nunca precisou resolver isso — era singleplayer
-  apenas, e o estado da tecla era lido diretamente no mesmo processo. Para
-  2.x, `PARITY_SPEC.md` já registra que "Client/server authority and
-  dedicated-server behavior for 2.x are new design requirements, not
-  presumed parity" — mas o mecanismo concreto (um pacote de rede próprio do
-  Harvester sinalizando o estado da tecla, validado no servidor) ainda não
-  foi definido.
-- **Impacto**: Bloqueia a implementação de multiplayer/servidor dedicado do
-  hook até ser resolvido; é o ponto onde `docs/MODDING_STANDARDS.md` seção 6
-  ("nunca confie em configuração do cliente que afete regras do servidor")
-  se aplica diretamente.
+  apenas, e o estado da tecla era lido diretamente no mesmo processo (e,
+  como o Beta 1.7.3 não tem servidor integrado, "singleplayer" e
+  "multiplayer/servidor dedicado" são dois fluxos estruturalmente diferentes,
+  não uma variação de configuração do mesmo fluxo — ver a revisão da
+  pesquisa do hook). Para 2.x, `PARITY_SPEC.md` já registra que "Client/server
+  authority and dedicated-server behavior for 2.x are new design
+  requirements, not presumed parity".
+- **Direção de design proposta (2026-07-16, ainda não implementada)**: a
+  ADR 0002 (Revisão 2) propõe usar
+  `station-networking-v0`'s `PacketHelper.send(Packet)` — que já resolve a
+  dualidade singleplayer/multiplayer no nível de transporte ("on client,
+  sends to the server if multiplayer, or handles locally if singleplayer")
+  — como canal para um pacote próprio do Harvester carregando o estado da
+  tecla, enviado apenas em mudanças de estado (não a cada tick), validado no
+  servidor (remetente corresponde à conexão, rate limiting) e armazenado por
+  jogador (nunca em campo global). Isso resolve a **arquitetura** do canal;
+  os parâmetros exatos de validação/rate-limit permanecem para a
+  implementação.
+- **Impacto**: Bloqueia a implementação do adaptador multiplayer/servidor
+  dedicado do hook até os parâmetros de validação serem definidos; é o ponto
+  onde `docs/MODDING_STANDARDS.md` seção 6 ("nunca confie em configuração do
+  cliente que afete regras do servidor") se aplica diretamente.
 - **Evidência Disponível**:
   - [2026-07-16-block-break-hook-research.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-block-break-hook-research.md)
-  - [0002-block-break-hook-selection.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/decisions/0002-block-break-hook-selection.md)
+  - [2026-07-16-block-break-hook-research-revision.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-block-break-hook-research-revision.md)
+  - [0002-block-break-hook-selection.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/decisions/0002-block-break-hook-selection.md) (Revisão 2)
+  - `_reference/stationapi/station-networking-v0/.../api/network/packet/PacketHelper.java`
 - **Alternativas**:
-  - **Alternativa A**: Pacote próprio do Harvester (via `station-networking-v0`)
-    enviando o estado da tecla a cada mudança, validado/limitado no servidor
-    (taxa, alcance) antes de autorizar a expansão da cadeia.
+  - **Alternativa A (recomendada, adotada na ADR 0002 Revisão 2)**: Pacote
+    próprio do Harvester via `PacketHelper.send(...)`, validado/limitado no
+    servidor antes de autorizar a expansão da cadeia.
   - **Alternativa B**: Adiar multiplayer completamente para uma fase
-    posterior, com o hook ativo apenas em singleplayer/servidor integrado
-    até essa decisão.
+    posterior, com o hook ativo apenas no adaptador singleplayer até esta
+    questão ser fechada em detalhe.
 - **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada antes de qualquer teste
-  multiplayer do hook.
-- **Estado**: `OPEN`
+- **Condição de Fechamento**: Parâmetros exatos de validação/rate-limit
+  definidos antes da implementação do adaptador multiplayer/servidor
+  dedicado.
+- **Estado**: `OPEN` (arquitetura do canal proposta; parâmetros de
+  implementação pendentes)
 
 ---
 
