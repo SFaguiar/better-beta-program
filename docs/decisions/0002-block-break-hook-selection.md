@@ -1,7 +1,25 @@
 # ADR 0002: block-break hook selection (Stage 0)
 
-- Status: Proposed (Revision 2) — awaiting human approval; no implementation exists yet.
+- Status: **Proposed (Revision 2)** — awaiting human approval; no implementation exists yet; **blocked pending the additional source review described below**.
 - Date: 2026-07-16 (revised 2026-07-16)
+
+## Blocking note (technical reference corpus task, 2026-07-16)
+
+This ADR is not being revised in this pass. A technical reference corpus was
+acquired and fixed to the project's exact pinned versions (StationAPI,
+Fabric Loader, Sponge Mixin, MixinExtras, Babric Loom extension, Biny
+mappings — see
+`better-beta-program/docs/sources/TECHNICAL_REFERENCE_INDEX.md`), correcting
+two checkouts that were previously on the wrong ref (StationAPI was on
+`develop` instead of the pinned tag; the Babric Loom extension was on the
+wrong branch for the pinned plugin version). Several of this ADR's
+supporting claims were originally read against those wrong-ref checkouts and
+should be revalidated against the now-correctly-pinned sources before this
+ADR is approved. See
+`better-beta-program/docs/research/ADR_0002_SOURCE_READINESS.md` for the
+full gap list and readiness assessment (`PARTIALLY_READY`). This ADR remains
+`Proposed` until that review happens and is approved separately — no Mixin
+implementation may proceed before then.
 
 ## Revision note
 
