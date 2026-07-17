@@ -13,34 +13,45 @@ Fila operacional imediata para o próximo agente ou execução.
 - **`b1.7.3 - StationAPI Baseline`**: **PROVEN**. A StationAPI inicializou e
   chegou à tela principal sem falha bloqueadora de Mixin/metadata observada.
   Mesma ressalva de log não preservado acima.
+- **`b1.7.3 - Harvester Dev Test`**: **PROVEN**. Common entrypoint (`Harvester
+  StationAPI foundation loaded; gameplay features are not enabled.`) e client
+  entrypoint (`Harvester client entrypoint loaded.`) executados; dedicated-server
+  entrypoint não apareceu no cliente, como esperado. Mundo descartável criado,
+  salvo, reaberto na mesma sessão e reaberto após reinício completo do
+  Minecraft — todos **PROVEN**. Encerramento limpo com exit code 0 — **PROVEN**.
+  Warnings não bloqueadores foram observados (Mixin `Shift.BY`, metadata não
+  SemVer de `unsafeevents`, JInput/Windows 11, tentativa legada de acesso a
+  `s3.amazonaws.com/MinecraftResources/`) — a ausência completa de warnings
+  permanece `INCONCLUSIVE`. Ver
+  `minecraft-b1.7.3-harvester/docs/test-evidence/2026-07-16-harvester-dev-test-multimc.md`.
+
+Isso fecha a validação manual das três instâncias MultiMC definidas em
+`MULTIMC_MANUAL_SETUP.md`, somada ao servidor de desenvolvimento via
+Gradle/Loom `runServer` (já `PROVEN`). Gameplay do Harvester **não iniciado**.
 
 ## Próxima Ação Exata
 
-1. **Validação Manual da Instância `b1.7.3 - Harvester Dev Test`**:
-   - **Pré-condição**: instância `b1.7.3 - StationAPI Baseline` já qualificada
-     (ver acima).
-   - **Ação**: copiar a baseline, instalar o artefato
-     `harvester-b1.7.3-2.0.0-alpha.1.jar` como Loader Mod, lançar e inspecionar
-     logs de carregamento (esperado: common entrypoint e client entrypoint;
-     dedicated-server entrypoint não é esperado neste contexto).
-   - **Critério de Conclusão**: os entrypoints do Harvester aplicáveis ao
-     cliente carregam sem exceção.
+1. **Investigação e seleção do hook de quebra de bloco (Stage 0)**:
+   - **Pré-condição**: gate de runtime do cliente MultiMC fechado (ver acima).
+   - **Ação**: seguir a ordem obrigatória do `AGENTS.md` (API pública da
+     StationAPI → evento → callback/extensão estável → access widener → Mixin
+     mínimo). Identificar o ponto de interoperação para quebra de bloco,
+     avaliar alternativas antes de qualquer Mixin, e documentar alvo, lado,
+     ponto de injeção, motivo, alternativas avaliadas, risco de conflito,
+     invariantes e comportamento de falha, conforme `docs/MODDING_STANDARDS.md`
+     seção 4.
+   - **Critério de Conclusão**: decisão registrada (API/evento/Mixin) com
+     justificativa e riscos, sem implementação de gameplay ainda.
 
 ---
 
-## Próximas 3 Ações Seguintes
+## Pendências não bloqueadoras
 
-2. **Criação de Mundo Descartável e Log Check**:
-   - Iniciar um mundo de teste na instância do Harvester, fechar e salvar normalmente, e revisar o log `latest.log` para confirmar as mensagens de inicialização do mod sem exceções.
-3. **Qualificação do Servidor Dedicado em Runtime (instalação limpa fora do Loom)**:
-   - Executar o servidor dedicado com o JAR instalado em ambiente controlado
-     localmente, fora do ambiente de desenvolvimento Gradle/Loom. Uma execução
-     via `./gradlew.bat runServer` já foi realizada e está documentada em
-     `minecraft-b1.7.3-harvester/docs/test-evidence/2026-07-16-runserver-runtime.md`,
-     mas isso é distinto de uma instalação de servidor dedicado limpa, que
-     continua pendente.
-4. **Pesquisa dos Hooks de Quebra de Bloco**:
-   - Apenas após a qualificação do runtime, iniciar o estudo de Mixins ou eventos da StationAPI para a quebra de blocos (Stage 0).
+- **Qualificação do Servidor Dedicado em Runtime (instalação limpa fora do
+  Loom)**: ainda **PENDENTE**. Distinto do `runServer` de desenvolvimento
+  (já `PROVEN`). Por decisão explícita do operador em 2026-07-16, esta
+  pendência não bloqueia o início da investigação do hook de quebra de bloco,
+  mas deve ser fechada antes de qualquer release.
 
 ---
 
@@ -48,6 +59,6 @@ Fila operacional imediata para o próximo agente ou execução.
 
 - **NÃO** fazer pushes remotos para os repositórios do GitHub.
 - **NÃO** criar ou publicar releases.
-- **NÃO** implementar mecânicas de gameplay do Harvester (flood-fill, tree-felling, durability, tiers, etc.).
+- **NÃO** implementar mecânicas de gameplay do Harvester (flood-fill, tree-felling, durability, tiers, etc.) — a etapa atual é apenas pesquisa e seleção do hook, não implementação.
 - **NÃO** utilizar Prism Launcher.
 - **NÃO** alterar as tags ou reescrever históricos Git.

@@ -38,8 +38,16 @@ O workspace contém dois repositórios ativos:
 
 ### Estado do Harvester
 - A base da fundação de build está qualificada (**Build foundation qualified**).
-- Gameplay e lógica de quebra de blocos estão desativados.
-- Testes de runtime no MultiMC e servidor dedicado estão pendentes (**Runtime qualification pending**).
+- Runtime de cliente MultiMC qualificado nas três instâncias (`Babric Clean`,
+  `StationAPI Baseline`, `Harvester Dev Test`) por confirmação direta do
+  operador em 2026-07-16, incluindo ciclo de vida completo de mundo
+  (criação, salvamento, reabertura e persistência após reinício).
+- Servidor de desenvolvimento via Gradle/Loom `runServer` qualificado.
+- Servidor dedicado em instalação limpa fora do Loom permanece pendente (não
+  bloqueador para a próxima etapa).
+- Gameplay e lógica de quebra de blocos ainda não implementados; a
+  investigação e seleção do hook de quebra de bloco (Stage 0) é a próxima
+  etapa técnica.
 
 ---
 
