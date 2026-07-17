@@ -48,9 +48,11 @@ O workspace contém dois repositórios ativos:
 - Gameplay e lógica de quebra de blocos ainda não implementados. A
   investigação do hook de quebra de bloco (Stage 0) foi realizada e revisada
   (correção de premissa: Beta 1.7.3 não tem servidor integrado em
-  singleplayer). ADR 0002 (dois adaptadores de Mixin) permanece **Proposed**,
-  bloqueada por revisão adicional das fontes — ver
-  `docs/decisions/0002-block-break-hook-selection.md` e
+  singleplayer), e depois revisada novamente contra o corpus técnico
+  corretamente pinado (Revisão 3, 2026-07-17). ADR 0002 (dois adaptadores de
+  Mixin) permanece **Proposed**, com readiness `READY_FOR_APPROVAL` para a
+  arquitetura e `PROVISIONAL UNTIL EXPERIMENT` para detalhes de injeção —
+  ver `docs/decisions/0002-block-break-hook-selection.md` e
   `docs/research/ADR_0002_SOURCE_READINESS.md`. Nenhum Mixin foi
   implementado.
 

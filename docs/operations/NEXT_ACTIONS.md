@@ -43,27 +43,36 @@ Gradle/Loom `runServer` (já `PROVEN`). Gameplay do Harvester **não iniciado**.
   `OPEN` (`Q0002`–`Q0009`). Ver `docs/worklog/2026-07-16-parity-spec-gap-audit.md`.
 - **Corpus técnico de referência**: **estabelecido**. Ver
   `docs/sources/TECHNICAL_REFERENCE_INDEX.md`.
+- **Revisão source-grounded da ADR 0002 (Revisão 3)**: **concluída**
+  (2026-07-17). As 5 afirmações pendentes de revalidação foram confirmadas
+  contra os checkouts corretamente pinados, sem contradição — apenas
+  refinamentos (relação `tryBreakBlock`/`finishMining`, mecanismo exato de
+  ordenação de Mixin, `defaultRequire: 1` já configurado, MixinExtras
+  `@Local` confirmado `PROVEN` por log real em cliente e servidor). Ver
+  `docs/worklog/2026-07-17-adr-0002-source-grounded-review.md`. Readiness:
+  `READY_FOR_APPROVAL` para a arquitetura, `PROVISIONAL UNTIL EXPERIMENT`
+  para detalhes de injeção. Nenhum Mixin ou gameplay implementado.
+- **Saneamento final do corpus**: **concluído** (2026-07-17) — página wiki
+  do Mixin recuperada via mirror bare, `MAPPING_GUIDE.md` corrigido,
+  divergências de manifesto fechadas, parecer sobre `fabric-docs`
+  registrado. Ver
+  `docs/worklog/2026-07-17-adr-0002-source-grounded-review.md`, seção
+  "Fase A".
 
 ## Próxima Ação Exata
 
-1. **Revisar a ADR 0002 usando o corpus técnico consolidado**:
-   - **Pré-condição**: corpus técnico disponível (ver
-     `docs/sources/TECHNICAL_REFERENCE_INDEX.md`) e relatório de readiness
-     (`docs/research/ADR_0002_SOURCE_READINESS.md`, atualmente
-     `PARTIALLY_READY`).
-   - **Ação**: reler as afirmações da ADR 0002 contra as fontes agora
-     corretamente pinadas (StationAPI na tag `2.0.0-alpha.6.2`, não em
-     `develop`; extensão Loom da Babric em `dev/1.10`, não em `dev/1.11`),
-     reconstruindo separadamente os fluxos singleplayer e multiplayer com
-     citação direta ao código-fonte pinado antes de qualquer Mixin.
-   - **Critério de Conclusão**: ADR 0002 revisada e aprovada por decisão
-     humana explícita; questões `Q0002`–`Q0009` resolvidas ou
-     conscientemente aceitas.
-2. **Menores experimentos independentes** (somente após aprovação da ADR):
-   Experimento A (singleplayer: observar e logar uma quebra local uma única
-   vez) e Experimento B (multiplayer: observar e logar uma quebra processada
-   pelo servidor uma única vez) — nenhum implementa cadeia, config,
-   keybinding, ou altera drops/durabilidade.
+1. **Aprovação humana explícita da ADR 0002** (`Status: Proposed` →
+   `Accepted`): a revisão técnica já foi feita — nenhuma pesquisa adicional
+   é pré-condição. Questões de paridade `Q0002`–`Q0009` permanecem como
+   estão (`Q0002`/`Q0003` já `PROVEN` como fato legado; `Q0007` já
+   `NOT_APPLICABLE` quanto a Unbreaking) — resolvê-las ou aceitá-las
+   conscientemente continua sendo decisão do proprietário, não pré-condição
+   técnica para aprovar a arquitetura da ADR.
+2. **Experimentos mínimos independentes** (somente após aprovação da ADR,
+   ainda não autorizados): Experimento A (singleplayer: observar e logar
+   uma quebra local uma única vez) e Experimento B (multiplayer: observar e
+   logar uma quebra processada pelo servidor uma única vez) — nenhum
+   implementa cadeia, config, keybinding, ou altera drops/durabilidade.
 
 ---
 

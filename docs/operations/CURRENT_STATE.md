@@ -2,15 +2,18 @@
 
 Fotografia do estado operacional atualizado em cada checkpoint do programa.
 
-- **Última Atualização**: 2026-07-16
+- **Última Atualização**: 2026-07-17
 - **Status de Qualificação**: **Build foundation qualified. Runtime de cliente
   MultiMC PROVEN nas três instâncias (`Babric Clean`, `StationAPI Baseline`,
   `Harvester Dev Test`) — a evidência de `Harvester Dev Test` inclui log de
   cliente real, hasheado e não versionado. Servidor dedicado de
   desenvolvimento via Gradle/Loom `runServer` PROVEN. Servidor dedicado em
   instalação limpa fora do Loom permanece PENDENTE (não bloqueador). Gameplay
-  não iniciado; pesquisa do hook de quebra de bloco (Stage 0) concluída, ADR
-  proposta aguardando aprovação humana antes de qualquer implementação.**
+  não iniciado; ADR 0002 (dois adaptadores de Mixin) revisada
+  source-grounded contra o corpus técnico corretamente pinado (Revisão 3),
+  readiness `READY_FOR_APPROVAL` para a arquitetura, `PROVISIONAL UNTIL
+  EXPERIMENT` para detalhes de injeção — aguardando aprovação humana
+  explícita antes de qualquer implementação.**
 
 ---
 
@@ -47,6 +50,22 @@ Fotografia do estado operacional atualizado em cada checkpoint do programa.
   de rede (`PacketHelper.send`) proposto para o estado da tecla de ativação
   chegar ao servidor. Ver
   `docs/worklog/2026-07-16-block-break-hook-research-revision.md`.
+- **Revisão source-grounded da ADR 0002 (Revisão 3, 2026-07-17)**: as 5
+  afirmações que dependiam de checkouts errados (`develop`, `dev/1.11`)
+  foram revalidadas contra os checkouts corretamente pinados por três
+  agentes de pesquisa somente-leitura — nenhuma contradição encontrada.
+  Correções pontuais: `finishMining` não é um alvo de Mixin independente
+  (é chamado de dentro de `tryBreakBlock`); mecanismo exato de ordenação de
+  Mixin citado com precisão (prioridade + ordem de registro do config, sem
+  risco de corretude pelo desenho já adotado); `harvester.mixins.json` já
+  tem `defaultRequire: 1` e os arrays `client`/`server` separados — nenhuma
+  mudança de configuração necessária; MixinExtras `@Local` confirmado
+  `PROVEN` inicializando automaticamente em cliente e servidor por
+  evidência de log real (não apenas leitura de código), sem necessidade de
+  bootstrap manual. Readiness da ADR: `READY_FOR_APPROVAL` para a
+  arquitetura de dois adaptadores, `PROVISIONAL UNTIL EXPERIMENT` para
+  detalhes de injeção dependentes de bytecode/runtime. Ver
+  `docs/worklog/2026-07-17-adr-0002-source-grounded-review.md`.
 - **Auditoria de paridade**: `docs/PARITY_SPEC.md` auditado contra 23
   requisitos funcionais explícitos extraídos da documentação e do
   código-fonte legado (usados como fonte de requisitos, nunca como
@@ -94,21 +113,38 @@ Fotografia do estado operacional atualizado em cada checkpoint do programa.
   `develop` (não na tag pinada `2.0.0-alpha.6.2`); a extensão Loom da Babric
   estava no branch errado (`dev/1.11` em vez de `dev/1.10`, o correspondente
   à versão pinada `1.10.5`). Índice canônico:
-  `docs/sources/TECHNICAL_REFERENCE_INDEX.md`. ADR 0002 permanece `Proposed`
-  e agora também bloqueada por revisão adicional das fontes — ver
-  `docs/research/ADR_0002_SOURCE_READINESS.md` (readiness: `PARTIALLY_READY`).
+  `docs/sources/TECHNICAL_REFERENCE_INDEX.md`. ADR 0002 revisada
+  (Revisão 3, 2026-07-17) contra este corpus corretamente pinado — ver
+  `docs/research/ADR_0002_SOURCE_READINESS.md` (readiness:
+  `READY_FOR_APPROVAL` para a arquitetura, `PROVISIONAL UNTIL EXPERIMENT`
+  para detalhes de injeção; permanece `Status: Proposed` até aprovação
+  humana explícita).
+- **Saneamento final do corpus (2026-07-17)**: página da wiki do Mixin
+  (`Flippin'-Mixins,-how-do-they-work?.md`, não representável em NTFS)
+  recuperada via um mirror bare (`_reference/docs/mixin-wiki.mirror.git`,
+  criado a partir do checkout local existente, sem nova aquisição de
+  rede) — o mirror é agora a referência canônica de integridade; a
+  exportação sanitizada da página e sua proveniência ficam fora de
+  qualquer repositório Git. `MAPPING_GUIDE.md` corrigido (o commit pinado
+  dos mappings Biny usa arquivos Enigma por classe, não um `b1.7.3.tiny`
+  único). Duas entradas de manifesto ausentes fechadas
+  (`babric/prism-instance` indexado; `researched-mods`, vazio, registrado
+  como `RESERVED SCAFFOLDING`, não como fonte). Parecer sobre os seis modos
+  de uso de `FabricMC/fabric-docs` registrado em
+  `docs/research/FABRIC_DOCS_ACQUISITION_DECISION.md` — sem mudança de
+  estado (continua pausado).
 
 ---
 
 ## 2. Repositório `better-beta-program`
 
 - **Branch Ativa**: `main`
-- Estado observado antes deste checkpoint: HEAD `20566c7ff975da49c093b7948f4fa79e9c301f0a`.
+- Estado observado antes deste checkpoint: HEAD `7eb4757f723fe1f67e7b91c3100ac3b32f1e570b`.
   Para consultar o HEAD atual: `git rev-parse HEAD` (este documento é versionado
   no próprio repositório; não declarar aqui o HEAD definitivo do commit que o
   contém).
 - **Working Tree**: Limpa antes deste checkpoint.
-- **Status do Remoto**: Ahead of origin/main por 20 commits, antes deste checkpoint.
+- **Status do Remoto**: Ahead of origin/main por 25 commits, antes deste checkpoint.
 
 ---
 
@@ -136,20 +172,20 @@ Fotografia do estado operacional atualizado em cada checkpoint do programa.
 
 ## 4. Próximo Gate
 
-- **Gate técnico atual**: Revisão da ADR 0002 **Revisão 2** usando o corpus
-  técnico agora consolidado (`docs/sources/TECHNICAL_REFERENCE_INDEX.md`),
-  revalidando as afirmações lidas originalmente contra checkouts incorretos
-  (StationAPI em `develop`, extensão Loom em `dev/1.11`) contra as versões
-  agora corretamente pinadas — ver
-  `docs/research/ADR_0002_SOURCE_READINESS.md` (`PARTIALLY_READY`). Só então
-  aprovação humana da ADR — status permanece `Proposed`. Em paralelo,
-  resolução ou aceitação consciente das 8 questões `OPEN`
-  (`Q0002`–`Q0009`; `Q0002`/`Q0003` já têm o fato legado `PROVEN`, `Q0007`
-  já resolvida quanto a Unbreaking como `NOT_APPLICABLE`). Após aprovação, o
-  próximo passo são **dois** experimentos mínimos independentes
-  (Experimento A: singleplayer; Experimento B: multiplayer) — ainda não
-  executados.
+- **Gate técnico atual**: Aprovação humana explícita da ADR 0002
+  **Revisão 3** (`Status: Proposed` → `Accepted`). A revisão source-grounded
+  contra o corpus técnico consolidado já foi executada
+  (`docs/worklog/2026-07-17-adr-0002-source-grounded-review.md`,
+  readiness `READY_FOR_APPROVAL` para a arquitetura de dois adaptadores,
+  `PROVISIONAL UNTIL EXPERIMENT` para detalhes de injeção) — nenhuma
+  revisão adicional é necessária antes da decisão do proprietário. Em
+  paralelo, resolução ou aceitação consciente das 8 questões de paridade
+  (`Q0002`–`Q0009`; `Q0002`/`Q0003` já `PROVEN` como fato legado, decisão de
+  adoção do proprietário pendente; `Q0007` já resolvida quanto a Unbreaking
+  como `NOT_APPLICABLE`). Após aprovação da ADR, o próximo passo são
+  **dois** experimentos mínimos independentes (Experimento A: singleplayer;
+  Experimento B: multiplayer) — ainda não executados nem autorizados.
 - **Pendência não bloqueadora em paralelo**: qualificação do servidor dedicado
   em instalação limpa fora do Loom; decisão humana sobre adquirir
   `FabricMC/fabric-docs` (licença CC BY-NC-SA 4.0, pausado — ver
-  `docs/worklog/2026-07-16-technical-reference-corpus.md`).
+  `docs/research/FABRIC_DOCS_ACQUISITION_DECISION.md`).
