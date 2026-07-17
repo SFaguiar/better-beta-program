@@ -45,9 +45,14 @@ O workspace contém dois repositórios ativos:
 - Servidor de desenvolvimento via Gradle/Loom `runServer` qualificado.
 - Servidor dedicado em instalação limpa fora do Loom permanece pendente (não
   bloqueador para a próxima etapa).
-- Gameplay e lógica de quebra de blocos ainda não implementados; a
-  investigação e seleção do hook de quebra de bloco (Stage 0) é a próxima
-  etapa técnica.
+- Gameplay e lógica de quebra de blocos ainda não implementados. A
+  investigação do hook de quebra de bloco (Stage 0) foi realizada e revisada
+  (correção de premissa: Beta 1.7.3 não tem servidor integrado em
+  singleplayer). ADR 0002 (dois adaptadores de Mixin) permanece **Proposed**,
+  bloqueada por revisão adicional das fontes — ver
+  `docs/decisions/0002-block-break-hook-selection.md` e
+  `docs/research/ADR_0002_SOURCE_READINESS.md`. Nenhum Mixin foi
+  implementado.
 
 ---
 
@@ -62,6 +67,13 @@ Links absolutos no workspace para detalhes de engenharia e estado:
 - **Questões em Aberto**: [OPEN_QUESTIONS.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/OPEN_QUESTIONS.md)
 - **Política de Memória**: [MEMORY_POLICY.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/operations/MEMORY_POLICY.md)
 - **Worklog**: [Worklog Directory](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog)
+- **Corpus Técnico de Referência** (2026-07-16): índice canônico de todo
+  código-fonte, wikis e mappings fixados nas versões exatas do projeto, em
+  [TECHNICAL_REFERENCE_INDEX.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/sources/TECHNICAL_REFERENCE_INDEX.md).
+  Consulte antes de inferir comportamento de Minecraft/Babric/StationAPI/
+  Fabric Loader/Mixin — referências modernas (ex.: documentação Fabric
+  atual) sempre exigem validação contra o código mapeado da versão exata do
+  Beta 1.7.3, nunca extrapolação direta.
 
 ---
 

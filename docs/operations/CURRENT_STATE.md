@@ -85,18 +85,30 @@ Fotografia do estado operacional atualizado em cada checkpoint do programa.
   `docs/decisions/0002-block-break-hook-selection.md` (Revisão 2, status:
   Proposed — dois adaptadores). Nenhuma implementação realizada;
   `harvester.mixins.json` permanece vazio.
+- **Corpus técnico de referência estabelecido** (checkpoint separado, sem
+  mudança de código do Harvester): código-fonte, wikis, e mappings fixados
+  nas versões exatas do projeto (StationAPI, Fabric Loader oficial, Sponge
+  Mixin, MixinExtras, extensão Loom da Babric, mappings Biny) agora
+  disponíveis localmente em `_reference/` (fora de qualquer repositório
+  Git). Duas correções de checkout encontradas: StationAPI estava em
+  `develop` (não na tag pinada `2.0.0-alpha.6.2`); a extensão Loom da Babric
+  estava no branch errado (`dev/1.11` em vez de `dev/1.10`, o correspondente
+  à versão pinada `1.10.5`). Índice canônico:
+  `docs/sources/TECHNICAL_REFERENCE_INDEX.md`. ADR 0002 permanece `Proposed`
+  e agora também bloqueada por revisão adicional das fontes — ver
+  `docs/research/ADR_0002_SOURCE_READINESS.md` (readiness: `PARTIALLY_READY`).
 
 ---
 
 ## 2. Repositório `better-beta-program`
 
 - **Branch Ativa**: `main`
-- Estado observado antes deste checkpoint: HEAD `720d7df3d24c700d9bbe35c63b93562d65cebb86`.
+- Estado observado antes deste checkpoint: HEAD `20566c7ff975da49c093b7948f4fa79e9c301f0a`.
   Para consultar o HEAD atual: `git rev-parse HEAD` (este documento é versionado
   no próprio repositório; não declarar aqui o HEAD definitivo do commit que o
   contém).
 - **Working Tree**: Limpa antes deste checkpoint.
-- **Status do Remoto**: Ahead of origin/main por 19 commits, antes deste checkpoint.
+- **Status do Remoto**: Ahead of origin/main por 20 commits, antes deste checkpoint.
 
 ---
 
@@ -124,16 +136,20 @@ Fotografia do estado operacional atualizado em cada checkpoint do programa.
 
 ## 4. Próximo Gate
 
-- **Gate técnico atual**: Aprovação humana da ADR 0002 **Revisão 2** (dois
-  adaptadores de hook — singleplayer client-only e multiplayer/servidor
-  dedicado server-only) —
-  `better-beta-program/docs/decisions/0002-block-break-hook-selection.md`
-  (status: Proposed) — e, em paralelo, resolução ou aceitação consciente das
-  8 questões `OPEN` (`Q0002`–`Q0009`; `Q0002`/`Q0003` já têm o fato legado
-  `PROVEN`, `Q0007` já resolvida quanto a Unbreaking como `NOT_APPLICABLE`),
-  antes ou durante a implementação. Após aprovação, o próximo passo são
-  **dois** experimentos mínimos independentes (Experimento A: singleplayer;
-  Experimento B: multiplayer), descritos no worklog de revisão — ainda não
+- **Gate técnico atual**: Revisão da ADR 0002 **Revisão 2** usando o corpus
+  técnico agora consolidado (`docs/sources/TECHNICAL_REFERENCE_INDEX.md`),
+  revalidando as afirmações lidas originalmente contra checkouts incorretos
+  (StationAPI em `develop`, extensão Loom em `dev/1.11`) contra as versões
+  agora corretamente pinadas — ver
+  `docs/research/ADR_0002_SOURCE_READINESS.md` (`PARTIALLY_READY`). Só então
+  aprovação humana da ADR — status permanece `Proposed`. Em paralelo,
+  resolução ou aceitação consciente das 8 questões `OPEN`
+  (`Q0002`–`Q0009`; `Q0002`/`Q0003` já têm o fato legado `PROVEN`, `Q0007`
+  já resolvida quanto a Unbreaking como `NOT_APPLICABLE`). Após aprovação, o
+  próximo passo são **dois** experimentos mínimos independentes
+  (Experimento A: singleplayer; Experimento B: multiplayer) — ainda não
   executados.
 - **Pendência não bloqueadora em paralelo**: qualificação do servidor dedicado
-  em instalação limpa fora do Loom.
+  em instalação limpa fora do Loom; decisão humana sobre adquirir
+  `FabricMC/fabric-docs` (licença CC BY-NC-SA 4.0, pausado — ver
+  `docs/worklog/2026-07-16-technical-reference-corpus.md`).

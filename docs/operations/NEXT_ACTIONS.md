@@ -29,19 +29,41 @@ Isso fecha a validação manual das três instâncias MultiMC definidas em
 `MULTIMC_MANUAL_SETUP.md`, somada ao servidor de desenvolvimento via
 Gradle/Loom `runServer` (já `PROVEN`). Gameplay do Harvester **não iniciado**.
 
+- **Investigação e seleção do hook de quebra de bloco (Stage 0)**: **concluída
+  e revisada**. Pesquisa original identificou (corretamente) que a
+  StationAPI não expõe evento/API pública suficiente; uma premissa
+  arquitetural incorreta (servidor integrado em singleplayer) foi
+  identificada e corrigida — ver
+  `docs/worklog/2026-07-16-block-break-hook-research-revision.md`. ADR 0002
+  Revisão 2 propõe dois adaptadores de Mixin (singleplayer client-only,
+  multiplayer/servidor dedicado server-only). Status: `Proposed`, nenhuma
+  implementação realizada.
+- **Auditoria de paridade do `PARITY_SPEC.md`**: **concluída**. 23 requisitos
+  auditados, 7 gaps reconciliados, 8 questões de design registradas como
+  `OPEN` (`Q0002`–`Q0009`). Ver `docs/worklog/2026-07-16-parity-spec-gap-audit.md`.
+- **Corpus técnico de referência**: **estabelecido**. Ver
+  `docs/sources/TECHNICAL_REFERENCE_INDEX.md`.
+
 ## Próxima Ação Exata
 
-1. **Investigação e seleção do hook de quebra de bloco (Stage 0)**:
-   - **Pré-condição**: gate de runtime do cliente MultiMC fechado (ver acima).
-   - **Ação**: seguir a ordem obrigatória do `AGENTS.md` (API pública da
-     StationAPI → evento → callback/extensão estável → access widener → Mixin
-     mínimo). Identificar o ponto de interoperação para quebra de bloco,
-     avaliar alternativas antes de qualquer Mixin, e documentar alvo, lado,
-     ponto de injeção, motivo, alternativas avaliadas, risco de conflito,
-     invariantes e comportamento de falha, conforme `docs/MODDING_STANDARDS.md`
-     seção 4.
-   - **Critério de Conclusão**: decisão registrada (API/evento/Mixin) com
-     justificativa e riscos, sem implementação de gameplay ainda.
+1. **Revisar a ADR 0002 usando o corpus técnico consolidado**:
+   - **Pré-condição**: corpus técnico disponível (ver
+     `docs/sources/TECHNICAL_REFERENCE_INDEX.md`) e relatório de readiness
+     (`docs/research/ADR_0002_SOURCE_READINESS.md`, atualmente
+     `PARTIALLY_READY`).
+   - **Ação**: reler as afirmações da ADR 0002 contra as fontes agora
+     corretamente pinadas (StationAPI na tag `2.0.0-alpha.6.2`, não em
+     `develop`; extensão Loom da Babric em `dev/1.10`, não em `dev/1.11`),
+     reconstruindo separadamente os fluxos singleplayer e multiplayer com
+     citação direta ao código-fonte pinado antes de qualquer Mixin.
+   - **Critério de Conclusão**: ADR 0002 revisada e aprovada por decisão
+     humana explícita; questões `Q0002`–`Q0009` resolvidas ou
+     conscientemente aceitas.
+2. **Menores experimentos independentes** (somente após aprovação da ADR):
+   Experimento A (singleplayer: observar e logar uma quebra local uma única
+   vez) e Experimento B (multiplayer: observar e logar uma quebra processada
+   pelo servidor uma única vez) — nenhum implementa cadeia, config,
+   keybinding, ou altera drops/durabilidade.
 
 ---
 
@@ -49,9 +71,11 @@ Gradle/Loom `runServer` (já `PROVEN`). Gameplay do Harvester **não iniciado**.
 
 - **Qualificação do Servidor Dedicado em Runtime (instalação limpa fora do
   Loom)**: ainda **PENDENTE**. Distinto do `runServer` de desenvolvimento
-  (já `PROVEN`). Por decisão explícita do operador em 2026-07-16, esta
-  pendência não bloqueia o início da investigação do hook de quebra de bloco,
-  mas deve ser fechada antes de qualquer release.
+  (já `PROVEN`). Não bloqueia a revisão da ADR, mas deve ser fechada antes
+  de qualquer release.
+- **Decisão humana sobre `FabricMC/fabric-docs`**: aquisição pausada por
+  licença CC BY-NC-SA 4.0 — ver
+  `docs/worklog/2026-07-16-technical-reference-corpus.md`.
 
 ---
 
