@@ -6,41 +6,48 @@
 - Workspace: %USERPROFILE%\Software\minecraft_modding
 - Objetivo: Criar uma memória operacional persistente, concisa e versionável, resistente a compactações e trocas de agente, sem armazenar chain of thought ou material sensível.
 
-## Estado inicial
-- Repositório do Harvester com build qualificado e sem gameplay, no HEAD `465218d`.
-- Repositório `better-beta-program` no HEAD `ac0050f`.
+## Estado inicial deste checkpoint
+- Repositório do Harvester no HEAD `36e4f510368afc3b76fb6dfa69ac5aa621ac6f75`,
+  working tree limpa.
+- Repositório `better-beta-program` no HEAD
+  `80d1cf6b910d47b42080a9b26671aa503dfe3abb`, working tree limpa.
 
 ## Trabalho realizado
-1. **Verificação de build a partir do HEAD**: Reexecutado `./gradlew.bat clean check build` com Java 17 Temurin a partir do HEAD commitado no Harvester (`7889f61`). O build passou com sucesso em 14s, produzindo o JAR idêntico com SHA-256 `3BEB4629B0EB44FA888CC572C1D96DCBC9A67719AEE40673CA05AB216C846F67`.
-2. **Cálculo de SHA-256 de Backups**: Calculados e registrados os hashes de todos os arquivos sob `_legacy\harvester-backups\`.
-3. **Memória Persistente**: Criados os arquivos `PROJECT_MEMORY.md`, `.local\README.md` (e exclusão no `.gitignore`), `MEMORY_POLICY.md`, `OPEN_QUESTIONS.md`, `NEXT_ACTIONS.md`, `CURRENT_STATE.md` e a primeira entrada do `worklog/`.
-4. **Comits Locais**: Comitadas as alterações de `.gitignore` no Harvester e as atualizações de memória persistente no `better-beta-program` em commits isolados.
-5. **Recriação do Bundle**: Recreado e verificado `harvester-full.bundle` para conter o histórico atualizado de commits.
+1. **Fechamento do gate `b1.7.3 - Harvester Dev Test`**: Incorporada a
+   confirmação direta do operador (common/client entrypoints, ciclo de vida
+   completo de mundo, encerramento limpo com exit code 0, warnings não
+   bloqueadores observados).
+2. **Evidência sanitizada preservada**: Criado
+   `minecraft-b1.7.3-harvester/docs/test-evidence/2026-07-16-harvester-dev-test-multimc.md`,
+   sem token, username ou caminho pessoal, deixando explícito que se baseia em
+   observação direta do operador, não em log de cliente capturado.
+3. **Memória operacional atualizada**: `NEXT_ACTIONS.md`, `CURRENT_STATE.md`,
+   `PROJECT_MEMORY.md` (canônico e raiz local) atualizados para refletir as
+   três instâncias MultiMC `PROVEN` e avançar a próxima ação exata para a
+   investigação do hook de quebra de bloco (Stage 0).
+4. **Novo worklog**: Criado
+   `better-beta-program/docs/worklog/2026-07-16-harvester-dev-test-gate-closure.md`
+   fechando formalmente este gate.
+5. **Comits Locais**: Um commit no Harvester (evidência sanitizada) e dois
+   commits isolados no `better-beta-program` (memória operacional; worklog).
 
 ## Comandos relevantes
-```powershell
-$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"
-.\gradlew.bat clean check build
-git bundle create harvester-full.bundle --all
-git bundle verify harvester-full.bundle
-```
+Nenhum comando de build/bundle foi reexecutado neste checkpoint — apenas
+documentação. `harvester-full.bundle` permanece **desatualizado** em relação
+ao HEAD atual do Harvester (falta o commit de evidência do Dev Test); recriar
+antes da próxima operação de risco no Git.
 
-## Arquivos criados
-- `PROJECT_MEMORY.md` (no workspace root)
-- `.local\README.md` (no workspace root)
-- `better-beta-program\docs\operations\CURRENT_STATE.md`
-- `better-beta-program\docs\operations\MEMORY_POLICY.md`
+## Arquivos criados neste checkpoint
+- `minecraft-b1.7.3-harvester\docs\test-evidence\2026-07-16-harvester-dev-test-multimc.md`
+- `better-beta-program\docs\worklog\2026-07-16-harvester-dev-test-gate-closure.md`
+
+## Arquivos modificados neste checkpoint
 - `better-beta-program\docs\operations\NEXT_ACTIONS.md`
-- `better-beta-program\docs\operations\OPEN_QUESTIONS.md`
-- `better-beta-program\docs\worklog\2026-07-16-foundation-qualification.md`
-- `better-beta-program\workspace-template\AGENTS.md`
-- `better-beta-program\workspace-template\PROJECT_MEMORY.md`
-- `better-beta-program\workspace-template\.local\README.md`
-
-## Arquivos modificados
-- `AGENTS.md` (no workspace root)
-- `minecraft-b1.7.3-harvester\.gitignore`
-- `better-beta-program\.gitignore`
+- `better-beta-program\docs\operations\CURRENT_STATE.md`
+- `better-beta-program\docs\operations\PROJECT_MEMORY.md`
+- `better-beta-program\docs\operations\HANDOFF_STATUS.md` (este arquivo)
+- `PROJECT_MEMORY.md` (raiz local, fora do Git)
+- `HANDOFF_STATUS.md` (raiz local, fora do Git)
 
 ## Arquivos removidos
 Nenhum.
@@ -50,37 +57,30 @@ Nenhum.
 ### better-beta-program
 - Branch: `main`
 - Estado observado antes deste checkpoint:
-  HEAD: `48361f13ebca548c710750456c26ea4e7ba0c666`
+  HEAD: `80d1cf6b910d47b42080a9b26671aa503dfe3abb`
   Para consultar o HEAD atual: `git rev-parse HEAD`
   (este documento é versionado no próprio repositório; o commit que o grava
   necessariamente avança o HEAD para além do valor acima — não declarar um HEAD
   definitivo aqui.)
 - Working tree antes deste checkpoint: Limpa
-- Commits locais conhecidos até este checkpoint:
-  - `ac0050fa7b7cab05ecca8e976c9d5773904290b8` (`docs: qualify reference register and platform dependencies`)
-  - `46632f852f9e6b029f064ac03f6614fb13e9d9ce` (`docs: preserve environment and handoff records`)
-  - `f1c61cd673e4499d63cdca6164f9b8c0678d8a70` (`docs: establish persistent project memory`)
-  - `5a579e1cc2ff708661839d1eca3c5c03d02c6d62` (`docs: record current foundation checkpoint`)
-  - `48361f13ebca548c710750456c26ea4e7ba0c666` (`docs: harden persistent memory consistency`)
+- Commits locais deste checkpoint:
+  - `a0990ed3eb4caa9700effdbbb45a7adaf9093f8e` (`docs: close Harvester Dev Test MultiMC gate`)
+  - `668c733ce53de6b581f46a8b699c1b8853aafd79` (`docs: add worklog for Harvester Dev Test gate closure`)
 - Remote: `https://github.com/SFaguiar/better-beta-program.git`
 
 ### minecraft-b1.7.3-harvester
 - Branch: `port/stationapi-v2`
-- HEAD: `36e4f510368afc3b76fb6dfa69ac5aa621ac6f75` (repositório externo a este
+- HEAD: `f901a746f4271bb91fb5d4ca48d36e7e9cb993f1` (repositório externo a este
   documento — não sofre do problema de autorreferência)
 - Working tree: Limpa
-- Commits locais:
-  - `b4c969892ca8c4b73815c96a0385ff48eaeeaeed` (`build: pin loader and align logging dependencies`)
-  - `319c21c6ec36aa9c324e80edec05b200da577029` (`refactor: use the qualified logging facade`)
-  - `465218d0ee68d4d5d2a1e439c5d4af0101030306` (`docs: record qualified foundation evidence`)
-  - `9fa3fd3d5337bd71a9a3b556612e60dfd4b8cb22` (`docs: confirm build executed from committed HEAD`)
-  - `7889f61b3a83bfb19c2882f4a12b050f8ead4611` (`chore: ignore local memory folders and files`)
-  - `36e4f510368afc3b76fb6dfa69ac5aa621ac6f75` (`docs: preserve sanitized runServer runtime evidence`)
+- Commit local deste checkpoint:
+  - `f901a746f4271bb91fb5d4ca48d36e7e9cb993f1` (`docs: record Harvester Dev Test MultiMC gate as closed`)
 - Remote: `https://github.com/SFaguiar/minecraft-b1.7.3-harvester.git`
 
 ## Build
-- Qualificado e verificado offline com Java 17 Temurin, revalidado no commit HEAD
-  `36e4f51` (posterior ao commit de evidência do `runServer`).
+- Qualificado e verificado offline com Java 17 Temurin no commit HEAD `36e4f51`;
+  nenhuma mudança de código desde então (o commit `f901a74` deste checkpoint é
+  apenas documentação).
 - Tempo de compilação: 35s.
 - Resultado: Sucesso (`BUILD SUCCESSFUL`).
 
@@ -91,12 +91,21 @@ Nenhum.
     alcançado, sem falha bloqueadora de loader).
   - `b1.7.3 - StationAPI Baseline`: **PROVEN** (confirmação direta do operador —
     menu alcançado, sem falha bloqueadora de Mixin/metadata).
-  - Ausência completa de warnings/erros não fatais nesses dois testes:
-    **INCONCLUSIVE** (nenhum log de cliente sanitizado foi preservado).
-  - `b1.7.3 - Harvester Dev Test` (client): **Pendente**.
+  - `b1.7.3 - Harvester Dev Test` (client): **PROVEN** (confirmação direta do
+    operador — common e client entrypoints executados, dedicated-server
+    entrypoint ausente como esperado, mundo criado/salvo/reaberto na mesma
+    sessão e após reinício completo, encerramento limpo com exit code 0; ver
+    `minecraft-b1.7.3-harvester/docs/test-evidence/2026-07-16-harvester-dev-test-multimc.md`).
+  - Ausência completa de warnings/erros não fatais em todos os três testes de
+    cliente: **INCONCLUSIVE** (nenhum log sanitizado preservado para
+    `Babric Clean`/`StationAPI Baseline`; para `Harvester Dev Test`, warnings
+    não bloqueadores foram de fato observados: `Shift.BY` Mixin, metadata não
+    SemVer de `unsafeevents`, JInput/Windows 11, tentativa legada de acesso a
+    `s3.amazonaws.com/MinecraftResources/`).
   - Servidor dedicado via Gradle/Loom `runServer`: **PROVEN** (ver
     `minecraft-b1.7.3-harvester/docs/test-evidence/2026-07-16-runserver-runtime.md`).
-  - Servidor dedicado em instalação limpa fora do Loom: **INCONCLUSIVE/Pendente**.
+  - Servidor dedicado em instalação limpa fora do Loom: **PENDENTE** (não
+    bloqueador para a próxima etapa técnica).
 
 ## Artefatos e hashes
 - Artefato compilado: `harvester-b1.7.3-2.0.0-alpha.1.jar`
@@ -122,40 +131,52 @@ Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups`
 - Verificação do Git bundle legado foi efetuada e passou com sucesso.
 
 ## Conclusões
-- **PROVEN**: O build do mod compilou com sucesso a partir do HEAD commitado `7889f61b3a83bfb19c2882f4a12b050f8ead4611` com a working tree limpa.
+- **PROVEN**: O build do mod compilou com sucesso a partir do HEAD commitado `36e4f510368afc3b76fb6dfa69ac5aa621ac6f75` com a working tree limpa.
 - **PROVEN**: A integridade do backup do histórico legado (ModLoader `v1.0.0`) está garantida por meio do bundle privado verificado.
 - **STRONG_INFERENCE**: A substituição do facade SLF4J pelo Log4j impede warnings de inicialização de log em servidores dedicados e clientes.
-- **PROVEN** (confirmação direta do operador): `Babric Clean` e
-  `StationAPI Baseline` chegaram ao menu em MultiMC sem falha bloqueadora.
-- **INCONCLUSIVE**: ausência completa de warnings/erros não fatais nesses dois
-  testes de cliente, por falta de log sanitizado preservado.
+- **PROVEN** (confirmação direta do operador): `Babric Clean`,
+  `StationAPI Baseline`, e `Harvester Dev Test` chegaram ao menu/estado
+  esperado em MultiMC sem falha bloqueadora.
+- **PROVEN**: common e client entrypoints do Harvester executados em MultiMC;
+  ciclo de vida completo de mundo (criação, salvamento, reabertura na mesma
+  sessão, reabertura após reinício completo); encerramento limpo com exit
+  code 0.
+- **INCONCLUSIVE**: ausência completa de warnings/erros não fatais nos testes
+  de cliente — warnings não bloqueadores foram de fato observados no
+  `Harvester Dev Test` (listados na seção Testes acima); `Babric Clean`/
+  `StationAPI Baseline` continuam sem log sanitizado para checar.
 - **PROVEN**: o servidor de desenvolvimento via Gradle/Loom `runServer` carregou
   StationAPI e os entrypoints comum/servidor do Harvester, atingiu `Done`,
   processou `stop`, salvou chunks e encerrou normalmente.
-- **INCONCLUSIVE**: o carregamento do Harvester client em MultiMC, a criação de
-  mundo com o artefato instalado, o comportamento do servidor dedicado em
-  instalação limpa fora do Loom, e a compatibilidade profunda com saves
-  permanecem inconclusivos até a execução integrada.
+- **PENDING**: o comportamento do servidor dedicado em instalação limpa fora
+  do Loom permanece pendente (não bloqueador); a compatibilidade profunda com
+  saves e mods de terceiros também permanece pendente.
+- **Não iniciado**: funcionalidades de gameplay do Harvester.
 
 ## Riscos
 - Risco de conflito de Mixins não detectado em tempo de compilação.
-- Risco de discrepância de log e dependências no runtime do cliente.
+- Risco de discrepância de log e dependências em servidor dedicado fora do
+  Loom (ainda não testado).
+- `harvester-full.bundle` desatualizado em relação ao HEAD atual do Harvester
+  (falta o commit de evidência do Dev Test); recriar antes da próxima operação
+  de risco no Git do Harvester.
 
 ## Ações humanas pendentes
 - Autenticação de credenciais via `gh auth login`.
-- Execução do checklist do MultiMC para validar o runtime da instância
-  `b1.7.3 - Harvester Dev Test`.
-- Instalação e teste manual do JAR gerado nessa instância.
+- Qualificação do servidor dedicado em instalação limpa fora do Loom (não
+  bloqueador para a próxima etapa técnica).
 
 ## Próxima ação exata
-1. Copiar a instância `b1.7.3 - StationAPI Baseline` (já qualificada) e renomear
-   para `b1.7.3 - Harvester Dev Test`.
-2. Adicionar `harvester-b1.7.3-2.0.0-alpha.1.jar` em **Loader mods**.
-3. Lançar e inspecionar os logs: esperar common entrypoint e client entrypoint;
-   dedicated-server entrypoint não é esperado neste contexto.
+Investigação e seleção do hook de quebra de bloco (Stage 0), seguindo a ordem
+obrigatória do `AGENTS.md` (API pública da StationAPI → evento → callback/
+extensão estável → access widener → Mixin mínimo), documentando alvo, lado,
+ponto de injeção, motivo, alternativas avaliadas, risco de conflito,
+invariantes e comportamento de falha antes de qualquer implementação. Nenhuma
+mecânica de gameplay deve ser implementada nesta etapa.
 
 ## Proibições para o próximo agente
 - **PROIBIDO** fazer push para repositórios remotos.
 - **PROIBIDO** criar ou publicar releases oficiais.
-- **PROIBIDO** implementar mecânicas de gameplay do Harvester.
+- **PROIBIDO** implementar mecânicas de gameplay do Harvester nesta etapa —
+  apenas pesquisa e seleção do hook.
 - **PROIBIDO** utilizar Prism Launcher.
