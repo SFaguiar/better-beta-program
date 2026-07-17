@@ -7,6 +7,18 @@
     branch (or detached HEAD note), full commit hash, commit date, dirty state,
     presence of a LICENSE file, and whether the path is missing entirely.
 
+    Also separately discovers bare mirror repositories (directories ending in
+    ".git" with no working tree, e.g. a `git clone --mirror` snapshot). A bare
+    mirror has no working tree, so it cannot be "dirty" and is never subject to
+    filesystem filename restrictions (e.g. NTFS-invalid characters) that can
+    prevent a normal checkout from materializing every file on disk. Where a
+    bare mirror exists alongside a normal working checkout of the same
+    upstream, the mirror is the canonical integrity reference for that
+    source's object graph - the working checkout is only a convenience copy
+    for reading/searching, and any dirty state on it (e.g. a permanently
+    unmaterializable file) does not by itself indicate corruption as long as
+    the mirror's object for that path is intact.
+
     This script is READ-ONLY by design. It never clones, pulls, fetches, resets,
     checks out, deletes, or moves anything. It only reads Git metadata that is
     already on disk.
@@ -174,12 +186,69 @@ foreach ($dir in $gitDirs) {
     Write-Host ''
 }
 
+# Discover bare mirror repositories: directories named "*.git" (but not the
+# literal ".git" metadata folder of a normal checkout) that are themselves a
+# bare repository. These have no working tree and are read exactly like any
+# other repo via `git -C <path>`, except "status --porcelain" (dirty state)
+# does not apply to them.
+$bareCandidates = Get-ChildItem -LiteralPath $referenceRoot -Recurse -Force -Directory -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -like '*.git' -and $_.Name -ne '.git' } |
+    Sort-Object FullName
+
+$bareResults = New-Object System.Collections.Generic.List[object]
+
+foreach ($dir in $bareCandidates) {
+    $isBare = (Invoke-GitReadOnly -RepoPath $dir.FullName -GitArgs @('rev-parse', '--is-bare-repository')).Output
+    if ($isBare -ne 'true') { continue }
+
+    $relativePath = $dir.FullName.Substring($referenceRoot.Length).TrimStart('\', '/')
+    $remote = (Invoke-GitReadOnly -RepoPath $dir.FullName -GitArgs @('remote', 'get-url', 'origin')).Output
+    if (-not $remote) { $remote = '(no origin remote)' }
+    $head = (Invoke-GitReadOnly -RepoPath $dir.FullName -GitArgs @('rev-parse', 'HEAD')).Output
+    $commitDate = (Invoke-GitReadOnly -RepoPath $dir.FullName -GitArgs @('log', '-1', '--format=%cI')).Output
+
+    # Best-effort: if a sibling working checkout shares this mirror's base name
+    # (e.g. "mixin-wiki.mirror.git" next to "mixin-wiki"), note the pairing.
+    $pairedCheckout = $null
+    if ($dir.Name -match '^(?<base>.+)\.mirror\.git$') {
+        $candidatePath = Join-Path $dir.Parent.FullName $Matches.base
+        if (Test-Path -LiteralPath (Join-Path $candidatePath '.git')) {
+            $pairedCheckout = ($candidatePath.Substring($referenceRoot.Length)).TrimStart('\', '/')
+        }
+    }
+
+    $bareEntry = [pscustomobject]@{
+        Path           = $relativePath
+        Remote         = $remote
+        HEAD           = $head
+        CommitDate     = $commitDate
+        PairedCheckout = $pairedCheckout
+    }
+    $bareResults.Add($bareEntry) | Out-Null
+
+    Write-Host "=== $relativePath (bare mirror) ===" -ForegroundColor Magenta
+    Write-Host "  Remote:      $remote"
+    Write-Host "  HEAD:        $head"
+    Write-Host "  Commit date: $commitDate"
+    Write-Host "  Working tree: none (bare) - not subject to filesystem filename restrictions"
+    if ($pairedCheckout) {
+        Write-Host "  Canonical integrity reference for: $pairedCheckout" -ForegroundColor Green
+    }
+    Write-Host ''
+}
+
 Write-Host "=== Summary ===" -ForegroundColor Cyan
 Write-Host "Checkouts found: $($results.Count)"
+Write-Host "Bare mirrors found: $($bareResults.Count)"
 $dirtyOnes = @($results | Where-Object { $_.Dirty })
 Write-Host "Dirty checkouts: $($dirtyOnes.Count)" -ForegroundColor $(if ($dirtyOnes.Count -gt 0) { 'Red' } else { 'Green' })
 if ($dirtyOnes.Count -gt 0) {
-    $dirtyOnes | ForEach-Object { Write-Host "  - $($_.Path) ($($_.DirtyFiles) changed files)" -ForegroundColor Red }
+    $dirtyOnes | ForEach-Object {
+        $path = $_.Path
+        $mirror = $bareResults | Where-Object { $_.PairedCheckout -eq $path } | Select-Object -First 1
+        $note = if ($mirror) { " - canonical integrity reference available: $($mirror.Path) (bare mirror)" } else { '' }
+        Write-Host "  - $path ($($_.DirtyFiles) changed files)$note" -ForegroundColor Red
+    }
 }
 
 $noLicense = @($results | Where-Object { $_.License -eq '(none found)' })

@@ -25,14 +25,18 @@ general manifest by this file; see its own note.
 | `_reference/mappings/biny-mappings-pinned` | calmilamsy/biny-mappings | commit `e1fe071` | `e1fe071e3` | CC0-1.0 | APLICÁVEL DIRETAMENTE | Não | 2026-07-16 | Mappings da versão pinada |
 | `_reference/babric/prism-instance` | babric/prism-instance | `b1.7.3` (tag `c6d4243`) | `c6d4243476` | Nenhuma | APLICÁVEL COM VALIDAÇÃO | Não | 2026-06-17 | Config MultiMC/Babric |
 | `_reference/platform/mixin` | SpongePowered/Mixin | tag `releases/0.8.7` | `4053421aa` | MIT | APLICÁVEL DIRETAMENTE | Não | 2026-07-16 | Fonte do Mixin pinado |
-| `_reference/docs/mixin-wiki` | SpongePowered/Mixin.wiki | `master` | `b2a73a7af` | Não declarada | APLICÁVEL COM VALIDAÇÃO | Sim* | 2026-07-16 | Documentação de Mixin |
+| `_reference/docs/mixin-wiki.mirror.git` | SpongePowered/Mixin.wiki | `master` (mirror bare) | `b2a73a7af` | Não declarada | APLICÁVEL COM VALIDAÇÃO | N/A (bare, sem working tree) | 2026-07-17 | **Referência canônica de integridade** — ver `TECHNICAL_REFERENCE_INDEX.md` |
+| `_reference/docs/mixin-wiki` | SpongePowered/Mixin.wiki | `master` | `b2a73a7af` | Não declarada | APLICÁVEL COM VALIDAÇÃO | Sim* | 2026-07-16 | Cópia de conveniência para consulta (não canônica — ver mirror acima) |
+| `_reference/docs/mixin-wiki-recovered-pages/` | (exportação, não é checkout Git) | — | — (blob `4b966a7bc`) | Não declarada | APLICÁVEL COM VALIDAÇÃO | N/A | 2026-07-17 | Página recuperada + proveniência (fora de qualquer repositório Git) |
 | `_reference/platform/mixinextras` | LlamaLad7/MixinExtras | tag `0.5.0` | `73e5b74a5` | MIT | APLICÁVEL DIRETAMENTE | Não | 2026-07-16 | Dependência transitiva (`@Local` etc.) |
 | `_reference/docs/multimc-wiki` | MultiMC/MultiMC5.wiki | `master` | `9d9d3814d` | Não declarada | APLICÁVEL COM VALIDAÇÃO | Não | 2026-07-16 | Documentação operacional |
-| `_reference/researched-mods` | (múltiplos, pré-existente) | — | — | Variada | Ver conteúdo interno | Não | anterior a esta tarefa | Pesquisa de mods de referência |
+| `_reference/researched-mods` | N/A | — | — | N/A | **RESERVED SCAFFOLDING** | Não | anterior a esta tarefa | Diretório vazio, sem conteúdo (confirmado nesta tarefa) — reservado para pesquisa futura de mods de referência; não listado em `TECHNICAL_REFERENCE_INDEX.md` enquanto permanecer vazio, para não sugerir uma fonte que não existe |
 
 \* `mixin-wiki` tem uma exclusão staged permanente para
 `Flippin'-Mixins,-how-do-they-work?.md` — o caractere `?` é inválido em nomes
 de arquivo no Windows/NTFS; as demais 18 páginas foram checadas com sucesso.
+A integridade do conteúdo completo (incluindo essa página) é garantida pelo
+mirror bare `mixin-wiki.mirror.git` acima, não pelo checkout de trabalho.
 Ver `TECHNICAL_REFERENCE_INDEX.md` para detalhe.
 
 ## Não adquiridos nesta rodada (com motivo)

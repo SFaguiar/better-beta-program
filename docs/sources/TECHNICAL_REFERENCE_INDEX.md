@@ -228,6 +228,37 @@ Experimento mínimo prova o comportamento.
 - Como verificar: ver worklog da aquisição para a evidência completa.
 - Observações: este era o único checkout disponível antes desta auditoria.
 
+## Babric prism-instance (MultiMC-format instance config)
+
+- Tipo: pacote de configuração de instância (formato MultiMC)
+- Projeto: `babric/prism-instance`
+- Versão alvo: N/A (não é uma dependência de build; é uma referência de
+  configuração de instância)
+- Remote: `https://github.com/babric/prism-instance.git`
+- Ref: tag `b1.7.3`
+- Commit: `c6d4243476f2bb94f87405a79eacb362827235bd` (2026-06-17)
+- Caminho local: `_reference/babric/prism-instance` (pré-existente)
+- Licença: nenhum arquivo `LICENSE` encontrado no repositório
+- Aplicabilidade: **APLICÁVEL COM VALIDAÇÃO** — útil como referência de
+  configuração de instância MultiMC/Babric (`instance.cfg`, `mmc-pack.json`,
+  `pack.sh`, `fabric.png`, `README.md`); não é especificação de
+  comportamento de jogo.
+- Autoridade para: exemplo de pacote de componentes/versões de uma
+  instância Babric compatível com MultiMC.
+- Não usar para: nada que implique uso do Prism Launcher — `AGENTS.md`
+  rejeita explicitamente esse launcher. O nome do repositório vem do fato
+  de que "instance pack" é um formato também usado pelo Prism Launcher,
+  mas o formato (`mmc-pack.json`) é o mesmo formato MultiMC que este
+  projeto já usa; a presença deste checkout não implica adoção do Prism
+  Launcher.
+- Estado: Ativo (pré-existente antes desta tarefa; apenas indexado aqui —
+  ver `REFERENCE_MANIFEST.md`, que já o listava sem esta entrada detalhada
+  correspondente, divergência corrigida nesta tarefa).
+- Como atualizar: `git -C _reference/babric/prism-instance pull`.
+- Como verificar: `git -C _reference/babric/prism-instance rev-parse HEAD`
+  deve ser `c6d4243476f2bb94f87405a79eacb362827235bd`.
+- Observações: nenhuma.
+
 ## Intermediary (Babric)
 
 - Tipo: mappings
@@ -319,28 +350,94 @@ Experimento mínimo prova o comportamento.
 
 ## SpongePowered Mixin wiki
 
-- Tipo: wiki
+Três artefatos existem para esta fonte, cada um com um papel distinto. **O
+mirror bare é a referência canônica de integridade** — consulte-o sempre
+que uma afirmação depender de o conteúdo completo da wiki (incluindo a
+página não representável em NTFS) estar íntegro; o working checkout é
+apenas uma cópia de conveniência para leitura/busca, e a exportação
+`recovered-pages` é uma cópia sanitizada e com proveniência registrada da
+única página que o working checkout nunca consegue materializar.
+
+### Mirror bare (referência canônica de integridade)
+
+- Tipo: wiki (mirror bare — sem working tree)
 - Projeto: `SpongePowered/Mixin`
-- Versão alvo: N/A
+- Remote: `https://github.com/SpongePowered/Mixin.wiki.git`
+- Ref: `refs/heads/master` (mirror completo dos refs remotos no momento da
+  criação)
+- Commit: `b2a73a7afcdc979edb0c9df2adcdf16c6232c0c5` (2023-05-31)
+- Caminho local: `_reference/docs/mixin-wiki.mirror.git`
+- Licença: não declarada explicitamente; leitura apenas, não redistribuir
+  (mesma classificação do working checkout).
+- Aplicabilidade: **APLICÁVEL COM VALIDAÇÃO** — é a fonte a citar quando a
+  integridade do objeto (não a legibilidade em disco) importa.
+- Autoridade para: confirmar que o conteúdo completo da wiki (as 19
+  páginas, incluindo a que não pode ser materializada no Windows) existe e
+  é recuperável, sem depender do sistema de arquivos.
+- Estado: Ativo. Criado nesta tarefa via `git clone --mirror` **a partir do
+  checkout local já existente** (`_reference/docs/mixin-wiki`) — nenhuma
+  nova aquisição de rede foi feita; o `remote` foi em seguida apontado para
+  a URL real de upstream para citação correta. Um repositório bare não tem
+  working tree, então a restrição de nome de arquivo do NTFS simplesmente
+  não se aplica a ele — por isso serve como referência de integridade mesmo
+  para o conteúdo que o checkout normal não consegue expor em disco.
+- Como atualizar: `git --git-dir=_reference/docs/mixin-wiki.mirror.git fetch origin` (rede necessária; não feito nesta tarefa).
+- Como verificar: `git --git-dir=_reference/docs/mixin-wiki.mirror.git rev-parse HEAD`
+  deve ser `b2a73a7afcdc979edb0c9df2adcdf16c6232c0c5`;
+  `git --git-dir=_reference/docs/mixin-wiki.mirror.git cat-file -p 4b966a7bc1e6b66970167c8ec171f8191a91497a`
+  deve imprimir 425 linhas (a página completa).
+- Observações: `better-beta-program/tools/audit-reference-corpus.ps1` já
+  detecta este mirror separadamente e o reporta como referência de
+  integridade emparelhada ao checkout de trabalho.
+
+### Working checkout (cópia de conveniência para consulta — limitada pelo NTFS)
+
+- Tipo: wiki (checkout normal, com working tree)
 - Remote: `https://github.com/SpongePowered/Mixin.wiki.git`
 - Ref: `master`
 - Commit: `b2a73a7afcdc979edb0c9df2adcdf16c6232c0c5` (2023-05-31)
 - Caminho local: `_reference/docs/mixin-wiki`
 - Licença: não declarada explicitamente; leitura apenas, não redistribuir.
-- Aplicabilidade: **APLICÁVEL COM VALIDAÇÃO**
-- Autoridade para: conceitos de Mixin, pontos de injeção, casos avançados.
-- Não usar para: nada sem checar contra o código-fonte da versão pinada
-  acima.
-- Estado: Ativo, **com uma limitação de plataforma conhecida**: a página
-  `Flippin'-Mixins,-how-do-they-work?.md` não pôde ser materializada no
-  checkout Windows porque o caractere `?` é inválido em nomes de arquivo no
-  NTFS. O conteúdo dessa página específica não está disponível localmente;
-  as demais 18 páginas da wiki foram checadas com sucesso.
+- Aplicabilidade: **APLICÁVEL COM VALIDAÇÃO** para as 18 páginas presentes
+  em disco; **não é** a referência de integridade (ver mirror acima) — se
+  este checkout e o mirror algum dia divergirem, o mirror vence.
+- Autoridade para: leitura rápida/grep das 18 páginas materializadas.
+- Não usar para: concluir que a wiki "não tem" a página ausente — ela
+  existe (ver mirror e `recovered-pages` abaixo); apenas não pôde ser
+  colocada em disco neste checkout.
+- Estado: Ativo, **com uma limitação de plataforma permanente e esperada**:
+  a página `Flippin'-Mixins,-how-do-they-work?.md` não pôde ser
+  materializada no checkout Windows porque o caractere `?` é inválido em
+  nomes de arquivo no NTFS — `git status` mostra essa página como excluída
+  (`D`) permanentemente; isso é o estado correto e documentado, não uma
+  alteração não autorizada. As demais 18 páginas foram checadas com
+  sucesso.
 - Como atualizar: `git -C _reference/docs/mixin-wiki pull`.
 - Como verificar: `git log -1`.
-- Observações: se o conteúdo da página ausente for necessário, consultar via
-  navegador (`https://github.com/SpongePowered/Mixin/wiki/Flippin'-Mixins,-how-do-they-work%3F`)
-  sem versionar a página.
+
+### Página recuperada (exportação sanitizada — não versionada em nenhum repositório Git)
+
+- Tipo: exportação sanitizada de uma única página, para leitura de
+  conveniência.
+- Caminho local: `_reference/docs/mixin-wiki-recovered-pages/Flippin-Mixins-how-do-they-work.md`,
+  com proveniência completa em
+  `Flippin-Mixins-how-do-they-work.PROVENANCE.md` no mesmo diretório (nome
+  original, commit, blob, SHA-256, URL, licença, procedimento de
+  reconstrução).
+- Fonte: extraída do mirror bare acima via
+  `git --git-dir=_reference/docs/mixin-wiki.mirror.git cat-file -p 4b966a7bc1e6b66970167c8ec171f8191a91497a`
+  — blob idêntico ao do checkout/mirror, SHA-256
+  `73b99ea011a37019064e34da836166df70d53ff222c42ef7aca939ceaa416f1c`.
+- Aplicabilidade: **APLICÁVEL COM VALIDAÇÃO**, mesma classificação das
+  demais páginas da wiki.
+- Não é versionada por nenhum dos dois repositórios do programa (nem
+  `better-beta-program`, nem `minecraft-b1.7.3-harvester`) e não é um novo
+  checkout Git — é um arquivo solto ao lado de seu registro de
+  proveniência. A documentação versionada registra a proveniência e o
+  procedimento de reconstrução, não o conteúdo bruto.
+- Observações: se o mirror ou o checkout de trabalho forem perdidos, este
+  arquivo isolado não é suficiente para reconstituir a integridade — sempre
+  revalidar contra o SHA-256 registrado na proveniência.
 
 ## MixinExtras
 

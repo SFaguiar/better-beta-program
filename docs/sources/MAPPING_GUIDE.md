@@ -27,6 +27,18 @@ project uses, and where each layer lives locally.
      `_reference/mappings/biny-mappings-pinned`
      (`e1fe071e36a7be170bc5d8351b33d9cda43d52b0`). **Cite this one**, not the
      development-tracking checkout, for any claim about current mapped names.
+   - **Format differs between these two checkouts — corrected 2026-07-17.**
+     The pinned commit (2025-07-19) ships mappings as **per-class Enigma
+     `.mapping` files** under `mappings/net/...` (one file per mapped
+     class); there is **no single `b1.7.3.tiny` file** in this checkout.
+     The development-tracking checkout's later HEAD (2026-02-16) ships a
+     **single Tiny v2 file** instead
+     (`mappings/b1.7.3.tiny`) — the project apparently migrated formats
+     between the pinned commit and the later development HEAD. Do not
+     assume the pinned checkout has a `.tiny` file; confirmed by direct
+     listing (`find _reference/mappings/biny-mappings-pinned/mappings`
+     returns only the `argo/`, `net/`, `paulscode/` package directories,
+     no top-level file).
 4. **Legacy MCP names** — the historical Beta-era community mapping used by
    ModLoader/MCP-based mods (including the legacy Harvester 1.x, preserved
    only as behavioral prose per `LEGACY_CONTAINMENT.md`). MCP names are
@@ -39,8 +51,18 @@ project uses, and where each layer lives locally.
 
 ## Where the actual mapping files are
 
-- Named mappings file: `_reference/mappings/biny-mappings-pinned/mappings/b1.7.3.tiny`
-  (Tiny v2: `tiny 2 0 intermediary named`).
+- **Pinned commit** (`biny-mappings-pinned`, `e1fe071e3...` — the one this
+  project actually depends on): **per-class Enigma `.mapping` files** under
+  `_reference/mappings/biny-mappings-pinned/mappings/net/...` (one file per
+  mapped class, e.g.
+  `mappings/net/minecraft/server/network/ServerPlayerInteractionManager.mapping`).
+  There is no single Tiny file in this checkout — confirmed 2026-07-17.
+- **Development-tracking checkout** (`babric/biny-mappings`, later HEAD):
+  a single Tiny v2 file,
+  `_reference/babric/biny-mappings/mappings/b1.7.3.tiny`
+  (`tiny 2 0 intermediary named`). This format **does not exist** at the
+  pinned commit — only cite this file when explicitly discussing the
+  development-tracking checkout, never as if it were the pinned source.
 - Intermediary-only file: `_reference/babric/intermediary/mappings/b1.7.3.tiny`
   (Tiny v1: `v1 intermediary glue server client` — no descriptive names, only
   obfuscated↔intermediary correspondence).
@@ -48,18 +70,22 @@ project uses, and where each layer lives locally.
 ## How to look up a name
 
 Given a class/method you've seen referenced (in a StationAPI Mixin, in
-project code, or in this documentation):
+project code, or in this documentation), against the **pinned** Enigma
+`.mapping` files:
 
-1. `grep` the pinned Biny file
-   (`_reference/mappings/biny-mappings-pinned/mappings/b1.7.3.tiny`) for the
-   named class or method. Tiny v2 format:
+1. Find the file for the named class under
+   `_reference/mappings/biny-mappings-pinned/mappings/net/...` (path
+   mirrors the named package, e.g. `SingleplayerInteractionManager` lives
+   at `mappings/net/minecraft/client/SingleplayerInteractionManager.mapping`).
+   Enigma format:
    ```text
-   c   <intermediary class>   <named class>
-       f   <descriptor>   <intermediary field>   <named field>
-       m   <descriptor>   <intermediary method>   <named method>
+   CLASS <intermediary class> <named class>
+       FIELD <intermediary field> <named field> <descriptor>
+       METHOD <intermediary method> <named method> <descriptor>
+           ARG <index> <name>
    ```
-2. Note the JVM descriptor next to the method (e.g. `(IIII)Z`) — this is the
-   exact signature, required to disambiguate overloads and to write a
+2. Note the JVM descriptor after the method names (e.g. `(III)Z`) — this is
+   the exact signature, required to disambiguate overloads and to write a
    correct `@Mixin` `method =` target.
 3. To confirm client-vs-server side: the class's package
    (`net.minecraft.client...` vs `net.minecraft.server...`) is authoritative
@@ -67,10 +93,22 @@ project code, or in this documentation):
    package doesn't make it explicit (a few classes, e.g. shared `World`
    logic, are common to both sides).
 4. If you only have an **intermediary** name
-   (`net/minecraft/unmapped/C_XXXXXXXX`), search the same pinned Biny file
-   for that intermediary string in the middle column — its named counterpart
-   is the third column of the same line.
-5. If you only have a **legacy MCP name** (from
+   (`net/minecraft/class_NNN` or `method_NNNN`), search the class's own
+   `.mapping` file for that intermediary token — the named counterpart is
+   the next column on the same line. If you don't know which class file to
+   open, `grep -r` the intermediary token across
+   `_reference/mappings/biny-mappings-pinned/mappings/`.
+5. **A method may be declared on a superclass, not the subclass you expect
+   a Mixin to target.** Confirmed case:
+   `breakBlock(IIII)Z` (`method_1716`) is declared on
+   `net/minecraft/client/InteractionManager` (`class_504`), **not** on
+   `SingleplayerInteractionManager`/`MultiplayerInteractionManager`
+   themselves — those two subclasses' `.mapping` files have zero `METHOD`
+   entries for it. A `@Mixin(SingleplayerInteractionManager.class)`
+   targeting an inherited method is standard Sponge Mixin usage; always
+   check the superclass's `.mapping` file if the subclass file doesn't
+   declare the method you're looking for.
+6. If you only have a **legacy MCP name** (from
    `_legacy/harvester-remediation/docs/HOOK.md` or similar), do **not**
    assume a 1:1 mapping. Identify the method's *role* (e.g. "the one place
    that resolves a player's block break in singleplayer") and independently
