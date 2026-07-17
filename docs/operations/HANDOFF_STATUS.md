@@ -45,6 +45,19 @@
 8. **Bundle recriado novamente**: para incluir o commit de atualização do
    `HOOKS.md`, o `harvester-full.bundle` foi recriado e reverificado uma
    segunda vez nesta sessão.
+9. **Auditoria de paridade do `PARITY_SPEC.md`**: 23 requisitos funcionais
+   explícitos auditados contra a documentação e o código-fonte legado
+   (tratados como fonte de requisitos, nunca como prescrição arquitetural).
+   Gap report completo em
+   `better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md`:
+   15 cobertos, 5 parcialmente cobertos, 2 ausentes, 1 ambíguo (conflito
+   direto entre o texto do spec e o comportamento legado comprovado por
+   código — o limite de cadeia inclui ou não o bloco original). Todos os
+   gaps foram reconciliados no `PARITY_SPEC.md` nesta sessão. 8 decisões de
+   design sem precedente legado registradas como `OPEN`
+   (`Q0002`–`Q0009` em `OPEN_QUESTIONS.md`).
+10. **Bundle recriado uma terceira vez**: para incluir o commit de
+    reconciliação do `PARITY_SPEC.md`.
 
 ## Comandos relevantes
 ```powershell
@@ -58,14 +71,17 @@ git bundle verify harvester-full.bundle
 - `better-beta-program\docs\worklog\2026-07-16-harvester-dev-test-evidence-completion.md`
 - `better-beta-program\docs\worklog\2026-07-16-block-break-hook-research.md`
 - `better-beta-program\docs\decisions\0002-block-break-hook-selection.md`
+- `better-beta-program\docs\worklog\2026-07-16-parity-spec-gap-audit.md`
 
 ## Arquivos modificados neste checkpoint
 - `minecraft-b1.7.3-harvester\docs\test-evidence\2026-07-16-harvester-dev-test-multimc.md`
 - `minecraft-b1.7.3-harvester\docs\HOOKS.md`
+- `minecraft-b1.7.3-harvester\docs\PARITY_SPEC.md`
 - `better-beta-program\docs\operations\CURRENT_STATE.md`
 - `better-beta-program\docs\operations\HANDOFF_STATUS.md` (este arquivo)
+- `better-beta-program\docs\operations\OPEN_QUESTIONS.md`
 - `HANDOFF_STATUS.md` (raiz local, fora do Git)
-- `_legacy\harvester-backups\harvester-full.bundle` (recriado duas vezes)
+- `_legacy\harvester-backups\harvester-full.bundle` (recriado três vezes)
 
 ## Arquivos removidos
 Nenhum.
@@ -85,15 +101,18 @@ Nenhum.
   - `45b5ced42957044364ec3f415e5c91f40a5d17e9` (`docs: record Harvester Dev Test evidence completion and bundle recreation`)
   - `da256d1e8ef553de988482c5a85a1249a7fdd198` (`docs: sync versioned handoff with Dev Test evidence completion`)
   - `4cfe58315fa4d8d46e8740199b0b4bfd8178023d` (`docs: research and propose the block-break hook (Stage 0)`)
+  - `68e26db1d782b4a10c0d64266581d39ef9b0fec2` (`docs: finalize checkpoint with Harvester HOOKS.md status and bundle`)
+  - `47d3f02d4da10336bbcd422a730993f432efd97f` (`docs: audit PARITY_SPEC.md and register 8 open design questions`)
 
 ### minecraft-b1.7.3-harvester
 - Branch: `port/stationapi-v2`
-- HEAD: `5e3c6500688f9af163dd8b5205429a000fca4fe3` (repositório externo a este
+- HEAD: `1ece390611f85ab6f312313875b86ee4e02a7ed6` (repositório externo a este
   documento — não sofre do problema de autorreferência)
 - Working tree: Limpa
 - Commits locais deste checkpoint:
   - `f8190a80fd438274023a842a294c3b5fb7963482` (`docs: complement Harvester Dev Test evidence with real client logs`)
   - `5e3c6500688f9af163dd8b5205429a000fca4fe3` (`docs: mark block-break hook research complete, ADR proposed`)
+  - `1ece390611f85ab6f312313875b86ee4e02a7ed6` (`docs: reconcile PARITY_SPEC.md against 23 explicit functional requirements`)
 - Remote: `https://github.com/SFaguiar/minecraft-b1.7.3-harvester.git`
 
 ## Build
@@ -101,8 +120,8 @@ Nenhum.
 - Tempo de compilação: 13s.
 - Resultado: Sucesso (`BUILD SUCCESSFUL`).
 - SHA-256 do JAR idêntico ao de builds anteriores — reprodutibilidade
-  reconfirmada neste terceiro HEAD. Nenhuma mudança de código desde então (o
-  commit `5e3c650` é apenas documentação).
+  reconfirmada neste terceiro HEAD. Nenhuma mudança de código desde então (os
+  commits `5e3c650` e `1ece390` são apenas documentação).
 
 ## Testes
 - **Compilação e Verificação Gate**: Passou via Gradle Wrapper, revalidado no
@@ -136,10 +155,11 @@ Nenhum.
 
 ## Backups
 Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups` e seus hashes SHA-256:
-- `harvester-full.bundle`: `73FE2AF40A0BC6515912A38C99ECEE95FD23FCF6A1E3A3D75DE3C26109D043F4`
-  (recriado uma segunda vez nesta sessão para incluir o commit de status do
-  `HOOKS.md`; `git bundle verify` confirmou histórico completo, 5 refs.
-  Hashes anteriores —
+- `harvester-full.bundle`: `651C4589DC1E40B8B4C5FF4548528EFC6933D7D6569B4D613C73238707E6FD8B`
+  (recriado uma terceira vez nesta sessão para incluir o commit de
+  reconciliação do `PARITY_SPEC.md`; `git bundle verify` confirmou histórico
+  completo, 5 refs. Hashes anteriores —
+  `73FE2AF40A0BC6515912A38C99ECEE95FD23FCF6A1E3A3D75DE3C26109D043F4`,
   `32C9F351196C8373452745CE084E26042B998F74597011196F4F0D66D68A94B9`,
   `DFA539911A1F4FD3BEF9C00E65708EF1D5B1AC25424AB2730355A8200567FBF1`,
   `43E60382E3CAD369BDFB977ADF4BF57ED669246EB9AA04FA066EF7E0745394C5`, e
@@ -182,6 +202,15 @@ Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups`
   do Loom permanece pendente (não bloqueador); a compatibilidade profunda com
   saves e mods de terceiros também permanece pendente.
 - **Não iniciado**: funcionalidades de gameplay do Harvester.
+- **PROVEN**: `PARITY_SPEC.md` auditado contra 23 requisitos funcionais
+  explícitos; 7 gaps (framing, persistência, posição de drop, non-goals
+  permanentes vs temporários, custo do bloco original, ambiguidade do
+  limite) reconciliados no spec nesta sessão.
+- **REFUTED (parcialmente)**: a frase original do spec "bounds the amount of
+  additional work" — o código-fonte legado comprova que o limite inclui o
+  bloco original (`broken = 1`); o spec foi corrigido para expor essa
+  tensão como decisão de design em aberto (`Q0002`), não silenciosamente
+  resolvida em nenhuma direção.
 
 ## Riscos
 - Risco de conflito de Mixins não detectado em tempo de compilação — ver
@@ -189,27 +218,33 @@ Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups`
   Mixins já existentes na StationAPI.
 - Risco de discrepância de log e dependências em servidor dedicado fora do
   Loom (ainda não testado).
+- 8 decisões de design (`Q0002`–`Q0009`) sem precedente legado ou em conflito
+  com o texto do spec permanecem `OPEN` — implementar o hook sem resolvê-las
+  (ou aceitá-las conscientemente) reintroduziria exatamente o tipo de
+  ambiguidade que esta auditoria buscou eliminar.
 
 ## Ações humanas pendentes
 - Autenticação de credenciais via `gh auth login`.
 - Qualificação do servidor dedicado em instalação limpa fora do Loom (não
   bloqueador para a próxima etapa técnica).
-- Aprovação humana da recomendação arquitetural da Fase B antes de qualquer
-  implementação de hook.
+- Aprovação humana da ADR 0002 antes de qualquer implementação de hook.
+- Resolução ou aceitação consciente das questões `Q0002`–`Q0009` em
+  `OPEN_QUESTIONS.md`, antes ou durante a implementação do hook.
 
 ## Próxima ação exata
-A Fase A (preservação do checkpoint) e a Fase B (investigação do hook de
-quebra de bloco, Stage 0) estão concluídas nesta sessão. Ver
+A Fase A (preservação do checkpoint), a Fase B (investigação do hook de
+quebra de bloco, Stage 0), e a auditoria de paridade do `PARITY_SPEC.md`
+estão concluídas nesta sessão. Ver
 `docs/worklog/2026-07-16-block-break-hook-research.md` para a matriz de
-candidatos completa e `docs/decisions/0002-block-break-hook-selection.md`
-(status: Proposed) para a recomendação — um Mixin `@Inject` no `RETURN` de
-`ServerPlayerInteractionManager.tryBreakBlock`, lado servidor, cobrindo
-singleplayer (servidor integrado) e servidor dedicado com o mesmo ponto.
-**Nenhuma implementação de Mixin ou gameplay foi realizada;
-`harvester.mixins.json` permanece vazio.** A próxima ação depende de
-aprovação humana da ADR 0002; após aprovação, o passo seguinte é o menor
-experimento possível (observar e logar uma quebra, sem cadeia/config/
-keybinding), ainda não executado.
+candidatos completa, `docs/decisions/0002-block-break-hook-selection.md`
+(status: Proposed) para a recomendação, e
+`docs/worklog/2026-07-16-parity-spec-gap-audit.md` para o gap report
+completo dos 23 requisitos. **Nenhuma implementação de Mixin ou gameplay foi
+realizada; `harvester.mixins.json` permanece vazio.** A próxima ação depende
+de: (1) aprovação humana da ADR 0002, e (2) resolução ou aceitação
+consciente das 8 questões `OPEN` (`Q0002`–`Q0009`). Só então o passo
+seguinte é o menor experimento possível (observar e logar uma quebra, sem
+cadeia/config/keybinding), ainda não executado.
 
 ## Proibições para o próximo agente
 - **PROIBIDO** fazer push para repositórios remotos.
