@@ -119,6 +119,15 @@ Fotografia do estado operacional atualizado em cada checkpoint do programa.
   `READY_FOR_APPROVAL` para a arquitetura, `PROVISIONAL UNTIL EXPERIMENT`
   para detalhes de injeção; permanece `Status: Proposed` até aprovação
   humana explícita).
+- **Ledger de conhecimento estabelecido (2026-07-17)**: mecanismo
+  permanente de conhecimento técnico validado por evidência em
+  `docs/knowledge/` (claims/experiments/discrepancies, templates,
+  auditor read-only `tools/audit-knowledge-ledger.ps1`). Nove claims
+  iniciais registradas (`CLM-0001`–`CLM-0009`), um experimento
+  (`EXP-0001`), duas discrepâncias (`DSC-0001`, `DSC-0002`) — todas
+  sustentadas por evidência já coletada nesta sessão. Índice canônico:
+  `docs/knowledge/CLAIM_INDEX.md`. O ledger é conhecimento derivado, nunca
+  substitui a evidência primária que cita.
 - **Saneamento final do corpus (2026-07-17)**: página da wiki do Mixin
   (`Flippin'-Mixins,-how-do-they-work?.md`, não representável em NTFS)
   recuperada via um mirror bare (`_reference/docs/mixin-wiki.mirror.git`,
