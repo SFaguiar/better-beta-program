@@ -1,25 +1,150 @@
 # ADR 0002: block-break hook selection (Stage 0)
 
-- Status: **Proposed (Revision 2)** — awaiting human approval; no implementation exists yet; **blocked pending the additional source review described below**.
-- Date: 2026-07-16 (revised 2026-07-16)
+- Status: **Proposed (Revision 3)** — awaiting human approval; no implementation exists yet. The two-adapter architecture and shared domain service are assessed **`READY_FOR_APPROVAL`**; exact injection points, Mixin priorities/ordering, state-capture mechanics, and `@Local` usage remain **`PROVISIONAL UNTIL EXPERIMENT`** — see the Revision 3 note below. Approving this ADR's architecture does not itself validate every injector detail; those are confirmed empirically by the two minimal experiments, not by this document.
+- Date: 2026-07-16 (revised 2026-07-16, re-revised 2026-07-17)
 
-## Blocking note (technical reference corpus task, 2026-07-16)
+## Blocking note (technical reference corpus task, 2026-07-16) — resolved by Revision 3
 
-This ADR is not being revised in this pass. A technical reference corpus was
-acquired and fixed to the project's exact pinned versions (StationAPI,
-Fabric Loader, Sponge Mixin, MixinExtras, Babric Loom extension, Biny
-mappings — see
-`better-beta-program/docs/sources/TECHNICAL_REFERENCE_INDEX.md`), correcting
-two checkouts that were previously on the wrong ref (StationAPI was on
-`develop` instead of the pinned tag; the Babric Loom extension was on the
-wrong branch for the pinned plugin version). Several of this ADR's
-supporting claims were originally read against those wrong-ref checkouts and
-should be revalidated against the now-correctly-pinned sources before this
-ADR is approved. See
-`better-beta-program/docs/research/ADR_0002_SOURCE_READINESS.md` for the
-full gap list and readiness assessment (`PARTIALLY_READY`). This ADR remains
-`Proposed` until that review happens and is approved separately — no Mixin
-implementation may proceed before then.
+This note originally deferred the source re-verification it describes.
+That re-verification has now happened (Revision 3, below), using the same
+corpus this note refers to
+(`better-beta-program/docs/sources/TECHNICAL_REFERENCE_INDEX.md`) — kept
+here unedited as a historical record of why the review was needed; do not
+re-read it as still-pending.
+
+A technical reference corpus was acquired and fixed to the project's exact
+pinned versions (StationAPI, Fabric Loader, Sponge Mixin, MixinExtras,
+Babric Loom extension, Biny mappings), correcting two checkouts that were
+previously on the wrong ref (StationAPI was on `develop` instead of the
+pinned tag; the Babric Loom extension was on the wrong branch for the
+pinned plugin version). Several of this ADR's supporting claims were
+originally read against those wrong-ref checkouts and needed revalidation
+against the now-correctly-pinned sources. See
+`better-beta-program/docs/research/ADR_0002_SOURCE_READINESS.md` (now
+`READY_FOR_APPROVAL`, previously `PARTIALLY_READY`) for the full gap list
+and its resolution.
+
+## Revision 3 note (source-grounded re-verification, 2026-07-17)
+
+Every claim in Revision 2 that depended on the wrong-ref checkouts
+(`_reference/stationapi` on `develop`, `_reference/babric/babric-loom-plugin`
+on `dev/1.11`) has been independently re-confirmed against the
+correctly-pinned sources
+(`_reference/platform/stationapi-release` @ tag `2.0.0-alpha.6.2`,
+`_reference/platform/babric-loom-plugin-1.10` @ branch `dev/1.10`,
+`_reference/platform/mixin` @ tag `releases/0.8.7`,
+`_reference/platform/mixinextras` @ tag `0.5.0`,
+`_reference/platform/fabric-loader` @ tag `0.18.4`). No contradiction was
+found; the two-adapter architecture is unchanged. What follows are
+refinements and one correction, each cited to an exact file/line in the
+pinned checkouts.
+
+**No mixin, gameplay, or configuration code was written to produce this
+revision.**
+
+1. **`finishMining` is not an independent fallback target — correction.**
+   Revision 2 listed `ServerPlayerInteractionManager.finishMining(III)Z` as
+   "the fallback if `tryBreakBlock` is not the right point." This was
+   imprecise: `finishMining` is not itself a Mixin target anywhere in the
+   pinned StationAPI source — it only appears as the `target` of an
+   `@At(value="INVOKE", shift=At.Shift.BEFORE)` selector **inside**
+   `tryBreakBlock`'s own StationAPI cache-priming inject
+   (`station-flattening-v0/.../mixin/flattening/server/class_70Mixin.java`,
+   the inject named `stationapi_cacheBlockState`). In other words,
+   `tryBreakBlock` already calls `finishMining` internally as part of its
+   own body — they are not two independent, mutually exclusive candidates.
+   If the minimal experiment finds `tryBreakBlock`'s `RETURN` point
+   unsuitable, injecting at `finishMining`'s own `RETURN` becomes relevant
+   only in relation to *where inside that call chain* state should be
+   captured, not as an unrelated alternative method.
+2. **Mixin ordering — precise mechanism, not "no dependency" in the
+   abstract.** Sponge Mixin 0.8.7 orders same-target injectors by
+   `priority` first (lower priority number applies first, default `1000`
+   for both StationAPI's and any future Harvester Mixin), and **ties are
+   broken by mixin-config registration order** — a global counter assigned
+   when each `MixinInfo` is constructed
+   (`org.spongepowered.asm.mixin.transformer.MixinInfo.compareTo`;
+   `Mixin.java` priority Javadoc). This means execution order between a
+   Harvester `@Inject(RETURN)` and StationAPI's `stationapi_clearCache`
+   **is not fully under either mod's control** at default priority — but,
+   as already designed, this does not threaten correctness: the Harvester
+   inject only reads `cir.getReturnValue()` and writes to its own
+   `@Unique` field, never calling `setReturnValue()`/`cancel()` and never
+   reading StationAPI's private cache field, so no execution-order
+   dependency exists regardless of which one runs first. No explicit
+   Mixin `priority` is required for correctness; if deterministic ordering
+   is ever wanted for diagnostic/testing clarity, a `priority` value is
+   available but is not a correctness requirement.
+3. **`require`/`expect` — already configured correctly.**
+   `Inject.require()` defaults to `-1`, which falls back to the owning
+   `MixinConfig`'s `defaultRequireValue`, itself defaulting to `0` (silent
+   soft-fail) unless overridden. `minecraft-b1.7.3-harvester/src/main/resources/harvester.mixins.json`
+   **already declares** `"injectors": { "defaultRequire": 1 }` — confirmed
+   by direct read of that file, not inferred. This means any future
+   Harvester Mixin that fails to find its injection point will already
+   fail loudly (`InjectionError`) by the project's own existing
+   configuration, satisfying `docs/ENGINEERING_STANDARDS.md`/
+   `docs/MODDING_STANDARDS.md`'s requirement that Mixin application
+   failures be visible. No further configuration change is needed for
+   this.
+4. **`@Redirect` conflict mechanism — confirms, doesn't just assume, the
+   existing rejection of redirecting `Block.afterBreak`.** When two mods
+   `@Redirect` the same call site, Sponge Mixin lets only the
+   higher-priority one apply; the other is **silently skipped with a log
+   warning**, not an exception (unless the first redirect used `@Final`).
+   Since StationAPI already redirects `Block.afterBreak` in both flows,
+   a Harvester `@Redirect` on the same call site would either silently
+   lose (most likely, at equal default priority, since StationAPI's
+   mixin config registers first) or, if it somehow won, silently break
+   StationAPI's flattening logic — reinforcing, with the exact mechanism,
+   why this candidate stays rejected.
+5. **MixinExtras `@Local` availability and bootstrap — corrected from
+   `INCONCLUSIVE` to `PROVEN` using real runtime evidence, not just
+   source reading.** Both the client (MultiMC `Harvester Dev Test`
+   instance, `.minecraft/logs/latest.log`) and the server (three separate
+   Gradle `runServer` daemon logs, `Starting minecraft server version
+   Beta 1.7.3` confirmed present in each) print the identical line:
+
+   ```text
+   [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+   ```
+
+   This is `PROVEN`, on **both** sides, from actual execution logs already
+   produced by this project's own prior manual test sessions — not
+   inferred from MixinExtras' README. The `(FabricLoader/MixinExtras|Service)`
+   logger tag indicates Fabric Loader itself bootstraps the MixinExtras
+   service automatically (consistent with MixinExtras' own documentation
+   that "FabricLoader 0.15.0+ includes MixinExtras already" — and this
+   project's pinned Fabric Loader is the official `net.fabricmc:fabric-loader`
+   at `0.18.4`, not a Babric fork, per the corrected dependency finding
+   already in `TECHNICAL_REFERENCE_INDEX.md`). **No manual
+   `IMixinConfigPlugin`/`MixinExtrasBootstrap.init()` call is proposed** —
+   there is no reproduced failure demonstrating one is needed, and adding
+   speculative initialization code for an already-working mechanism would
+   violate this project's own preference for minimal, evidence-driven
+   changes. If a future experiment reproduces a `@Local`
+   `IllegalStateException`, that would be new evidence to revisit this
+   point — not something to pre-empt now.
+6. **Fabric Loader/Loom side separation — no integrated-server assumption
+   found.** `EnvType` has exactly two values, `CLIENT` and `SERVER` — no
+   third "integrated server" state — and Mixin config selection by side
+   (`fabric.mod.json`'s per-config `"environment"` key,
+   `V1ModMetadata.getMixinConfigs(EnvType)`) excludes a wrong-side config
+   from ever being registered, before Mixin itself processes anything.
+   `harvester.mixins.json` already declares the separate `"client": []`
+   and `"server": []` arrays this ADR's two adapters will populate — no
+   toolchain change is required to support the two-adapter design.
+
+**Recommended readiness: `READY_FOR_APPROVAL`** for the architectural
+decision itself (two adapters + shared domain service — see
+`ADR_0002_SOURCE_READINESS.md` for the full justification).
+**`PROVISIONAL UNTIL EXPERIMENT`** for anything that depends on bytecode
+inspection or local-variable availability at the exact injection points
+(the one gap `ADR_0002_SOURCE_READINESS.md` still lists: no generated
+mapped Minecraft source or `javap` bytecode dump exists yet under
+`_reference/local-generated/`). Approving this ADR's architecture is not
+the same as pre-validating every injector's exact behavior — that
+confirmation is what the two minimal experiments below exist to do.
 
 ## Revision note
 
@@ -178,9 +303,13 @@ registration is implemented yet.
 ### Fallback targets
 
 - If empirical validation during the minimal experiments shows
-  `tryBreakBlock` is not the correct server-side point, fall back to
-  `finishMining` on the same class.
-- If both server-side targets prove unsuitable, fall back to `@Inject` on
+  `tryBreakBlock` is not the correct server-side point: note that
+  `tryBreakBlock` already calls `finishMining` internally (confirmed,
+  Revision 3 — see the corresponding note above), so this is not a choice
+  between two unrelated methods; it means capturing state at a different
+  point in the same call chain (e.g. inside `finishMining` itself rather
+  than at `tryBreakBlock`'s `RETURN`), to be determined by the experiment.
+- If both server-side points in that call chain prove unsuitable, fall back to `@Inject` on
   `ServerPlayNetworkHandler.handlePlayerAction` — correct side, but earlier
   and more generic (also covers block interaction, not just breaking).
 - No fallback is proposed for the singleplayer adapter — `breakBlock` is the
@@ -198,10 +327,13 @@ Mixin work proceeds.
   client-side, one server-side) — until then it remains empty by design.
 - Future Harvester Mixins must be tested for ordering/priority conflicts
   against StationAPI's existing `stationapi_clearCache` injects on both
-  target methods — analysis in the revision worklog finds this low-risk for
-  correctness (independent state, no shared field access) but not
-  risk-free (general fragility of multi-Mixin methods across StationAPI
-  version changes).
+  target methods. Revision 3 confirms the exact mechanism (Sponge Mixin
+  0.8.7: priority, then mixin-config registration order, for same-target
+  injectors) and confirms this is low-risk for correctness specifically
+  because the Harvester inject never mutates the return value and never
+  reads StationAPI's private cache field — not because ordering is
+  inherently safe in general. This remains not risk-free (general
+  fragility of multi-Mixin methods across StationAPI version changes).
 - The shared domain service must be designed so neither adapter needs to
   know about the other's existence or transport mechanism — the service
   boundary is the only place "singleplayer vs. multiplayer" logic should

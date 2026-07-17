@@ -1,10 +1,13 @@
 # ADR 0002 — Source readiness report
 
-Status of this report: **assessment only.** ADR 0002 has **not** been
-revised, approved, or implemented as part of this task — see
-`docs/decisions/0002-block-break-hook-selection.md`, which remains
-`Status: Proposed (Revision 2)`, unchanged. This report exists to inform a
-**future** review pass, not to perform it.
+Status of this report: **updated 2026-07-17.** The review this report
+originally called for has now happened — see
+`docs/decisions/0002-block-break-hook-selection.md`, "Revision 3 note", for
+the full source-grounded re-verification. ADR 0002 remains
+`Status: Proposed (Revision 3)` — this report's job was only to establish
+readiness for that review, and now to record that the review is done;
+approving the ADR (`Proposed` → `Accepted`) is still exclusively the
+repository owner's decision, not automated by this report.
 
 ## Fontes necessárias para revisar a ADR 0002
 
@@ -65,7 +68,30 @@ server-only — chamando um serviço de domínio comum), a revisão precisa de:
   sem validação, por desenho), mas seria útil para confirmar terminologia
   geral de entrypoints/sides caso surjam dúvidas durante a revisão.
 
-## Afirmações atuais da ADR que precisam ser revalidadas com o corpus agora disponível
+## Afirmações revalidadas (2026-07-17 — as 5 abaixo, todas resolvidas)
+
+Cada uma das 5 afirmações listadas nesta seção foi revalidada por três
+agentes de pesquisa somente-leitura contra os checkouts corretamente
+pinados. Nenhuma contradição foi encontrada; os detalhes exatos estão na
+seção "Revision 3 note" de `docs/decisions/0002-block-break-hook-selection.md`.
+Resumo:
+
+1. `stationapi_clearCache` — **PROVEN**, reconfirmado em ambos os métodos
+   contra `_reference/platform/stationapi-release` (tag `2.0.0-alpha.6.2`).
+2. `x, y, z` como parâmetros dos dois métodos-alvo — **PROVEN**, descriptors
+   exatos confirmados (`breakBlock(IIII)Z` herdado de `InteractionManager`;
+   `tryBreakBlock(III)Z` declarado em `ServerPlayerInteractionManager`).
+3. MixinExtras `@Local` qualificada como dependência — **PROVEN**, e além
+   disso agora com evidência de runtime real (logs de cliente e servidor
+   mostrando `MixinExtrasServiceImpl(version=0.5.0)` inicializado
+   automaticamente via Fabric Loader, sem necessidade de bootstrap manual).
+4. `PacketHelper.send(Packet)` — **PROVEN**, citação exata reconfirmada
+   contra a versão pinada de `station-networking-v0`.
+5. Extensão Loom da Babric não introduz suposição de servidor integrado —
+   **PROVEN** (ausência de tal suposição confirmada no Fabric Loader/Loom
+   pinados; nenhuma evidência em contrário).
+
+## Afirmações atuais da ADR que precisam ser revalidadas com o corpus agora disponível (histórico — já resolvido acima)
 
 1. **"Ambos os pontos de injeção já carregam um `@Inject(at = @At("RETURN"))` da
    StationAPI"** — a ADR cita isso como `PROVEN` por leitura de código na
@@ -111,24 +137,27 @@ server-only — chamando um serviço de domínio comum), a revisão precisa de:
 
 ## Readiness
 
-**`PARTIALLY_READY`**
+**`READY_FOR_APPROVAL`** (superseded from `PARTIALLY_READY`, 2026-07-17)
 
-Justificativa: todas as fontes de código-fonte e mapping necessárias para
-uma revisão textual completa da ADR 0002 estão agora disponíveis e fixadas
-na versão exata do projeto — incluindo duas correções de checkout que não
-existiam antes desta tarefa (StationAPI na tag certa, Babric Loom extension
-no branch certo). O que falta é puramente empírico: bytecode/fontes
-mapeadas geradas localmente para confirmar disponibilidade de variáveis
-locais nos pontos de injeção (item pendente já reconhecido pela própria
-ADR), e a documentação Fabric oficial (pausada por licença, não crítica).
-Nenhum desses dois itens ausentes impede uma revisão textual rigorosa da
-ADR — apenas impede a confirmação final antes de qualquer implementação,
-que a própria ADR já condiciona a um experimento mínimo.
+Justificativa: a revisão textual completa foi executada — todas as 5
+afirmações pendentes foram revalidadas contra os checkouts corretamente
+pinados, sem contradição, apenas refinamentos (ver seção acima e a
+"Revision 3 note" da ADR). O que ainda falta continua sendo puramente
+empírico: bytecode/fontes mapeadas geradas localmente para confirmar
+disponibilidade de variáveis locais nos pontos de injeção exatos, e a
+documentação Fabric oficial (ainda pausada por licença — ver
+`FABRIC_DOCS_ACQUISITION_DECISION.md` — não crítica para esta ADR). Esses
+dois itens continuam sem bloquear a aprovação da **arquitetura** da ADR
+(dois adaptadores + serviço de domínio comum) pelo proprietário — eles
+bloqueiam apenas a confirmação empírica final de detalhes de injeção
+específicos, que a própria ADR já atribui aos dois experimentos mínimos,
+não a esta revisão textual. Por isso a ADR distingue explicitamente
+`READY_FOR_APPROVAL` (arquitetura) de `PROVISIONAL UNTIL EXPERIMENT`
+(pontos de injeção, prioridades, captura de estado, `@Local`).
 
 ## Próxima ação exata
 
-Revisar a ADR 0002 usando o corpus técnico agora consolidado, reconstruindo
-separadamente os fluxos singleplayer e multiplayer com citação direta ao
-código-fonte pinado (não a `develop` ou a branches divergentes), antes de
-qualquer Mixin. Essa revisão **não é executada nesta tarefa** — requer
-aprovação explícita separada, conforme solicitado.
+Aprovação humana explícita da ADR 0002 (mudança de `Status: Proposed` para
+`Accepted`), seguida — somente após essa aprovação — pela execução de um
+dos dois experimentos mínimos independentes já desenhados (singleplayer ou
+multiplayer). Nenhum dos dois experimentos foi executado nesta tarefa.
