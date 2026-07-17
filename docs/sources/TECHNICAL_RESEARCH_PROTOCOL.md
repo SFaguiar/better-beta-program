@@ -12,7 +12,7 @@ Código da versão exata confirma.
 Bytecode confirma injection points.
 Experimento mínimo prova o comportamento.
 
-## The 12-step flow
+## The 13-step flow
 
 1. **Identificar versão.** Confirm the exact pinned version from
    `minecraft-b1.7.3-harvester/gradle.properties` (or `build.gradle.kts` for
@@ -58,17 +58,33 @@ Experimento mínimo prova o comportamento.
 9. **Procurar issue ou PR dos mantenedores.** Confirms known bugs, intended
    behavior, or rejected approaches — cite the issue/PR URL and date
    accessed, do not paste its full content.
-10. **Consultar exemplos comunitários.** Lowest-authority source in this
+10. **Consultar o ledger de conhecimento.** After working through the
+    primary-source steps above (1-9), check
+    `better-beta-program/docs/knowledge/CLAIM_INDEX.md` before starting any
+    new investigation from scratch — a claim may already cover this exact
+    question. **The ledger avoids repeating research; it never substitutes
+    for verification.** Before relying on a claim: confirm its status,
+    confirm its scope (version, side, commit range) actually matches the
+    current task, open the primary evidence it cites, and check its
+    contrary-evidence/limitations sections — a claim whose scope doesn't
+    match, or that is `INCONCLUSIVE`/`SUPERSEDED`, is a pointer to keep
+    researching, not an answer. See
+    `better-beta-program/docs/knowledge/README.md` for the full discipline
+    (status vocabulary, negative-evidence rules, update policy).
+11. **Consultar exemplos comunitários.** Lowest-authority source in this
     list — useful for spotting patterns, never sufficient alone to justify
     an architectural decision.
-11. **Criar experimento mínimo.** Before committing to an architecture,
+12. **Criar experimento mínimo.** Before committing to an architecture,
     build the smallest possible probe that proves or refutes the specific
     claim in question (see the block-break hook ADR's minimal-experiment
     plans for the shape this should take: observe-and-log-once, no
-    side effects).
-12. **Registrar evidência.** Every conclusion that will inform an ADR,
+    side effects). Register it as `EXP-XXXX` in the knowledge ledger once
+    executed — see `docs/knowledge/templates/EXPERIMENT_TEMPLATE.md`.
+13. **Registrar evidência.** Every conclusion that will inform an ADR,
     worklog, or code change must record the fields in the next section —
-    not just a narrative summary.
+    not just a narrative summary. If the conclusion is reusable beyond this
+    task, create or update the corresponding `CLM-XXXX` claim in the
+    knowledge ledger rather than only leaving it in a worklog.
 
 ## Required evidence fields per conclusion
 
