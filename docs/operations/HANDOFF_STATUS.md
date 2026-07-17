@@ -38,9 +38,13 @@
    `HANDOFF_STATUS.md` atualizados com HEADs finais e hash final do bundle.
 6. **Novo worklog**: criado
    `better-beta-program/docs/worklog/2026-07-16-harvester-dev-test-evidence-completion.md`.
-7. **Fase B (pesquisa do hook de quebra de bloco)**: iniciada nesta sessão —
-   ver seção "Próxima ação exata" e o worklog/documento de recomendação
-   correspondentes, se já criados no momento da leitura deste handoff.
+7. **Fase B (pesquisa do hook de quebra de bloco) concluída**: worklog de
+   pesquisa e ADR 0002 (status: Proposed) criados; `docs/HOOKS.md` do
+   Harvester atualizado para refletir a pesquisa concluída. Nenhum Mixin ou
+   código de gameplay foi implementado.
+8. **Bundle recriado novamente**: para incluir o commit de atualização do
+   `HOOKS.md`, o `harvester-full.bundle` foi recriado e reverificado uma
+   segunda vez nesta sessão.
 
 ## Comandos relevantes
 ```powershell
@@ -52,13 +56,16 @@ git bundle verify harvester-full.bundle
 
 ## Arquivos criados neste checkpoint
 - `better-beta-program\docs\worklog\2026-07-16-harvester-dev-test-evidence-completion.md`
+- `better-beta-program\docs\worklog\2026-07-16-block-break-hook-research.md`
+- `better-beta-program\docs\decisions\0002-block-break-hook-selection.md`
 
 ## Arquivos modificados neste checkpoint
 - `minecraft-b1.7.3-harvester\docs\test-evidence\2026-07-16-harvester-dev-test-multimc.md`
+- `minecraft-b1.7.3-harvester\docs\HOOKS.md`
 - `better-beta-program\docs\operations\CURRENT_STATE.md`
 - `better-beta-program\docs\operations\HANDOFF_STATUS.md` (este arquivo)
 - `HANDOFF_STATUS.md` (raiz local, fora do Git)
-- `_legacy\harvester-backups\harvester-full.bundle` (recriado)
+- `_legacy\harvester-backups\harvester-full.bundle` (recriado duas vezes)
 
 ## Arquivos removidos
 Nenhum.
@@ -76,14 +83,17 @@ Nenhum.
 - Working tree antes deste checkpoint: Limpa
 - Commits locais deste checkpoint:
   - `45b5ced42957044364ec3f415e5c91f40a5d17e9` (`docs: record Harvester Dev Test evidence completion and bundle recreation`)
+  - `da256d1e8ef553de988482c5a85a1249a7fdd198` (`docs: sync versioned handoff with Dev Test evidence completion`)
+  - `4cfe58315fa4d8d46e8740199b0b4bfd8178023d` (`docs: research and propose the block-break hook (Stage 0)`)
 
 ### minecraft-b1.7.3-harvester
 - Branch: `port/stationapi-v2`
-- HEAD: `f8190a80fd438274023a842a294c3b5fb7963482` (repositório externo a este
+- HEAD: `5e3c6500688f9af163dd8b5205429a000fca4fe3` (repositório externo a este
   documento — não sofre do problema de autorreferência)
 - Working tree: Limpa
-- Commit local deste checkpoint:
+- Commits locais deste checkpoint:
   - `f8190a80fd438274023a842a294c3b5fb7963482` (`docs: complement Harvester Dev Test evidence with real client logs`)
+  - `5e3c6500688f9af163dd8b5205429a000fca4fe3` (`docs: mark block-break hook research complete, ADR proposed`)
 - Remote: `https://github.com/SFaguiar/minecraft-b1.7.3-harvester.git`
 
 ## Build
@@ -91,7 +101,8 @@ Nenhum.
 - Tempo de compilação: 13s.
 - Resultado: Sucesso (`BUILD SUCCESSFUL`).
 - SHA-256 do JAR idêntico ao de builds anteriores — reprodutibilidade
-  reconfirmada neste terceiro HEAD.
+  reconfirmada neste terceiro HEAD. Nenhuma mudança de código desde então (o
+  commit `5e3c650` é apenas documentação).
 
 ## Testes
 - **Compilação e Verificação Gate**: Passou via Gradle Wrapper, revalidado no
@@ -125,15 +136,15 @@ Nenhum.
 
 ## Backups
 Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups` e seus hashes SHA-256:
-- `harvester-full.bundle`: `32C9F351196C8373452745CE084E26042B998F74597011196F4F0D66D68A94B9`
-  (recriado neste checkpoint para incluir o commit de evidência com logs reais
-  do Harvester Dev Test; `git bundle verify` confirmou histórico completo, 5
-  refs. Hash anterior —
-  `DFA539911A1F4FD3BEF9C00E65708EF1D5B1AC25424AB2730355A8200567FBF1` —
-  `SUPERSEDED`; hashes ainda mais antigos —
-  `43E60382E3CAD369BDFB977ADF4BF57ED669246EB9AA04FA066EF7E0745394C5` e
+- `harvester-full.bundle`: `73FE2AF40A0BC6515912A38C99ECEE95FD23FCF6A1E3A3D75DE3C26109D043F4`
+  (recriado uma segunda vez nesta sessão para incluir o commit de status do
+  `HOOKS.md`; `git bundle verify` confirmou histórico completo, 5 refs.
+  Hashes anteriores —
+  `32C9F351196C8373452745CE084E26042B998F74597011196F4F0D66D68A94B9`,
+  `DFA539911A1F4FD3BEF9C00E65708EF1D5B1AC25424AB2730355A8200567FBF1`,
+  `43E60382E3CAD369BDFB977ADF4BF57ED669246EB9AA04FA066EF7E0745394C5`, e
   `9E32924F950371C4A96FE97DB8B0A1C6C8B42C6E437B30B47BA344927EE37787` —
-  também `SUPERSEDED`; ver worklogs de correção anteriores.)
+  todos `SUPERSEDED`; ver worklogs de correção anteriores.)
 - `harvester-precommit-staged.patch`: `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855` (patch vazio)
 - `harvester-precommit-status.txt`: `6947902608552EB8854725ABAC4AD7DCAF3FBADAAFF70966FDAE484162B2EFCB`
 - `harvester-precommit-working-tree.patch`: `1A14E405FB1081AA68961A75C492FD43897E468844AD09B0B3125D2BC7384F76`
@@ -187,16 +198,22 @@ Arquivos em `%USERPROFILE%\Software\minecraft_modding\_legacy\harvester-backups`
   implementação de hook.
 
 ## Próxima ação exata
-A Fase A (preservação do checkpoint) está concluída. A Fase B (investigação
-do hook de quebra de bloco, Stage 0) foi realizada nesta mesma sessão — ver
-o worklog e documento de recomendação da Fase B para a matriz de candidatos,
-recomendação arquitetural, riscos e plano do experimento mínimo. **Nenhuma
-implementação de Mixin ou gameplay foi realizada.** A próxima ação depende de
-aprovação humana da recomendação antes de qualquer código.
+A Fase A (preservação do checkpoint) e a Fase B (investigação do hook de
+quebra de bloco, Stage 0) estão concluídas nesta sessão. Ver
+`docs/worklog/2026-07-16-block-break-hook-research.md` para a matriz de
+candidatos completa e `docs/decisions/0002-block-break-hook-selection.md`
+(status: Proposed) para a recomendação — um Mixin `@Inject` no `RETURN` de
+`ServerPlayerInteractionManager.tryBreakBlock`, lado servidor, cobrindo
+singleplayer (servidor integrado) e servidor dedicado com o mesmo ponto.
+**Nenhuma implementação de Mixin ou gameplay foi realizada;
+`harvester.mixins.json` permanece vazio.** A próxima ação depende de
+aprovação humana da ADR 0002; após aprovação, o passo seguinte é o menor
+experimento possível (observar e logar uma quebra, sem cadeia/config/
+keybinding), ainda não executado.
 
 ## Proibições para o próximo agente
 - **PROIBIDO** fazer push para repositórios remotos.
 - **PROIBIDO** criar ou publicar releases oficiais.
-- **PROIBIDO** implementar mecânicas de gameplay do Harvester nesta etapa —
-  apenas pesquisa e seleção do hook.
+- **PROIBIDO** implementar o hook de quebra de bloco ou qualquer mecânica de
+  gameplay sem aprovação humana explícita da ADR 0002.
 - **PROIBIDO** utilizar Prism Launcher.
