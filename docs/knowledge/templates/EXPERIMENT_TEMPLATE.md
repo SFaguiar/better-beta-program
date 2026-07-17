@@ -1,8 +1,17 @@
 # EXP-XXXX — <título>
 
+## Tipo de registro
+
+Use exatamente um:
+
+- `CONTROLLED_EXPERIMENT`
+- `RETROSPECTIVE_EVIDENCE_REVIEW`
+
+Um registro retrospectivo não deve ser descrito como nova execução.
+
 ## Pergunta
 
-Uma pergunta testável.
+Uma pergunta testável ou auditável.
 
 ## Hipótese
 
@@ -10,48 +19,53 @@ Uma pergunta testável.
 
 ## Ambiente
 
-- sistema;
-- Java;
-- Loader;
-- StationAPI;
-- commit;
-- JAR;
-- hash;
-- lado;
-- configuração.
+- sistema:
+- Java:
+- Loader:
+- API:
+- commit:
+- JAR:
+- hash:
+- lado:
+- configuração:
 
 ## Pré-condições
 
 ## Procedimento reproduzível
 
-Comandos e passos exatos.
+Comandos e passos exatos. Para revisão retrospectiva, descreva como os
+artefatos existentes foram localizados e validados.
 
 ## Resultado esperado
 
 ## Resultado observado
 
-Não misture observação com interpretação.
+Separe observação de interpretação.
 
 ## Evidências
 
-- log;
-- hash;
-- screenshot;
-- arquivo;
-- trecho mínimo;
-- exit code.
+Para cada artefato:
+
+- tipo:
+- caminho:
+- data:
+- commit/versão associada:
+- SHA-256:
+- trecho mínimo:
+- exit code, quando relevante:
+
+Quando o hash não existir, escreva explicitamente `não registrado` e
+reduza a força da conclusão.
 
 ## Limitações
 
 ## Conclusão
 
-Use apenas:
+Use exatamente um:
 
-- SUPPORTS;
-- DOES_NOT_SUPPORT;
-- INCONCLUSIVE.
-
-Um experimento isolado não deve declarar uma verdade universal.
+- `SUPPORTS`
+- `DOES_NOT_SUPPORT`
+- `INCONCLUSIVE`
 
 ## Claims afetadas
 

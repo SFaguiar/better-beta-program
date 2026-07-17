@@ -1,139 +1,145 @@
 # Technical research protocol
 
-Mandatory flow before proposing architecture or writing code that touches
-Minecraft Beta 1.7.3, Babric, StationAPI, Fabric Loader, Loom/Ploceus,
-mappings, or Mixin. See `TECHNICAL_REFERENCE_INDEX.md` for where each source
-actually lives and `MAPPING_GUIDE.md` for name resolution.
+Fluxo obrigatório antes de propor arquitetura ou escrever código que dependa
+de Minecraft Beta 1.7.3, Babric, StationAPI, Fabric Loader, Loom/Ploceus,
+mappings ou Mixin.
+
+Consulte `TECHNICAL_REFERENCE_INDEX.md` para localizar fontes pinadas e
+`MAPPING_GUIDE.md` para resolver nomes e descriptors.
 
 ## Regra operacional
 
-Documentação descobre.
-Código da versão exata confirma.
-Bytecode confirma injection points.
-Experimento mínimo prova o comportamento.
+Documentação ajuda a descobrir.
+Código da versão exata sustenta afirmações estáticas.
+Bytecode sustenta injection points.
+Execução controlada sustenta comportamento de runtime.
+Revisão retrospectiva sustenta apenas o que os artefatos preservados mostram.
 
-## The 13-step flow
+## Fluxo obrigatório
 
-1. **Identificar versão.** Confirm the exact pinned version from
-   `minecraft-b1.7.3-harvester/gradle.properties` (or `build.gradle.kts` for
-   plugin versions) — never assume the version from memory or from a
-   differently-versioned checkout that happens to exist locally.
-2. **Identificar lado.** Determine which of these four contexts the question
-   is actually about, explicitly — they are not interchangeable in Beta
-   1.7.3 (see the ADR 0002 revision worklog for why this distinction is load
-   bearing, not academic):
-   - client (rendering/input, no world authority)
-   - singleplayer local (client process resolves world state directly — Beta
-     1.7.3 has **no integrated server**; that architecture starts at Java
-     Edition 1.3.1)
-   - multiplayer client (sends intent, waits for server confirmation)
-   - dedicated server (or any real server the multiplayer client connects
-     to — authoritative)
-3. **Consultar API ou Javadoc da versão exata.** Read the pinned-version
-   checkout (`TECHNICAL_REFERENCE_INDEX.md` tells you which path is the
-   pinned one vs. a development-tracking checkout) — not whichever checkout
-   is more convenient.
-4. **Consultar wiki oficial.** Wikis discover intent and architecture; they
-   are not proof of current behavior (`APLICÁVEL COM VALIDAÇÃO` at best).
-5. **Procurar uso dentro da própria implementação.** Search the pinned
-   StationAPI/Loader/Mixin source for how it already uses the class/method
-   in question — existing Mixins are strong, direct evidence of both
-   behavior and conflict risk (see the block-break hook research for a
-   worked example: every candidate Mixin target already had a StationAPI
-   Mixin on it, confirmed by reading source, not assumed).
-6. **Consultar exemplo recomendado.** `stationapi-example-mod` shows the
-   idiomatic subscription pattern — useful as a template, never as a
-   specification.
-7. **Inspecionar código mapeado do Minecraft.** Use the pinned Biny mapping
-   (`MAPPING_GUIDE.md`) to resolve real class/method names and descriptors.
-   If mapped sources need to be generated locally (via the Loom toolchain),
-   they belong only in `_reference/local-generated/minecraft-sources/` —
-   **never** in either project repository, and never redistributed (Mojang
-   material — see `docs/LEGAL_AND_LICENSE_POLICY.md` section 4).
-8. **Inspecionar bytecode se depender de injection point.** Use `javap` or
-   equivalent against the pinned artifact/local build output when a Mixin's
-   correctness depends on exact bytecode shape (local variable slots,
-   instruction shift targets). Store any such dump under
-   `_reference/local-generated/bytecode/`, never in a project repository.
-9. **Procurar issue ou PR dos mantenedores.** Confirms known bugs, intended
-   behavior, or rejected approaches — cite the issue/PR URL and date
-   accessed, do not paste its full content.
-10. **Consultar o ledger de conhecimento.** After working through the
-    primary-source steps above (1-9), check
-    `better-beta-program/docs/knowledge/CLAIM_INDEX.md` before starting any
-    new investigation from scratch — a claim may already cover this exact
-    question. **The ledger avoids repeating research; it never substitutes
-    for verification.** Before relying on a claim: confirm its status,
-    confirm its scope (version, side, commit range) actually matches the
-    current task, open the primary evidence it cites, and check its
-    contrary-evidence/limitations sections — a claim whose scope doesn't
-    match, or that is `INCONCLUSIVE`/`SUPERSEDED`, is a pointer to keep
-    researching, not an answer. See
-    `better-beta-program/docs/knowledge/README.md` for the full discipline
-    (status vocabulary, negative-evidence rules, update policy).
-11. **Consultar exemplos comunitários.** Lowest-authority source in this
-    list — useful for spotting patterns, never sufficient alone to justify
-    an architectural decision.
-12. **Criar experimento mínimo.** Before committing to an architecture,
-    build the smallest possible probe that proves or refutes the specific
-    claim in question (see the block-break hook ADR's minimal-experiment
-    plans for the shape this should take: observe-and-log-once, no
-    side effects). Register it as `EXP-XXXX` in the knowledge ledger once
-    executed — see `docs/knowledge/templates/EXPERIMENT_TEMPLATE.md`.
-13. **Registrar evidência.** Every conclusion that will inform an ADR,
-    worklog, or code change must record the fields in the next section —
-    not just a narrative summary. If the conclusion is reusable beyond this
-    task, create or update the corresponding `CLM-XXXX` claim in the
-    knowledge ledger rather than only leaving it in a worklog.
+1. **Identificar versão.** Leia as versões reais em `gradle.properties`,
+   `build.gradle.kts` e metadata resolvida.
+2. **Identificar lado.** Declare separadamente:
+   - client;
+   - singleplayer local;
+   - multiplayer client;
+   - dedicated server.
+3. **Consultar API/Javadoc da versão exata.**
+4. **Consultar wiki oficial**, classificada como descoberta, não prova.
+5. **Procurar uso dentro da própria implementação** pinada.
+6. **Consultar exemplo recomendado**, sem tratá-lo como especificação.
+7. **Resolver mappings e descriptors** no commit pinado.
+8. **Inspecionar bytecode** quando a conclusão depender de call graph,
+   retorno, locais, opcode ou injection point.
+9. **Procurar issues/PRs de mantenedores**.
+10. **Consultar o ledger** como índice de pesquisa anterior, abrindo sempre
+    a evidência primária e verificando escopo e limitações.
+11. **Consultar exemplos comunitários** apenas como fonte de baixa
+    autoridade.
+12. **Escolher o tipo de verificação empírica**:
+    - `CONTROLLED_EXPERIMENT` para uma execução nova, planejada e controlada;
+    - `RETROSPECTIVE_EVIDENCE_REVIEW` para releitura de logs ou artefatos
+      existentes.
+13. **Registrar evidência e classificação** antes de informar ADR ou código.
 
-## Required evidence fields per conclusion
+## Campos mínimos por conclusão
 
-- Versão (exata, do `gradle.properties`/`build.gradle.kts`, não de memória)
-- Commit (do `_reference` checkout usado, não da branch em geral)
-- Arquivo
-- Classe
-- Método
-- Descriptor (quando relevante — obrigatório para Mixins)
-- Lado (client / singleplayer local / multiplayer client / dedicated
-  server)
-- Evidência (trecho citado, com caminho e linha, ou referência ao commit)
-- Limitações (o que a evidência **não** prova)
-- Classificação:
-  - `PROVEN` — lido diretamente no código/mapping/bytecode da versão exata,
-    ou confirmado por experimento mínimo executado.
-  - `STRONG_INFERENCE` — convergência de evidências indiretas (nome, papel,
-    padrão arquitetural conhecido), sem leitura direta do corpo do método
-    ou teste que o confirme.
-  - `INCONCLUSIVE` — evidência insuficiente ou conflitante.
-  - `REFUTED` — evidência direta contradiz a hipótese.
-  - `SUPERSEDED` — conclusão anterior substituída por evidência mais nova ou
-    mudança de versão.
+- versão exata;
+- commit da fonte consultada;
+- arquivo;
+- classe;
+- método;
+- descriptor JVM, quando relevante;
+- lado;
+- observação;
+- inferência separada;
+- limitações;
+- condição de refutação;
+- classificação epistemológica.
 
-## Web sources without a clonable repository (section 2.4 of the task rules)
+Use as classificações do ledger:
 
-For pages that cannot be cloned (a wiki-less doc site, a forum post, a blog):
+- `OBSERVED_ONCE`;
+- `REPRODUCED`;
+- `PROVEN_WITHIN_SCOPE`;
+- `STRONG_INFERENCE`;
+- `INCONCLUSIVE`;
+- `REFUTED`;
+- `SUPERSEDED`;
+- `NOT_APPLICABLE`.
+
+Não use `PROVEN` sem `WITHIN_SCOPE`.
+
+## Regras para afirmações de ausência
+
+Use `NOT_FOUND_IN_SEARCH_SCOPE` no texto da afirmação e registre:
+
+- módulos;
+- namespaces;
+- queries;
+- commits;
+- arquivos ou wikis não examinados.
+
+“Não encontrado” não é “inexistente”.
+
+## Experimento controlado
+
+Um `CONTROLLED_EXPERIMENT` deve registrar previamente:
+
+- pergunta;
+- hipótese e alternativa;
+- ambiente e hashes;
+- procedimento;
+- resultado esperado;
+- critérios de sucesso/falha;
+- resultado observado;
+- artefatos e hashes;
+- rollback.
+
+Uma execução controlada pode sustentar comportamento de runtime apenas no
+escopo efetivamente testado.
+
+## Revisão retrospectiva
+
+Uma `RETROSPECTIVE_EVIDENCE_REVIEW` deve declarar explicitamente:
+
+- que nenhuma nova execução ocorreu;
+- quando os artefatos foram produzidos;
+- se os hashes não foram registrados;
+- se o commit/JAR executado é apenas inferido;
+- quais claims são sustentadas apenas como `OBSERVED_ONCE` ou `REPRODUCED`.
+
+Não chame revisão retrospectiva de experimento executado.
+
+## Aprovação arquitetural
+
+Para ADRs dependentes de injection points:
+
+1. pesquisa estática seleciona candidatos;
+2. bytecode e experimento mínimo validam os pontos;
+3. somente depois a ADR pode ser aceita como decisão de implementação
+   definitiva, salvo decisão humana explícita em contrário.
+
+Aprovar a execução de um experimento não equivale a aceitar a ADR.
+
+## Páginas web sem repositório clonável
+
+Registre:
 
 ```md
 - URL:
-- Título:
-- Data de acesso:
-- Finalidade:
-- Resumo próprio (curto, nunca a página integral):
-- Necessita confirmação no código? (sim/não)
+- título:
+- data de acesso:
+- finalidade:
+- resumo próprio:
+- necessita confirmação no código?:
 ```
 
-Never copy the full page. Never reproduce more than a short quote with
-attribution, consistent with `docs/LEGAL_AND_LICENSE_POLICY.md`.
+Não copie a página integralmente.
 
-## Explicit warning — do not extrapolate modern Fabric/Minecraft documentation
+## Alerta sobre documentação moderna
 
-Fabric's official documentation (and general Minecraft-modding community
-knowledge) describes **modern** Minecraft, which has structurally different
-architecture in ways that matter for Beta 1.7.3 — the integrated server
-being the concrete example already found and corrected in this project (ADR
-0002, Revision 2: Beta 1.7.3 singleplayer has no integrated server; that
-architecture starts at Java Edition 1.3.1). Any claim sourced from modern
-Fabric documentation or general modern-Minecraft knowledge must be validated
-against the actual mapped Beta 1.7.3 code before being treated as fact for
-this project. Classify such sources `CONCEITUAL APENAS` until validated, per
-`TECHNICAL_REFERENCE_INDEX.md`.
+Documentação moderna do Fabric e conhecimento geral de Minecraft atual não
+descrevem automaticamente Beta 1.7.3. Classifique-os como
+`CONCEITUAL APENAS` até validação no código, bytecode ou runtime da versão
+alvo.

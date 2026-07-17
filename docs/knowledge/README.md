@@ -1,157 +1,129 @@
 # Knowledge ledger — Better Beta
 
-Status: **MANDATORY** for anyone adding, citing, or promoting a technical
-claim about this program's engineering (Minecraft Beta 1.7.3, Babric,
-StationAPI, Fabric Loader, Mixin, Loom/Ploceus, Gradle, MultiMC).
+Status: **MANDATORY** para quem adicionar, citar ou promover uma afirmação
+técnica reutilizável sobre Minecraft Beta 1.7.3, Babric, StationAPI, Fabric
+Loader, Mixin, Loom/Ploceus, Gradle ou MultiMC neste programa.
 
-## Core principle
+## Princípio central
 
-> The note is not the evidence.
-> The note is an auditable index that points to the evidence.
+> A nota não é a evidência.
+> A nota é um índice auditável que aponta para a evidência.
 
-This ledger exists to build an auditable record of claims, experiments,
-discrepancies, errors, and reusable practical discoveries — never to become
-a second "official documentation" that silently promotes local, partial, or
-provisional conclusions into universal truths. Every entry practices
-epistemic humility: it states exactly what was observed, exactly what
-scope that observation covers, and exactly what it does **not** authorize
-anyone to conclude beyond that scope.
+O ledger não é uma documentação oficial paralela. Ele registra conclusões
+derivadas com escopo, limitações, evidência contrária e condições de revisão.
+Uma claim nunca deve ser mais categórica que a evidência que a sustenta.
 
-## Three distinct layers of knowledge (never conflate them)
+## Três camadas distintas
 
-1. **External references** — source code of the exact version, official
-   docs, wikis, mappings, issues, examples, bytecode. Canonical index:
+1. **Referências externas** — código da versão exata, documentação, wikis,
+   mappings, issues, exemplos e bytecode. Índice:
    [`../sources/TECHNICAL_REFERENCE_INDEX.md`](../sources/TECHNICAL_REFERENCE_INDEX.md).
-2. **Local primary evidence** — logs, hashes, commands, build results,
-   operator-confirmed screenshots, minimal experiments, bytecode
-   inspections, diffs, test results. This lives wherever it was produced
-   (`docs/test-evidence/`, `_reference/local-generated/`, raw local logs
-   under `_downloads/`, etc.) — the ledger never copies it wholesale, only
-   cites it by path/commit/hash.
-3. **Derived knowledge** — summarized claims, conclusions, hypotheses,
-   discrepancies, limitations, superseded decisions. **This is what the
-   ledger holds.** A claim in this ledger is never a substitute for its
-   underlying primary evidence — always open the cited evidence before
-   relying on a claim for anything consequential.
+2. **Evidência primária local** — logs, hashes, comandos, builds, screenshots
+   confirmadas, dumps de bytecode, diffs e resultados de testes.
+3. **Conhecimento derivado** — claims, registros empíricos e discrepâncias
+   deste diretório.
 
-## Directory layout
+Nunca cite a camada 3 como substituta da camada 1 ou 2.
+
+## Estrutura
 
 ```text
 docs/knowledge/
-├── README.md            # this file
-├── CLAIM_INDEX.md        # canonical lookup table for every CLM/EXP/DSC
-├── claims/               # CLM-XXXX — one atomic technical claim per file
-├── experiments/          # EXP-XXXX — one reproducible experiment per file
-├── discrepancies/        # DSC-XXXX — one documented divergence per file
-└── templates/            # required structure for each of the three types
+├── README.md
+├── CLAIM_INDEX.md
+├── claims/
+├── experiments/
+├── discrepancies/
+└── templates/
 ```
 
-IDs are stable and never reused: `CLM-0001`, `EXP-0001`, `DSC-0001`, …
-assigned sequentially, in `CLAIM_INDEX.md`'s registration order.
+A pasta `experiments/` preserva a estrutura histórica do projeto e contém
+**registros empíricos** de dois tipos obrigatoriamente declarados:
 
-## What belongs here (and what doesn't)
+- `CONTROLLED_EXPERIMENT`: execução nova, planejada e controlada;
+- `RETROSPECTIVE_EVIDENCE_REVIEW`: releitura de artefatos já existentes.
 
-Register: real behavior of obscure APIs, differences between versions,
-differences between client/singleplayer/server, injection points, Mixin
-ordering, events that exist or are insufficient, bootstrap requirements,
-incompatibilities, recurring errors, refuted hypotheses, experiment
-results, evidence-grounded architecture decisions, and relevant legal or
-operational limitations.
+Um registro retrospectivo não deve ser descrito como experimento executado,
+não promove automaticamente uma claim a `REPRODUCED` e deve registrar quando
+os artefatos não foram hasheados ou preservados de forma durável.
 
-Do not register: every trivial command, every file read, transient
-progress, conversational messages, common facts with no ambiguity risk, or
-conclusions with no future reuse value. Do not backfill hundreds of
-documents retroactively — this ledger grows from real, reusable discovery,
-not from converting every past worklog into a claim.
+## Vocabulário de status das claims
 
-## Mandatory language discipline
+- `OBSERVED_ONCE`: uma observação direta, ainda sem repetição adequada.
+- `REPRODUCED`: repetição independente nas condições declaradas, com
+  resultados equivalentes.
+- `PROVEN_WITHIN_SCOPE`: evidência positiva suficiente dentro de um escopo
+  explicitamente limitado; normalmente combina fonte exata, bytecode ou
+  teste controlado conforme a natureza da afirmação.
+- `STRONG_INFERENCE`: conclusão bem sustentada, mas ainda dependente de
+  inferência ou sem observação decisiva.
+- `INCONCLUSIVE`: evidência insuficiente ou conflitante.
+- `REFUTED`: evidência positiva contradiz a afirmação.
+- `SUPERSEDED`: uma claim posterior substitui a anterior.
+- `NOT_APPLICABLE`: fora do escopo da versão ou do problema.
 
-Avoid universal phrasing when the evidence is local. Compare:
+Nunca use `PROVEN` sem `WITHIN_SCOPE`.
 
-| Don't write | Write instead |
-| --- | --- |
-| "MixinExtras initializes automatically." | "`PROVEN_WITHIN_SCOPE`: MixinExtras 0.5.0 was observed initializing automatically in the specific client/server runs cited, under the exact versions listed." |
-| "This API doesn't exist." | "`NOT_FOUND_IN_SEARCH_SCOPE`: no suitable public API was found in the modules, commits, namespaces, and queries recorded. This does not prove non-existence outside the searched scope." |
-| "The wiki is wrong." | "`DISCREPANCY`: the behavior the page describes diverges from the source/runtime of the tested version under the documented conditions." |
-| "This method is always called." | "In the inspected flow, version, side, and path, this method was observed/demonstrated as part of the call." |
+## Disciplina de linguagem
 
-## Status vocabulary (claims)
+Não escreva “não existe” quando o resultado foi “não encontrado no universo
+pesquisado”. Não escreva “sempre” quando apenas um fluxo foi inspecionado.
+Não transforme uma classe escolhida pela StationAPI em prova automática de
+que todo caminho vanilla passa por ela.
 
-`OBSERVED_ONCE` (happened once, one log/operator confirmation, not yet
-reproduced) → `REPRODUCED` (independent repetition, same or explicitly
-compared conditions, equivalent results, evidence preserved) →
-`PROVEN_WITHIN_SCOPE` (exact-version source + mapping/bytecode +
-reproducible test + compatible result + explicitly bounded scope — never
-write bare `PROVEN`) → `STRONG_INFERENCE` (well-supported, missing a
-decisive direct observation, premises cited) → `INCONCLUSIVE` (insufficient
-or conflicting evidence, or the test doesn't distinguish the hypotheses) →
-`REFUTED` (requires *positive* contradicting evidence — absence of a result
-is not, by itself, refutation) → `SUPERSEDED` (a newer, more precise, or
-better-founded claim replaces this one — the old record is never deleted)
-→ `NOT_APPLICABLE`.
+Exemplo adequado:
 
-## Negative-evidence discipline
+> `STRONG_INFERENCE`: no checkout pinado, a StationAPI trata
+> `SingleplayerInteractionManager.breakBlock(IIII)Z` como ponto de resolução
+> relevante da quebra local. A unicidade e a cobertura de todo caminho de
+> runtime ainda dependem de bytecode e experimento instrumentado.
 
-"I didn't find it" ≠ "it doesn't exist." "Didn't happen in one test" ≠
-"never happens." "Build passed" ≠ "runtime works." "Client worked" ≠
-"server works." "Singleplayer worked" ≠ "multiplayer works." "One commit
-works" ≠ "another version does." "No visible error" ≠ "no internal error."
-"Exit code 0" ≠ "every functional property holds." "The code suggests" ≠
-"runtime-proven." Always record the searched universe and what fell
-outside it.
+## Evidência negativa
 
-## Update policy — history is never discarded
+- “não encontrei” não significa “não existe”;
+- “não ocorreu em um teste” não significa “nunca ocorre”;
+- “build passou” não significa “runtime funciona”;
+- cliente, singleplayer e servidor são escopos distintos;
+- `exit code 0` não prova propriedades funcionais não observadas;
+- código de Mixin mostra o que a API modifica, não necessariamente todo o
+  fluxo vanilla ou todos os call paths.
 
-Never silently rewrite a claim, delete a refuted hypothesis, replace old
-evidence without a record, raise confidence without new evidence, or strip
-limitations to simplify the prose. When a conclusion changes: record the
-new evidence, change the status, append a history entry, preserve the
-prior state, and add a `SUPERSEDED_BY` relation where applicable. Worklogs
-remain append-only per the existing project policy
-(`../operations/MEMORY_POLICY.md`) — this ledger follows the same
-discipline for its own entries.
+## Promoção de confiança
 
-## Relationship to other document types
+Aumente o status somente com evidência nova. Quando uma claim mudar:
 
-- **ADRs** (`../decisions/`) record architecture *decisions*. They may cite
-  claims, but must also point to the underlying primary evidence — approving
-  an ADR never automatically promotes a technical hypothesis to fact.
-- **Claims** record technical *affirmations*.
-- **Experiments** record reproducible *observations*.
-- **Worklogs** (`../worklog/`) record the *sequence* of work performed.
+1. preserve o status anterior no histórico;
+2. registre a nova evidência;
+3. explique por que o status mudou;
+4. mantenha limitações e contraprovas;
+5. use relações de substituição quando necessário.
 
-Do not conflate these four functions.
+## Relação com outros documentos
 
-## Precedence when consulting external documentation
+- ADR: decisão arquitetural;
+- claim: afirmação técnica;
+- registro empírico: observação ou revisão de evidência;
+- worklog: sequência de trabalho.
 
-1. Exact-version source and bytecode.
-2. A reproducible experiment.
-3. Official documentation of the corresponding version.
-4. The wiki of the corresponding version.
-5. Maintainer issues/explanations.
-6. Official examples.
-7. Modern conceptual documentation (never authoritative for Beta 1.7.3 on
-   its own).
-8. Community examples.
-9. This ledger's derived knowledge.
+Aprovar uma ADR não promove automaticamente suas premissas a fatos.
 
-The ledger is last as an *authority*, but may be consulted early as a
-*navigation index* — to avoid repeating research already done, not to skip
-verification.
+## Privacidade e propriedade intelectual
 
-## Privacy and IP sanitization
+Não registre tokens, profile IDs, caminhos pessoais completos, fontes
+vanilla decompiladas, JARs proprietários ou conteúdo integral sem licença.
+Use caminhos relativos ou variáveis como `%USERPROFILE%`, hashes e trechos
+mínimos.
 
-Never place tokens, profile IDs, unnecessary usernames, full personal
-paths, decompiled vanilla sources, proprietary JARs, full unlicensed
-documentation content, or large copied excerpts into a claim, experiment,
-or discrepancy record. Use relative paths, hashes, minimal excerpts,
-original summaries, and references to non-versioned local artifacts
-instead.
+## Auditoria
 
-## Auditing
+Execute:
 
-`../../tools/audit-knowledge-ledger.ps1` is a read-only script that checks
-structural and epistemic hygiene (missing IDs, duplicate IDs, invalid
-status values, missing scope/evidence, bare `PROVEN`, refuted claims
-without contrary evidence, broken relations, personal paths, etc.). Run it
-before relying on the ledger as up to date; it never modifies anything.
+```powershell
+.\better-beta-program\tools\audit-knowledge-ledger.ps1 -Detailed
+```
+
+O auditor verifica estrutura e coerência documental. A mensagem
+`No structural issues found` significa apenas que nenhuma violação coberta
+pelas regras atuais foi detectada. Ela não certifica a veracidade de uma
+claim, a existência real de toda evidência externa nem a correção de uma
+arquitetura.
