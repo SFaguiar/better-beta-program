@@ -78,7 +78,7 @@ The definitive template may be extracted only after Harvester compiles, runs cli
 22. Beta Debug Toolkit
 23. Better Beta Profiles
 
-Better Beta Profiles evolves the former Beta Tweaks Config concept and is never mandatory.
+Better Beta Profiles evolves the former Beta Tweaks Config concept and is never mandatory. See `docs/decisions/0003-module-autonomy-and-optional-companion.md` for the confirmed, program-wide decision that no module (including this one) may depend on an optional Companion/Config Hub, Mod Menu, GCAPI, or Glass Networking, and that the Companion itself is never a mandatory core.
 
 ### World gate
 

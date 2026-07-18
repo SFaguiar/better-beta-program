@@ -33,11 +33,18 @@ MCP, Java 8 e ModLoader são contexto legado, não a plataforma do port.
 - três runtimes cliente MultiMC qualificados;
 - `runServer` de desenvolvimento qualificado;
 - servidor dedicado limpo fora do Loom pendente;
-- gameplay e Mixins do Harvester não implementados.
+- gameplay singleplayer iniciado: keybinding de ativação, observador de
+  quebra, descoberta BFS (`BlockTags.LOGS`, 26 vizinhos), e cadeia
+  completa de candidatos — implementados e validados por build e 40
+  testes automatizados (`CLM-0012`, `CLM-0019`, `CLM-0020`);
+- runtime real da cadeia completa (vários blocos em uma única ativação),
+  drops, e durabilidade: pendentes de validação manual;
+- multiplayer e servidor dedicado com a mecânica do Harvester: não
+  implementados.
 
-## ADR 0002
+## ADR 0002 e ADR 0003
 
-A ADR permanece `Proposed`.
+ADR 0002 (hook de quebra) permanece `Proposed` — **não aceita**.
 
 A arquitetura de dois adaptadores e um coordenador comum é candidata a
 experimentos mínimos. A fonte pinada demonstra que a StationAPI modifica os
@@ -49,6 +56,10 @@ Readiness:
 - `READY_FOR_MINIMAL_EXPERIMENT`;
 - `PROVISIONAL UNTIL EXPERIMENT` para detalhes;
 - não `Accepted`.
+
+ADR 0003 (autonomia de módulos e Companion opcional):
+`Accepted` — ver `docs/decisions/0003-module-autonomy-and-optional-companion.md`.
+Não altera a readiness da ADR 0002 acima; são decisões independentes.
 
 ## Conhecimento e evidência
 
@@ -89,4 +100,6 @@ MixinExtras está separada:
 
 ## Próxima ação
 
-Autorizar e executar os dois experimentos mínimos antes de aceitar a ADR.
+Validar em runtime real a cadeia completa, drops, e durabilidade;
+autorizar e executar os dois experimentos mínimos antes de aceitar a ADR
+0002; multiplayer e servidor dedicado permanecem depois disso.

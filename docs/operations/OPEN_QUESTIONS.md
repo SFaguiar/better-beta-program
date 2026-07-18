@@ -1,24 +1,86 @@
 # Open Questions — Better Beta Program
 
-Registro de pendências conceituais, decisões arquiteturais ou legais em aberto para o programa.
+Registro de pendências conceituais, decisões arquiteturais ou legais para o
+programa.
+
+## Consolidação de 2026-07-17 — nenhuma questão conceitual permanece aberta
+
+Todas as questões abaixo (`Q0001`–`Q0012`) foram decididas diretamente pelo
+proprietário do projeto (Samuel Aguiar). Esta consolidação registra o texto
+final de cada decisão, preservando integralmente o histórico, o contexto,
+e a evidência que motivou cada questão — nada foi apagado.
+
+**Regra epistemológica aplicada nesta consolidação**: o campo `Estado`
+abaixo representa o estado de uma **decisão de produto** (`DECIDED`), não a
+classificação de uma **evidência empírica**. `PROVEN`/`PROVEN_WITHIN_SCOPE`
+continuam pertencendo exclusivamente às claims e experimentos do
+`docs/knowledge/` ledger — uma decisão do proprietário não se torna
+"provada" por ter sido tomada, e uma claim não se torna "decidida" por
+existir. Onde uma questão já tratava um **fato** de comportamento legado
+como `PROVEN` (Q0002, Q0003), esse fato permanece citado como evidência de
+apoio à decisão, mas o campo `Estado` da questão em si usa `DECIDED`.
+
+| Questão | Estado | Decisão resumida |
+| --- | --- | --- |
+| `Q0001` | `DECIDED` | `0BSD` para código novo; release ainda `RELEASE_BLOCKED` pela auditoria de proveniência |
+| `Q0002` | `DECIDED` | o limite (`maxChain`) inclui o bloco original |
+| `Q0003` | `DECIDED` | grupo semântico único `c:logs` |
+| `Q0004` | `DECIDED` | paridade exata de ordem com o flood fill do legado |
+| `Q0005` | `DECIDED` | grupo semântico `c:ores/redstone` |
+| `Q0006` | `DECIDED` | grupo semântico `c:ores/lapis`, sem tratamento especial |
+| `Q0007` | `DECIDED` | uma operação de desgaste vanilla-equivalente por bloco adicional |
+| `Q0008` | `DECIDED` | multiplayer opt-in por servidor, padrão desativado, servidor autoritativo |
+| `Q0009` | `DECIDED` | drops individuais, produzidos exclusivamente pela autoridade do mundo |
+| `Q0010` | `DECIDED` | `BlockTags.LOGS` (já implementado e testado em runtime) |
+| `Q0011` | `DECIDED` | `LegacyTwentySixNeighborhood` como padrão (já implementado e testado em runtime) |
+| `Q0012` | `DECIDED` (nova) | grupos de minério por `c:ores/<material>`, com fallback conservador |
+
+**Nenhuma questão conceitual permanece aberta.** Os itens pendentes
+listados em cada seção abaixo (auditoria de licença, implementação de
+networking/configuração/GUI, testes de runtime adicionais, servidor
+dedicado) são **gates de implementação, auditoria, integração, ou
+validação experimental** — não decisões de produto em aberto.
 
 ---
 
 ## Questão Q0001: Licença definitiva do Harvester 2.x
 
 - **Identificador**: `Q0001`
-- **Pergunta**: Qual será a licença definitiva aplicada ao repositório público de `minecraft-b1.7.3-harvester`?
-- **Contexto**: O mod Harvester 2.x foi reiniciado do zero em uma linhagem Git limpa (clean-room) para conter e isolar material proprietário e base-edits do ModLoader legado (preservado em bundle privado). O repositório moderno está atualmente sem licença comitada, pendente de auditoria de autoria completa.
-- **Impacto**: Impede a publicação de releases oficiais e empacotamento até que a proveniência e o direito de redistribuição estejam juridicamente estabelecidos.
+- **Pergunta**: Qual é a licença definitiva aplicada ao repositório público de `minecraft-b1.7.3-harvester`?
+- **Contexto** (histórico, preservado): O mod Harvester 2.x foi reiniciado do zero em uma linhagem Git limpa (clean-room) para conter e isolar material proprietário e base-edits do ModLoader legado (preservado em bundle privado). O repositório moderno usa `LicenseRef-Harvester-Audit-Pending` em metadata, pendente de auditoria de autoria completa.
 - **Evidência Disponível**:
   - [HARVESTER_AUDIT.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/research/HARVESTER_AUDIT.md)
   - [LEGACY_CONTAINMENT.md](file:///C:/Users/Samuel/Software/minecraft_modding/minecraft-b1.7.3-harvester/docs/LEGACY_CONTAINMENT.md)
-- **Alternativas**:
-  - **Alternativa A**: Aplicar a licença padrão `0BSD` para todo o código novo (alinhado com o Better Beta).
-  - **Alternativa B**: Aplicar outra licença permissiva (ex: `MIT` ou `Apache-2.0`) se exigido para compatibilidade.
-- **Quem pode decidir**: Samuel Aguiar (Proprietário do repositório).
-- **Condição de Fechamento**: Conclusão da auditoria de autoria e comitação do arquivo `LICENSE` no repositório modernizado.
-- **Estado**: `OPEN`
+  - [LICENSE_AUDIT.md](file:///C:/Users/Samuel/Software/minecraft_modding/minecraft-b1.7.3-harvester/docs/LICENSE_AUDIT.md) — confirma que o placeholder `LicenseRef-Harvester-Audit-Pending` ainda está em uso e que nenhum arquivo `LICENSE` foi criado.
+- **Alternativas consideradas** (histórico): Alternativa A (`0BSD`, alinhada ao Better Beta) — **adotada**; Alternativa B (`MIT`/`Apache-2.0`) — não adotada.
+- **Quem decidiu**: Samuel Aguiar (proprietário do repositório).
+- **Estado**: `DECIDED — 0BSD selecionada para todo o código novo e clean-room do Harvester 2.x.`
+
+  **Justificativa**:
+  - alinhamento com o Better Beta Program;
+  - licença permissiva e simples;
+  - ausência de obrigação de atribuição para o código novo;
+  - adequação a um mod de interoperabilidade e qualidade de vida;
+  - dependências continuam sob suas próprias licenças (StationAPI MIT,
+    Fabric Loader Apache-2.0, Biny mappings CC0-1.0 — ver
+    `docs/LICENSE_AUDIT.md`).
+
+  **Bloqueio operacional separado** (não é uma questão conceitual em
+  aberto — é um gate de auditoria):
+
+  `RELEASE_BLOCKED` — a publicação permanece bloqueada até:
+  - conclusão formal da auditoria de proveniência;
+  - confirmação de que nenhum código proprietário ou decompilado foi
+    incorporado;
+  - confirmação da autoria do código novo;
+  - verificação de assets e materiais de terceiros;
+  - criação do arquivo `LICENSE` no repositório moderno.
+
+  **Nenhuma dessas condições está confirmada como satisfeita nesta
+  consolidação.** `docs/LICENSE_AUDIT.md` continua usando
+  `LicenseRef-Harvester-Audit-Pending`; nenhum arquivo `LICENSE` existe no
+  repositório moderno. Esta tarefa é exclusivamente documental: não declara
+  a auditoria concluída e não cria o arquivo `LICENSE`.
 
 ---
 
@@ -28,116 +90,130 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
 - **Pergunta**: Para o hook de quebra de bloco do Harvester 2.x, o limite
   configurável (8/16/32/64/100) deve contar o bloco quebrado pela mão do
   jogador, ou apenas os blocos adicionais da cadeia?
-- **Contexto**: `PARITY_SPEC.md` afirma que o limite "bounds the amount of
-  **additional** work" (sugerindo que só conta os extras), mas o código
-  legado (`mod_Harvester.java`) comprova o oposto: `int broken = 1; // the
-  block vanilla already broke counts toward the limit`. Há um conflito direto
-  entre o texto do spec e o comportamento legado comprovado.
-- **Reclassificação de evidência (2026-07-16)**: o **fato** de que o legado
-  inclui o bloco original no limite é `PROVEN` (leitura direta de código,
-  linha `int broken = 1`), não mais uma hipótese. A **decisão de design**
-  para o 2.x — seguir esse comportamento provado ou divergir deliberadamente
-  — permanece aberta, mas o padrão recomendado é seguir o legado (`Alternativa
-  A`) salvo decisão explícita em contrário.
-- **Impacto**: Muda a UX percebida do limite (ex.: "64" significa "63 blocos
-  extras" ou "64 blocos no total, incluindo o que você quebrou"). Afeta a
-  interpretação da configuração e qualquer teste de paridade futuro.
-- **Evidência Disponível**:
+- **Contexto** (histórico, preservado): `PARITY_SPEC.md` continha uma frase
+  descrevendo o limite como "bounds the amount of **additional** work"
+  (sugerindo que só conta os extras), enquanto o código legado
+  (`mod_Harvester.java`) comprova o oposto: `int broken = 1; // the block
+  vanilla already broke counts toward the limit`. Essa frase é corrigida
+  por esta consolidação — ver seção `PARITY_SPEC.md` abaixo.
+- **Evidência preservada** (fato de comportamento legado, `PROVEN` por
+  leitura direta de código — distinto do `Estado: DECIDED` desta questão,
+  que é sobre a decisão de produto do 2.x, não sobre o fato legado em si):
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
   - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (linha
     `int broken = 1`, uso apenas como evidência de comportamento, não como
     código-fonte do port).
-- **Alternativas**:
-  - **Alternativa A (recomendada — `PROVEN` como comportamento legado)**:
-    Seguir o legado — o limite inclui o bloco original (`broken` começa em
-    1).
-  - **Alternativa B**: Divergir intencionalmente — o limite conta só os
-    blocos extras, exigindo atualização do texto do spec e comunicação clara
-    na UI de configuração futura.
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada (mesmo que seja "seguir o
-  padrão recomendado, sem objeção") e `PARITY_SPEC.md` atualizado para
-  remover a ambiguidade textual, coerente com a decisão.
-- **Estado**: `PROVEN — o limite inclui o bloco original` (fato de
-  comportamento legado, fechado por leitura direta de código; permanece
-  aberta **apenas** a possibilidade de uma divergência deliberada
-  — Alternativa B — que ninguém propôs ativamente até agora. Se essa
-  divergência não for levantada explicitamente, a Alternativa A é o padrão
-  adotado por omissão, não uma decisão silenciosa inventada por este
-  documento.)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — Alternativa A adotada: o limite inclui o bloco originalmente quebrado pelo jogador.`
+
+  **Contrato**:
+  - `maxChain` representa o total máximo de blocos da operação;
+  - o bloco vanilla inicial ocupa uma unidade;
+  - `maxChain = 64` permite no máximo: 1 bloco original + 63 blocos
+    adicionais.
+
+  **Justificativa**:
+  - paridade comprovada com o legado (`broken = 1`);
+  - contrato já utilizado pelo núcleo atual (`core.HarvestRequest`/
+    `HarvestPlan`, onde `totalIncluded()` inclui a origem e
+    `additionalCandidateCount()` é derivado subtraindo 1 — ver
+    `CLM-0012`);
+  - interpretação simples e determinística.
+
+  `PARITY_SPEC.md` foi atualizado nesta consolidação para remover a
+  ambiguidade textual ("additional work"), conforme registrado na seção
+  correspondente deste mesmo consolidado.
 
 ---
 
 ## Questão Q0003: Troncos de espécies diferentes encadeiam entre si?
 
 - **Identificador**: `Q0003`
-- **Pergunta**: No grupo de madeira, troncos de espécies diferentes (variantes
-  de metadata do mesmo block ID) devem ser tratados como um único grupo
-  encadeável, ou separados por espécie?
-- **Contexto**: O legado nunca filtra por metadata — `HarvesterGroup.contains(int
-  id)` compara apenas o block ID, então qualquer variante de metadata do
-  mesmo ID (todas as espécies de tronco na Beta 1.7.3) encadeia junto. A
-  StationAPI introduz um sistema de `BlockState`/"flattening" que pode
-  expor espécies de forma mais granular do que o block ID cru usado no
-  legado.
-- **Reclassificação de evidência (2026-07-16)**: `PROVEN` que o legado
-  encadeia todas as espécies juntas, confirmado por leitura direta de
-  `HarvesterGroup.contains(int id)` — comparação é feita apenas por block ID,
-  sem qualquer checagem de metadata. A decisão de granularidade para o 2.x
-  (manter por block ID ou migrar para `BlockState`/espécie) permanece aberta.
-- **Impacto**: Decide se o Harvester 2.x replica o comportamento
-  "todas as espécies juntas" do legado ou se adota uma granularidade nova
-  (por `BlockState`) que separaria espécies — mudando o resultado observável
-  de uma quebra de tronco misto.
+- **Pergunta**: No grupo de madeira, troncos de espécies diferentes devem
+  ser tratados como um único grupo encadeável, ou separados por espécie?
+- **Contexto** (histórico, preservado): O legado nunca filtra por
+  metadata — `HarvesterGroup.contains(int id)` compara apenas o block ID,
+  então qualquer variante de metadata do mesmo ID encadeia junto
+  (`PROVEN` por leitura direta de código, fato de comportamento legado).
+  A StationAPI introduziu, desde então, o sistema de tags `c:logs`
+  (`CLM-0015`), que se tornou a base da decisão abaixo.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
-  - `_legacy/harvester-remediation/src/minecraft/HarvesterGroup.java` (método
-    `contains`, comparação apenas por `blockIds[i] == id`).
-- **Alternativas**:
-  - **Alternativa A (recomendada — `PROVEN` como comportamento legado)**:
-    Seguir o legado — grupo por block ID, espécies misturadas encadeiam
-    juntas.
-  - **Alternativa B**: Granularidade por `BlockState`/espécie, exigindo nova
-    definição de grupo compatível com a StationAPI.
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada antes da implementação do
-  hook de quebra de bloco.
-- **Estado**: `PROVEN — espécies diferentes de tronco podem integrar a
-  mesma cadeia` (fato de comportamento legado, fechado por leitura direta
-  de código; permanece aberta **apenas** a decisão de granularidade via
-  `BlockState` para o 2.x — Alternativa B — que ninguém propôs ativamente
-  até agora. Se essa divergência não for levantada explicitamente, a
-  Alternativa A é o padrão adotado por omissão, não uma decisão silenciosa
-  inventada por este documento.)
+  - `_legacy/harvester-remediation/src/minecraft/HarvesterGroup.java`
+  - `docs/knowledge/claims/CLM-0015.md` (existência e cobertura de
+    `BlockTags.LOGS`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — todos os blocos pertencentes a BlockTags.LOGS / c:logs integram o mesmo grupo encadeável.`
+
+  **Regra semântica**: `state.isIn(BlockTags.LOGS)`.
+
+  **Consequências deliberadamente aceitas**:
+  - espécies vanilla diferentes podem encadear;
+  - metadata diferente não separa espécies;
+  - troncos com IDs registrados diferentes podem encadear;
+  - troncos adicionados por outros mods podem encadear quando
+    corretamente incluídos em `c:logs`;
+  - o mod de origem não separa os membros do grupo.
+
+  **Não usar como regra de produção**: literal `17`; somente
+  `Block.LOG.id`; igualdade de raw ID; igualdade de metadata.
+
+  **Compatibilidade**: mods de madeira que registrarem seus troncos em
+  `c:logs` são reconhecidos automaticamente; blocos não registrados na
+  tag não são reconhecidos automaticamente; uma API ou configuração de
+  compatibilidade explícita poderá ser adicionada futuramente para mods
+  que não seguem a convenção — **não implementada nesta versão inicial**,
+  assim como um modo "mesma espécie apenas" não é implementado.
+
+  **Implementação já existente**: `SingleplayerHarvestDiscoveryAdapter`
+  classifica origem e vizinhos via `BlockState.isIn(BlockTags.LOGS)`
+  (ver `Q0010`, `CLM-0015`, `CLM-0019`).
 
 ---
 
 ## Questão Q0004: Ordem determinística do flood fill precisa replicar o legado?
 
 - **Identificador**: `Q0004`
-- **Pergunta**: A ordem de visitação da busca 26-conectada (BFS) precisa ser
-  bit-a-bit idêntica à ordem do legado (fila FIFO + iteração fixa de
-  `dx,dy,dz` de -1 a 1), ou apenas "alguma ordem determinística" é suficiente?
-- **Contexto**: O legado é determinístico dado um estado de mundo fixo, mas
-  `PARITY_SPEC.md` não exige nenhuma ordem específica. Isso importa porque,
-  quando o limite corta a busca no meio, a ordem decide **quais** blocos
-  ficam de fora — resultado observável diferente conforme a ordem escolhida.
-- **Impacto**: Testes de paridade que comparam "quais blocos foram quebrados"
-  em cenários que atingem o limite dependem desta decisão.
+- **Pergunta**: A ordem de visitação da busca 26-conectada (BFS) precisa
+  ser bit-a-bit idêntica à ordem do legado, ou apenas "alguma ordem
+  determinística" é suficiente?
+- **Contexto** (histórico, preservado): O legado é determinístico dado um
+  estado de mundo fixo (fila `LinkedList` FIFO, laço triplo `dx,dy,dz` de
+  -1 a 1, excluindo apenas a origem, `mod_Harvester.java`, método
+  `chainBreak`). Isso importa porque, quando o limite corta a busca no
+  meio, a ordem decide quais blocos ficam de fora.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
-  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (método
-    `chainBreak`, fila `LinkedList` e laço triplo `dx,dy,dz`).
-- **Alternativas**:
-  - **Alternativa A**: Exigir paridade exata de ordem (mesma sequência de
-    visitação).
-  - **Alternativa B**: Exigir apenas determinismo (mesmo resultado para o
-    mesmo estado de mundo, mas ordem própria da nova implementação).
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada antes da implementação da
-  lógica de busca (fora do escopo do hook em si, mas relevante para o
-  `core` de domínio).
-- **Estado**: `OPEN`
+  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java`
+    (método `chainBreak`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — a ordem da busca deve reproduzir exatamente a ordem determinística do legado.`
+
+  **Contrato**: BFS iterativa; fila FIFO; laço externo `dx`, depois `dy`,
+  depois `dz`, valores de -1 até 1; exclusão somente de `(0, 0, 0)`;
+  exatamente 26 vizinhos; ordem estável.
+
+  **Justificativa**: paridade; reprodutibilidade; comportamento
+  previsível quando o limite corta a cadeia; ausência de benefício
+  concreto em inventar uma ordem diferente.
+
+  **Verificação documental (sem alteração de código nesta tarefa)**: a
+  implementação já existente de `LegacyTwentySixNeighborhood`
+  (`minecraft-b1.7.3-harvester/src/main/java/io/github/sfaguiar/harvester/core/LegacyTwentySixNeighborhood.java`)
+  já usa exatamente esta estrutura de laços — `dx` externo, `dy` meio,
+  `dz` interno, cada um de -1 a 1, com um único `continue` para
+  `dx == 0 && dy == 0 && dz == 0` — confirmado por leitura direta do
+  código-fonte nesta consolidação. `ConnectedBlockFinder` usa uma fila
+  (`ArrayDeque` como `Deque`, operado em modo FIFO via `addLast`/
+  `removeFirst`) — iterativa, nunca recursiva. A determinação de que
+  **a estrutura de laços já corresponde ao contrato exigido** é uma
+  verificação documental desta consolidação, não uma nova claim empírica
+  nem um novo teste automatizado; o teste de unidade já existente
+  (`NeighborhoodPolicyTest.legacyTwentySixNeighborhood_orderIsDeterministicAcrossRepeatedCalls`)
+  prova apenas que a ordem é **repetível** entre chamadas, não que ela
+  segue especificamente a nesting `dx→dy→dz` — essa correspondência
+  exata foi confirmada por leitura de código nesta tarefa, não por um
+  teste dedicado a comparar bit-a-bit contra o legado.
 
 ---
 
@@ -145,27 +221,33 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
 
 - **Identificador**: `Q0005`
 - **Pergunta**: Como o grupo de redstone deve ser expresso na arquitetura
-  StationAPI — como dois block IDs distintos (replicando o legado) ou como
-  um único bloco com estados (`BlockState`) representando aceso/apagado?
-- **Contexto**: O legado usa dois block IDs no mesmo grupo:
-  `Block.oreRedstone.blockID` e `Block.oreRedstoneGlowing.blockID`. A
-  StationAPI introduz um sistema de `BlockState`/flattening que pode
-  unificar isso.
-- **Impacto**: Afeta como o `core` de domínio define "pertence ao mesmo
-  grupo" — por block ID cru ou por uma abstração de estado mais rica.
+  StationAPI?
+- **Contexto** (histórico, preservado): O legado usa dois block IDs no
+  mesmo grupo: `Block.oreRedstone.blockID` e
+  `Block.oreRedstoneGlowing.blockID`.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
-  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (array
-    `GROUPS`, entrada "Redstone").
-- **Alternativas**:
-  - **Alternativa A**: Manter dois IDs distintos no mesmo grupo (paridade
-    literal com o legado).
-  - **Alternativa B**: Modelar como um único bloco com estado, aproveitando
-    a abstração da StationAPI.
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada antes da definição do
-  esquema de grupos do `core`.
-- **Estado**: `OPEN`
+  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java`
+    (array `GROUPS`, entrada "Redstone")
+  - Verificação direta nesta consolidação:
+    `_reference/platform/stationapi-release/station-blocks-v0/src/main/java/net/modificationstation/stationapi/api/registry/tag/BlockTags.java:61`
+    — `REDSTONE_ORES = of("c:ores/redstone")` existe como constante real
+    da StationAPI `2.0.0-alpha.6.2`.
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — usar o grupo semântico BlockTags.REDSTONE_ORES / c:ores/redstone.`
+
+  A decisão não exige escolher entre "dois IDs" e "um único `BlockState`"
+  — a representação interna da StationAPI deve ser preservada como está.
+
+  **Pertencem ao mesmo grupo**: minério de redstone apagado; minério de
+  redstone aceso; minérios de redstone de outros mods incluídos em
+  `c:ores/redstone`.
+
+  O Harvester deve verificar pertencimento ao grupo semântico (via tag),
+  não igualdade de ID.
+
+  **Não implementado nesta tarefa** (consolidação documental apenas) —
+  gate de implementação futura, não decisão em aberto.
 
 ---
 
@@ -173,145 +255,382 @@ Registro de pendências conceituais, decisões arquiteturais ou legais em aberto
 
 - **Identificador**: `Q0006`
 - **Pergunta**: Existe algum tratamento especial de ID/metadata necessário
-  para o minério de lápis-lazúli, ou ele segue o mesmo padrão de
-  carvão/ferro/ouro/diamante (um único block ID, sem variantes)?
-- **Contexto**: O legado usa `Block.oreLapis.blockID` sem nenhuma filtragem
-  de metadata — mesmo padrão dos outros minérios de ID único. Nenhuma
-  evidência de caso especial foi encontrada nesta auditoria, mas o item foi
-  explicitamente solicitado para registro como aberto.
-- **Impacto**: Baixo, salvo se a StationAPI mapear o minério de lápis de
-  forma diferente dos demais minérios de ID único.
+  para o minério de lápis-lazúli?
+- **Contexto** (histórico, preservado): O legado usa
+  `Block.oreLapis.blockID` sem nenhuma filtragem de metadata — mesmo
+  padrão dos outros minérios de ID único. Nenhuma evidência de caso
+  especial foi encontrada em nenhuma auditoria desta série de tarefas.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
-  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (array
-    `GROUPS`, entrada "Lapis").
-- **Alternativas**:
-  - **Alternativa A**: Confirmar que não há caso especial e tratar como os
-    demais minérios de ID único.
-  - **Alternativa B**: Se a StationAPI expuser alguma variante, definir
-    tratamento específico antes da implementação.
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Confirmação (ou refutação) durante a
-  implementação do `core` de grupos, antes do release.
-- **Estado**: `OPEN`
+  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java`
+    (array `GROUPS`, entrada "Lapis")
+  - Verificação direta nesta consolidação:
+    `_reference/platform/stationapi-release/station-blocks-v0/src/main/java/net/modificationstation/stationapi/api/registry/tag/BlockTags.java:60`
+    — `LAPIS_ORES = of("c:ores/lapis")` existe como constante real da
+    StationAPI `2.0.0-alpha.6.2`.
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — não existe tratamento especial para lápis-lazúli; usar BlockTags.LAPIS_ORES / c:ores/lapis.`
+
+  **Consequências**: o minério vanilla é tratado como qualquer outro
+  grupo específico; minérios de lápis adicionados por mods podem
+  participar quando incluídos em `c:ores/lapis`; não usar metadata
+  especial; não manter lista manual de IDs.
+
+  **Não implementado nesta tarefa** (consolidação documental apenas).
 
 ---
 
-## Questão Q0007: Custo exato de durabilidade por bloco e interação com Unbreaking
+## Questão Q0007: Custo exato de durabilidade por bloco
 
 - **Identificador**: `Q0007`
-- **Pergunta**: O custo de durabilidade por bloco extra deve ser exatamente
-  a mesma chamada que a vanilla faz por bloco (paridade legada), e como isso
-  interage com o encantamento Unbreaking, se aplicável a esta versão do
-  jogo?
-- **Contexto**: O legado aplica exatamente uma chamada
-  `ItemStack.onDestroyBlock` por bloco extra — o mesmo mecanismo vanilla usa
-  por bloco quebrado, sem multiplicador customizado.
-- **Reclassificação (2026-07-16)**: a parte sobre Unbreaking é reclassificada
-  de `STRONG_INFERENCE` para **`NOT_APPLICABLE`** — Beta 1.7.3 antecede a
-  introdução de encantamentos no jogo por completo (mesa de encantamento foi
-  adicionada em uma pré-release da Beta 1.9); não há mecanismo de Unbreaking
-  para interagir. Esta parte da questão está **resolvida**, não apenas
-  inferida.
-- **Impacto**: Nenhum quanto a Unbreaking (não aplicável). O custo exato de
-  durabilidade por bloco (replicar a chamada vanilla única, sem
-  multiplicador) permanece a decidir na implementação.
+- **Pergunta**: O custo de durabilidade por bloco extra deve ser
+  exatamente a mesma chamada que a vanilla faz por bloco, e como isso
+  interage com "Unbreaking"?
+- **Contexto** (histórico, preservado): O legado aplica exatamente uma
+  chamada `ItemStack.onDestroyBlock` por bloco extra. A parte sobre
+  Unbreaking já estava fechada como `NOT_APPLICABLE` (Beta 1.7.3
+  antecede encantamentos por completo) antes desta consolidação —
+  permanece assim.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
-  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (bloco
-    `if(costDurability) { held.onDestroyBlock(...); ... }`).
-- **Alternativas**:
-  - **Alternativa A (recomendada)**: Replicar exatamente o custo legado (uma
-    chamada vanilla por bloco extra). Unbreaking não é uma consideração
-    válida nesta versão do jogo.
-  - **Alternativa B**: Se um backport futuro adicionar encantamentos ao
-    Better Beta, revisitar esta questão nessa ocasião — fora do escopo atual.
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Parte de Unbreaking já fechada
-  (`NOT_APPLICABLE`). Parte do custo exato por bloco fecha na implementação
-  do hook, adotando a Alternativa A salvo objeção.
-- **Estado**: `OPEN` (apenas quanto ao custo exato por bloco; Unbreaking
-  resolvido como `NOT_APPLICABLE`)
+  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java`
+    (bloco `if(costDurability) { held.onDestroyBlock(...); ... }`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — uma operação de desgaste vanilla-equivalente por bloco adicional efetivamente quebrado.`
+
+  **Contrato**:
+  - uma tentativa normal de desgaste por bloco adicional quebrado;
+  - nenhuma cobrança adicional pelo bloco original além da vanilla;
+  - nenhum desgaste para um bloco que: desapareceu antes da execução;
+    deixou de pertencer ao grupo; foi recusado; não pôde ser quebrado;
+    ou falhou durante a operação;
+  - interrupção imediata da cadeia quando a ferramenta quebra;
+  - nenhum multiplicador próprio do Harvester;
+  - nenhuma alteração manual e direta do valor de dano;
+  - nenhuma chamada duplicada de durabilidade.
+
+  **Compatibilidade com ferramentas de outros mods**: não restringir por
+  classes concretas como `AxeItem` ou `PickaxeItem`; reutilizar o
+  caminho normal de quebra; permitir que hooks de ferramenta, jogador,
+  bloco e StationAPI sejam executados; não assumir que somente
+  ferramentas vanilla podem participar.
+
+  **Unbreaking**: `NOT_APPLICABLE` para Beta 1.7.3 vanilla (mantido).
+  Caso outro mod introduza mecânica equivalente, a reutilização do fluxo
+  normal deve permitir que o próprio mod trate essa mecânica.
+
+  **Não implementado nesta tarefa** (consolidação documental apenas).
 
 ---
 
-## Questão Q0008: Comportamento em multiplayer quando a ativação é estado do cliente
+## Questão Q0008: Ativação e autoridade em multiplayer
 
 - **Identificador**: `Q0008`
 - **Pergunta**: Como o servidor autoritativo deve saber que o jogador está
-  segurando a tecla de ativação, dado que o estado da tecla é inerentemente
-  local ao cliente?
-- **Contexto**: O legado nunca precisou resolver isso — era singleplayer
-  apenas, e o estado da tecla era lido diretamente no mesmo processo (e,
-  como o Beta 1.7.3 não tem servidor integrado, "singleplayer" e
-  "multiplayer/servidor dedicado" são dois fluxos estruturalmente diferentes,
-  não uma variação de configuração do mesmo fluxo — ver a revisão da
-  pesquisa do hook). Para 2.x, `PARITY_SPEC.md` já registra que "Client/server
-  authority and dedicated-server behavior for 2.x are new design
-  requirements, not presumed parity".
-- **Direção de design proposta (2026-07-16, ainda não implementada)**: a
-  ADR 0002 (Revisão 2) propõe usar
-  `station-networking-v0`'s `PacketHelper.send(Packet)` — que já resolve a
-  dualidade singleplayer/multiplayer no nível de transporte ("on client,
-  sends to the server if multiplayer, or handles locally if singleplayer")
-  — como canal para um pacote próprio do Harvester carregando o estado da
-  tecla, enviado apenas em mudanças de estado (não a cada tick), validado no
-  servidor (remetente corresponde à conexão, rate limiting) e armazenado por
-  jogador (nunca em campo global). Isso resolve a **arquitetura** do canal;
-  os parâmetros exatos de validação/rate-limit permanecem para a
-  implementação.
-- **Impacto**: Bloqueia a implementação do adaptador multiplayer/servidor
-  dedicado do hook até os parâmetros de validação serem definidos; é o ponto
-  onde `docs/MODDING_STANDARDS.md` seção 6 ("nunca confie em configuração do
-  cliente que afete regras do servidor") se aplica diretamente.
+  segurando a tecla de ativação, dado que o estado da tecla é
+  inerentemente local ao cliente — e qual é a política completa de
+  ativação, opt-in, e segurança em multiplayer?
+- **Contexto** (histórico, preservado): O legado nunca precisou resolver
+  isso (singleplayer apenas). A ADR 0002 (Revisão 2 em diante) já propunha
+  usar `PacketHelper.send(...)` como canal de transporte. Esta
+  consolidação registra a **política completa** confirmada pelo
+  proprietário, incluindo liberdade do jogador, padrão seguro, aviso
+  obrigatório, autoridade do servidor, networking, validação/rate-limit,
+  e segurança/privacidade — texto completo mantido também em
+  `better-beta-program/docs/decisions/0002-block-break-hook-selection.md`,
+  que é o registro oficial do hook e da autoridade cliente/servidor.
 - **Evidência Disponível**:
   - [2026-07-16-block-break-hook-research.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-block-break-hook-research.md)
   - [2026-07-16-block-break-hook-research-revision.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-block-break-hook-research-revision.md)
-  - [0002-block-break-hook-selection.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/decisions/0002-block-break-hook-selection.md) (Revisão 2)
+  - [0002-block-break-hook-selection.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/decisions/0002-block-break-hook-selection.md)
   - `_reference/stationapi/station-networking-v0/.../api/network/packet/PacketHelper.java`
-- **Alternativas**:
-  - **Alternativa A (recomendada, adotada na ADR 0002 Revisão 2)**: Pacote
-    próprio do Harvester via `PacketHelper.send(...)`, validado/limitado no
-    servidor antes de autorizar a expansão da cadeia.
-  - **Alternativa B**: Adiar multiplayer completamente para uma fase
-    posterior, com o hook ativo apenas no adaptador singleplayer até esta
-    questão ser fechada em detalhe.
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Parâmetros exatos de validação/rate-limit
-  definidos antes da implementação do adaptador multiplayer/servidor
-  dedicado.
-- **Estado**: `OPEN` (arquitetura do canal proposta; parâmetros de
-  implementação pendentes)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — opt-in por servidor, default false, aviso explícito, pacote de transição booleano e servidor autoritativo.`
+
+  Texto completo da política (idêntico ao registrado na ADR 0002, seção
+  "Multiplayer activation policy (Q0008)"):
+
+  **Liberdade do jogador**: o jogador pode ativar o Harvester em
+  multiplayer, desativá-lo a qualquer momento, e usar configurações
+  diferentes em servidores diferentes. A preferência é armazenada por
+  servidor (`multiplayerHarvesterEnabled`), não como permissão global
+  única. Cada servidor novo começa com `false`; ativar em um servidor não
+  ativa automaticamente em outro; a configuração multiplayer não altera o
+  comportamento singleplayer.
+
+  **Padrão seguro**: desativado por padrão em multiplayer. Ao entrar em
+  um servidor pela primeira vez, a funcionalidade permanece desativada;
+  pressionar a tecla de ativação não inicia colheita; nenhum pacote de
+  ativação positiva é enviado enquanto a preferência multiplayer estiver
+  desativada. O estado transitório da tecla sempre começa como `false`
+  em cada nova conexão.
+
+  **Aviso obrigatório**, exibido na primeira tentativa de ativar o
+  Harvester em cada servidor, com o texto mínimo:
+
+  > "Harvester em multiplayer vem desativado por padrão.
+  >
+  > Ativar este recurso não garante que ele funcionará neste servidor. O
+  > servidor pode não possuir suporte, pode bloquear o recurso ou pode
+  > ter regras que proíbam seu uso.
+  >
+  > Antes de ativar, verifique as regras do servidor e consulte a
+  > administração.
+  >
+  > Deseja ativar o Harvester para este servidor?"
+
+  Opções: "Ativar neste servidor"; "Manter desativado". O aviso também
+  permanece acessível na descrição da configuração, em tooltip, ou em
+  uma seção de ajuda futura. Não usar linguagem que afirme que o recurso
+  sempre funcionará; não sugerir que a ativação do cliente substitui
+  autorização do servidor.
+
+  **Autoridade do servidor**: a ativação efetiva exige simultaneamente:
+
+  ```text
+  effectiveActive =
+      playerOptIn
+      AND keyHeld
+      AND serverAllows
+      AND serverValidationPasses
+  ```
+
+  O servidor pode permitir, negar, ignorar, desabilitar globalmente, ou
+  aplicar permissões próprias. A escolha do jogador não pode obrigar o
+  servidor a executar a mecânica. Para servidor dedicado, uma
+  configuração administrativa `allowHarvester` (padrão `false`) será
+  adotada futuramente: instalar o mod no servidor não ativa
+  automaticamente a mecânica; a administração precisa autorizá-la
+  conscientemente; quando o servidor autorizar, cada jogador continua
+  livre para manter sua própria preferência desativada.
+
+  **Networking**: pacote próprio via `PacketHelper.send(...)`, payload
+  mínimo `active: boolean`, enviado somente quando o estado efetivo local
+  mudar (`false→true` ou `true→false`). Não enviar a cada tick,
+  coordenadas, origem da cadeia, lista de blocos, limite, ferramenta, ou
+  grupo calculado pelo cliente. O servidor recalcula: origem, grupo,
+  vizinhança, limite, ferramenta, blocos existentes, e a possibilidade
+  real de quebra.
+
+  **Validação e rate limit**: o servidor identifica o jogador pela
+  conexão (nunca aceita identidade dentro do payload); armazena estado
+  separadamente por jogador; ignora mensagens que repetem o estado já
+  armazenado; aceita no máximo 4 transições de estado por segundo por
+  jogador, ignorando o excedente (registrado apenas em nível DEBUG ou
+  equivalente, sem desconexão automática por simples repetição); limpa o
+  estado no logout/encerramento de conexão; reinicializa como `false` no
+  login, no respawn, e em troca relevante de mundo/dimensão; força
+  `false` quando a preferência do cliente ou a política do servidor
+  estiver desativada. Ao descobrir que o servidor não suporta ou não
+  permite o recurso, o cliente pode mostrar uma única mensagem
+  informativa por conexão ("Este servidor não oferece suporte ou não
+  permite o Harvester em multiplayer."), nunca repetida a cada tecla ou
+  tick.
+
+  **Segurança e privacidade**: o pacote não informa lista de mods,
+  configuração completa, histórico de servidores, coordenadas
+  arbitrárias, inventário, ou qualquer dado não necessário — somente o
+  estado booleano de ativação é transmitido.
+
+  **Não implementado nesta tarefa** (consolidação documental apenas) —
+  nenhuma configuração, GUI, ou networking foi criada. Ver
+  `better-beta-program/docs/decisions/0002-block-break-hook-selection.md`
+  para o mesmo texto, registrado ali como o documento arquitetural oficial
+  do hook e da autoridade cliente/servidor.
 
 ---
 
 ## Questão Q0009: Posição exata e ownership dos drops no servidor
 
 - **Identificador**: `Q0009`
-- **Pergunta**: Em uma arquitetura cliente/servidor real (não o mesmo
-  processo do legado), qual lado é responsável por instanciar as entidades
-  de drop consolidadas, e como garantir que a posição e a sincronização
-  sejam corretas para todos os clientes observando?
-- **Contexto**: O legado spawna drops diretamente no mesmo processo
-  (`world.entityJoinedWorld`), e ativamente **desativa** o spawn de drops em
-  multiplayer (`if(world.multiplayerWorld) return;`) — ou seja, nunca
-  resolveu este problema, apenas o evitou.
-- **Impacto**: Bloqueia paridade de drops em servidor dedicado/multiplayer
-  até resolvido; relacionado à Q0008 (mesma classe de problema de
-  autoridade cliente/servidor).
+- **Pergunta**: Em uma arquitetura cliente/servidor real, qual lado é
+  responsável por instanciar as entidades de drop, e como preservar
+  compatibilidade com minérios/madeiras/drops de outros mods?
+- **Contexto** (histórico, preservado): O legado spawna drops diretamente
+  no mesmo processo e ativamente **desativa** o spawn de drops em
+  multiplayer (`if(world.multiplayerWorld) return;`) — nunca resolveu
+  este problema, apenas o evitou.
 - **Evidência Disponível**:
   - [2026-07-16-parity-spec-gap-audit.md](file:///C:/Users/Samuel/Software/minecraft_modding/better-beta-program/docs/worklog/2026-07-16-parity-spec-gap-audit.md)
-  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java` (método
-    `spawnDrops`, guarda `world.multiplayerWorld`).
-- **Alternativas**:
-  - **Alternativa A**: Drops instanciados exclusivamente no lado servidor
-    (mundo autoritativo), sincronizados aos clientes pelo mecanismo padrão
-    de entidades da StationAPI/vanilla.
-  - **Alternativa B**: Adiar a resolução completa até o hook estar
-    funcional em singleplayer/servidor integrado, tratando servidor
-    dedicado como gate separado (alinhado à pendência já registrada de
-    "servidor dedicado em instalação limpa fora do Loom").
-- **Quem pode decidir**: Samuel Aguiar.
-- **Condição de Fechamento**: Decisão registrada antes de qualquer teste do
-  hook em servidor dedicado.
-- **Estado**: `OPEN`
+  - `_legacy/harvester-remediation/src/minecraft/mod_Harvester.java`
+    (método `spawnDrops`, guarda `world.multiplayerWorld`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — a autoridade que possui o mundo é exclusivamente responsável pela quebra e pelos drops.`
+
+  Em singleplayer: o processo local responsável pelo mundo executa a
+  operação. Em multiplayer: somente o servidor executa a quebra e
+  instancia drops; os clientes recebem a sincronização normal; o cliente
+  nunca cria entidades de item como consequência da cadeia.
+
+  **Para a v1.0**: não consolidar drops manualmente; não agregar stacks
+  antes de executar hooks; não calcular drops no Harvester; não chamar
+  diretamente spawn de item como substituto da quebra normal. Cada bloco
+  adicional passa individualmente pelo fluxo normal de quebra, para
+  preservar compatibilidade com minérios/madeiras de mods, drops
+  customizados, quantidades aleatórias, experiência, ferramentas
+  mínimas, eventos, proteções de terreno, alterações de `BlockState`,
+  mecânicas semelhantes a Fortune, e máquinas/automações de terceiros.
+
+  Consolidação de entidades de item poderá ser estudada futuramente como
+  otimização separada, nunca como requisito da primeira versão
+  funcional.
+
+  **Nota de correção**: esta decisão substitui a antiga linguagem
+  "consolidated drops" ainda presente em `PARITY_SPEC.md`
+  (seção "Drops and durability") — corrigida nesta consolidação para
+  refletir drops individuais, não consolidados.
+
+---
+
+## Questão Q0010: Classificação semântica de troncos — literal de ID vs. `BlockTags.LOGS`
+
+- **Identificador**: `Q0010`
+- **Pergunta**: O Harvester 2.x deve classificar um bloco como "tronco"
+  usando `BlockTags.LOGS`, ou usando um ID literal/constante mapeada?
+- **Contexto** (histórico, preservado): uma tarefa anterior introduziu um
+  literal numérico (`17`) como placeholder diagnóstico, marcado
+  explicitamente como não-produção. Uma consolidação posterior confirmou
+  a existência de `Block.LOG`/`Block.LOG.id` (`CLM-0014`) e de
+  `BlockTags.LOGS` (`CLM-0015`).
+- **Evidência Disponível**:
+  - `better-beta-program/docs/knowledge/claims/CLM-0014.md`
+  - `better-beta-program/docs/knowledge/claims/CLM-0015.md`
+  - `better-beta-program/docs/knowledge/claims/CLM-0016.md` (limitação:
+    tags não distinguem por metadata — issue `StationAPI#234`, aberta)
+  - `better-beta-program/docs/knowledge/claims/CLM-0019.md` (integração
+    completa testada em runtime real, `PROVEN_WITHIN_SCOPE`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — BlockTags.LOGS adotada e implementada.`
+
+  O proprietário instruiu diretamente a substituição do literal `17` por
+  `capturedState.isIn(BlockTags.LOGS)` como regra de classificação de
+  produção no adaptador (origem e vizinhos), mantendo o ID cru apenas
+  como metadado de diagnóstico em logs.
+
+  **Já implementado e testado em runtime real**: em
+  `SingleplayerHarvestDiscoveryAdapter.discoverForCompletedBreak`,
+  exercitado em `EXP-0004`/`CLM-0019` (`PROVEN_WITHIN_SCOPE`). Nenhum
+  trecho de código ou documentação ativa deste projeto afirma mais o
+  literal `17`, `Block.LOG.id`, ou "ausência de implementação"/"ausência
+  de teste runtime do caminho por tag" como estado atual — essa
+  correção já havia sido feita na consolidação anterior e é reafirmada
+  aqui.
+
+  **Limitações reais preservadas**: tags não distinguem metadata
+  (`CLM-0016`, issue `StationAPI#234`, aberta); mods precisam participar
+  de `c:logs` para compatibilidade automática (ver `Q0003`).
+
+---
+
+## Questão Q0011: Política de vizinhança — seis vizinhos ortogonais vs. 26 vizinhos
+
+- **Identificador**: `Q0011`
+- **Pergunta**: O núcleo de descoberta de blocos conectados do Harvester
+  2.x deve usar conectividade de seis vizinhos ortogonais ou
+  conectividade de 26 vizinhos (paridade com o legado)?
+- **Contexto** (histórico, preservado): O código legado comprovadamente
+  usa 26 vizinhos (`mod_Harvester.java`, método `chainBreak`). Uma tarefa
+  implementou, como primeira fatia deliberadamente restrita, apenas seis
+  vizinhos ortogonais (`CLM-0012`), documentando explicitamente que isso
+  não era uma alegação de paridade.
+- **Evidência Disponível**:
+  - `better-beta-program/docs/knowledge/claims/CLM-0012.md`
+  - `minecraft-b1.7.3-harvester/docs/PARITY_SPEC.md`, seção "Chain
+    behavior"
+  - `better-beta-program/docs/knowledge/claims/CLM-0020.md` (validação em
+    runtime real da política padrão, `PROVEN_WITHIN_SCOPE`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — LegacyTwentySixNeighborhood é a política padrão.`
+
+  `OrthogonalSixNeighborhood` permanece implementada e testada; possível
+  configuração futura para alterná-la em runtime **não implementada
+  ainda**. Trade-off aceito: árvores próximas cujos troncos se conectem
+  diagonalmente podem formar uma única estrutura descoberta.
+
+  **Já implementado e testado em runtime real**: `LegacyTwentySixNeighborhood`
+  é selecionada por `client/DefaultHarvestNeighborhoodPolicy.INSTANCE`,
+  usada por `SingleplayerHarvestDiscoveryAdapter`. Conexão por face, por
+  aresta, por vértice, e estrutura 2x2 confirmadas em runtime real
+  (`EXP-0005`/`CLM-0020`, `PROVEN_WITHIN_SCOPE`), além de cobertura de
+  unidade completa (`NeighborhoodPolicyTest`,
+  `DefaultHarvestNeighborhoodPolicyTest`). Nenhum trecho de documentação
+  ativa afirma mais que "nenhuma política foi implementada", "o código
+  permanece fixo em seis vizinhos", "`NeighborhoodPolicy` não existe", ou
+  "Alternativa C ainda não foi implementada" como estado atual.
+
+  **A decisão de produto está fechada.** Testes pendentes (ex.:
+  `limitReached=true` sob esta política em runtime real; comportamento
+  em multiplayer/servidor dedicado) validam a implementação já decidida —
+  um teste pendente não reabre esta decisão.
+
+---
+
+## Questão Q0012: Formação de grupos semânticos para minérios adicionados por mods
+
+- **Identificador**: `Q0012` (nova nesta consolidação)
+- **Pergunta**: Como o Harvester deve decidir que dois minérios
+  adicionados por mods pertencem à mesma cadeia sem agrupar
+  acidentalmente materiais diferentes?
+- **Contexto**: mods de terceiros podem adicionar variantes de minério
+  (ex.: minério de cobre normal e em ardósia) que devem encadear entre
+  si, mas nunca com um material diferente apenas por ambos serem
+  "minério". A StationAPI já expõe tanto a tag guarda-chuva `c:ores`
+  quanto tags específicas por material (`c:ores/coal`, `c:ores/iron`,
+  `c:ores/lapis`, `c:ores/redstone`, etc. — confirmado por leitura direta
+  de
+  `_reference/platform/stationapi-release/station-blocks-v0/src/main/java/net/modificationstation/stationapi/api/registry/tag/BlockTags.java:55-61`
+  nesta consolidação).
+- **Evidência Disponível**:
+  - `docs/knowledge/claims/CLM-0015.md` (padrão de tags `c:` já
+    estabelecido para `c:logs`, mesma convenção)
+  - `_reference/platform/stationapi-release/station-blocks-v0/.../BlockTags.java`
+    (linhas 55–61: `ORES`, `COAL_ORES`, `DIAMOND_ORES`, `GOLD_ORES`,
+    `IRON_ORES`, `LAPIS_ORES`, `REDSTONE_ORES`)
+- **Quem decidiu**: Samuel Aguiar.
+- **Estado**: `DECIDED — tags específicas c:ores/<material>, com fallback conservador para a mesma identidade registrada.`
+
+  **Regra**:
+  1. Obter as tags da origem.
+  2. Selecionar tags cujo namespace seja `c`, cujo caminho comece por
+     `ores/`, e cujo identificador não seja a tag guarda-chuva exata
+     `c:ores`.
+  3. O candidato pertence à mesma cadeia quando compartilha ao menos uma
+     dessas tags específicas.
+  4. Nunca considerar dois blocos equivalentes apenas porque ambos
+     pertencem à tag genérica `c:ores`.
+
+  Exemplo proibido: ferro e carvão não podem encadear apenas porque
+  ambos são minérios. Exemplo permitido: minério de cobre normal e
+  minério de cobre em ardósia podem encadear quando compartilham
+  `c:ores/copper` (tag hipotética de um mod que siga a convenção —
+  `c:ores/copper`/`c:ores/tin`/`c:ores/silver`/`c:ores/uranium` não
+  foram confirmadas na StationAPI pinada em si, que só define os
+  materiais vanilla listados acima; a convenção de nomenclatura
+  `c:ores/<material>` é o que se generaliza para mods).
+
+  **Fallback para mods mal tagueados**: quando a origem pertencer apenas
+  à tag genérica `c:ores`, sem qualquer tag específica
+  `c:ores/<material>`: não expandir para todos os demais minérios; usar
+  como fallback somente a mesma identidade registrada de bloco; não usar
+  raw ID como identidade persistente; não misturar blocos registrados
+  diferentes; ignorar metadata por padrão, salvo regra explícita futura.
+
+  **Extensibilidade futura** (não implementada nesta tarefa): API de
+  registro de grupos; aliases entre tags; configuração de
+  compatibilidade; datapack/tag adicional, quando suportado pela
+  plataforma.
+
+  **Não implementado nesta tarefa** (consolidação documental apenas).
+
+---
+
+## Fechamento desta consolidação
+
+Nenhuma questão conceitual permanece aberta. Os itens pendentes
+identificados em cada seção (auditoria formal de proveniência e criação
+do arquivo `LICENSE` para `Q0001`; implementação de código para
+`Q0003`, `Q0005`–`Q0009`, `Q0012`; testes de runtime adicionais para
+`Q0010`/`Q0011`; servidor dedicado fora do Loom) são gates de
+implementação, auditoria, integração, ou validação experimental — não
+decisões de produto em aberto. Nenhum desses gates foi resolvido por
+esta tarefa, que é exclusivamente documental.

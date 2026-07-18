@@ -1,6 +1,12 @@
 # MultiMC manual setup and qualification
 
-Do not use Prism Launcher and do not modify an existing instance in place.
+Do not use Prism Launcher for this qualification procedure. The evidence
+and instructions in this document are specifically based on MultiMC.
+Prism Launcher is not currently used or qualified by this procedure,
+although it may be evaluated separately as an optional launcher in the
+future; results produced on Prism must not be treated as automatically
+equivalent to MultiMC evidence. Do not modify an existing instance in
+place.
 
 ## Local layout template
 

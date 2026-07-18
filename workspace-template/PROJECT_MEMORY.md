@@ -18,7 +18,12 @@ O programa **Better Beta** existe para preservar e melhorar a experiência de jo
 ## 2. Plataforma e Ambiente
 
 - **Jogo-Alvo**: Minecraft Java Edition Beta 1.7.3
-- **Launcher**: MultiMC (uso do Prism Launcher é explicitamente rejeitado)
+- **Launcher**: MultiMC — ambiente oficial atual para desenvolvimento,
+  qualificação e evidências. Prism Launcher não está sendo usado
+  atualmente pelo projeto; é apenas uma possível alternativa opcional,
+  sujeita a validação separada (nunca dependência, requisito, ou
+  substituto dos procedimentos MultiMC documentados — ver
+  `docs/decisions/0003-module-autonomy-and-optional-companion.md`)
 - **Plataforma Moderna**: Babric + Fabric Loader + StationAPI (versão `2.0.0-alpha.6.2`)
 - **Build Toolchain**: Java 17 (Temurin `17.0.19+10`), Gradle Wrapper `8.12.1` e Loom `1.10.5`
 - **Ambiente de Java**:

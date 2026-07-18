@@ -7,6 +7,13 @@
   - architecture candidate: **`READY_FOR_MINIMAL_EXPERIMENT`**
   - exact injectors and state capture: **`PROVISIONAL UNTIL EXPERIMENT`**
   - implementation decision: **not accepted**
+  - multiplayer activation policy (Q0008): **`DECIDED`** — see
+    "Multiplayer activation policy (Q0008, confirmed)" below. This is a
+    separate gate from hook/injector acceptance above: the *policy* for how
+    multiplayer activation, opt-in, and server authority work is a closed
+    product decision; the *hook* this ADR selects (which method to inject
+    into) remains `Proposed`, pending the minimal experiments. Neither status
+    implies the other.
 
 ## Context
 
@@ -126,6 +133,110 @@ decisions.
 
 This networking is not part of the minimal hook experiments.
 
+## Multiplayer activation policy (Q0008, confirmed)
+
+Confirmed directly by the repository owner (Samuel Aguiar). This is the
+official, complete policy record for multiplayer activation, opt-in, and
+client/server authority — see also
+`better-beta-program/docs/operations/OPEN_QUESTIONS.md` Q0008, `DECIDED`,
+which carries the identical text. Nothing below is implemented in code yet;
+this section documents the decision, not a shipped feature.
+
+### Player freedom
+
+The player can enable Harvester in multiplayer, disable it at any time, and
+use different settings on different servers. The preference is stored
+per-server (`multiplayerHarvesterEnabled`), never as a single global
+permission. Every new server starts at `false`; enabling on one server never
+enables it on another; the multiplayer setting never alters singleplayer
+behavior.
+
+### Safe default
+
+Disabled by default in multiplayer. On first connecting to a server, the
+feature stays disabled; holding the activation key does not start chaining;
+no activation packet is sent while the per-server preference is disabled. The
+key's transient held-state always starts `false` on every new connection.
+
+### Mandatory warning
+
+Shown on the first attempt to enable Harvester on each server, with this
+minimum text:
+
+> "Harvester em multiplayer vem desativado por padrão.
+>
+> Ativar este recurso não garante que ele funcionará neste servidor. O
+> servidor pode não possuir suporte, pode bloquear o recurso ou pode ter
+> regras que proíbam seu uso.
+>
+> Antes de ativar, verifique as regras do servidor e consulte a
+> administração.
+>
+> Deseja ativar o Harvester para este servidor?"
+
+Options: "Ativar neste servidor"; "Manter desativado". The warning also
+stays reachable from the setting's description, a tooltip, or a future help
+section. Never word this as a guarantee the feature will work, and never
+imply client-side activation substitutes for server authorization.
+
+### Server authority
+
+Effective activation requires all four simultaneously:
+
+```text
+effectiveActive =
+    playerOptIn
+    AND keyHeld
+    AND serverAllows
+    AND serverValidationPasses
+```
+
+The server may allow, deny, ignore, globally disable, or apply its own
+permissions. The player's choice can never force the server to run the
+mechanic. A future dedicated-server administrative setting, `allowHarvester`
+(default `false`), is planned: installing the mod server-side does not
+auto-enable the mechanic; an administrator must consciously authorize it;
+once authorized, each player remains free to keep their own preference
+disabled.
+
+### Networking
+
+Harvester's own packet via `PacketHelper.send(...)`. Minimum payload:
+`active: boolean`. Sent only when the local effective state transitions
+(`false→true` or `true→false`) — never every tick, and never carrying
+coordinates, chain origin, block list, limit, tool, or client-computed group.
+The server recomputes origin, group, neighborhood, limit, tool, existing
+blocks, and actual breakability itself.
+
+### Validation and rate limiting
+
+The server identifies the player by connection (never accepts identity in
+the payload); stores state per player; ignores messages repeating the
+already-stored state; accepts at most 4 state transitions per second per
+player, silently dropping the excess (logged only at `DEBUG` or equivalent,
+never an automatic disconnect for mere repetition); clears state on
+logout/connection close; resets to `false` on login, on respawn, and on any
+relevant world/dimension change; forces `false` when the client preference or
+the server policy is disabled. If the server turns out not to support or not
+to permit the feature, the client may show one informational message per
+connection ("Este servidor não oferece suporte ou não permite o Harvester em
+multiplayer."), never repeated per key press or tick.
+
+### Security and privacy
+
+The packet must never carry the player's mod list, full configuration,
+server history, arbitrary coordinates, inventory, or any other data beyond
+the boolean activation state.
+
+### Relationship to drop ownership (Q0009, confirmed)
+
+Drops are never consolidated by Harvester in any environment. Each
+additional block is broken individually through the game's normal break
+flow; in multiplayer, exclusively the server executes the break and spawns
+drops, synchronized to clients by the platform's ordinary entity mechanism.
+See `better-beta-program/docs/operations/OPEN_QUESTIONS.md` Q0009,
+`DECIDED`, for the full text.
+
 ## Mixin interaction constraints
 
 StationAPI already injects in the candidate methods.
@@ -244,10 +355,19 @@ After the experiments:
 - `docs/knowledge/claims/CLM-0010.md`
 - `docs/research/ADR_0002_SOURCE_READINESS.md`
 - `docs/worklog/2026-07-16-block-break-hook-research-revision.md`
+- `docs/operations/OPEN_QUESTIONS.md` (Q0008, Q0009 — `DECIDED`)
+- `docs/worklog/2026-07-17-conceptual-decisions-consolidation.md`
 
 ## Historical note
 
 Revision 1 assumed a server hook could cover singleplayer. Revision 2
 separated the flows. Revision 3 revalidated sources against pinned
 checkouts. Revision 4 narrows claims to the evidence actually preserved and
-moves ADR acceptance until after controlled minimal experiments.
+moves ADR acceptance until after controlled minimal experiments. This
+2026-07-17 documentation consolidation (no revision-number bump — the hook
+acceptance status is unchanged) added the "Multiplayer activation policy
+(Q0008, confirmed)" section, recording the repository owner's confirmed
+policy for opt-in, server authority, networking, validation, and drop
+ownership (Q0009). This is a product-decision record, not new evidence about
+the injectors themselves — it does not change this ADR's `Proposed` status
+or its experiment-first acceptance rule.

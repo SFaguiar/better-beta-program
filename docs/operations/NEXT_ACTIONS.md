@@ -8,7 +8,11 @@
 - corpus técnico pinado estabelecido;
 - arquitetura de dois adaptadores identificada como candidata;
 - ledger e auditor criados;
-- gameplay não iniciado.
+- gameplay singleplayer iniciado: keybinding de ativação, observador de
+  quebra, descoberta BFS (`BlockTags.LOGS`, 26 vizinhos), quebra
+  adicional, e cadeia completa de candidatos — implementados e
+  validados por build e 40 testes automatizados;
+- ADR 0003 (autonomia de módulos e Companion opcional) aceita.
 
 ## Correção documental imediata
 
@@ -27,8 +31,12 @@ Antes de programar:
 
 ## Próxima etapa técnica
 
-Solicitar autorização humana para executar dois
-`CONTROLLED_EXPERIMENT` mínimos.
+Validar em runtime real a cadeia completa de candidatos (vários blocos
+em uma única ativação), drops, e durabilidade — ainda pendentes apesar
+da implementação e cobertura de testes automatizados concluídas.
+
+Em paralelo, solicitar autorização humana para executar dois
+`CONTROLLED_EXPERIMENT` mínimos da ADR 0002.
 
 ### Experimento A — singleplayer
 
@@ -62,7 +70,10 @@ A autorização dos experimentos não equivale a aceitar a ADR.
 
 - sem push ou release;
 - sem rebase/amend;
-- sem gameplay;
-- sem cadeia, keybinding, GUI ou configuração;
-- sem mudar a ADR para `Accepted` antes dos experimentos;
+- sem gameplay além da cadeia de troncos já implementada e validada por
+  build/testes, sem nova aprovação explícita da próxima etapa;
+- sem minérios, GUI, ou configuração de usuário;
+- sem multiplayer ou servidor dedicado com a mecânica do Harvester;
+- sem mudar a ADR 0002 para `Accepted` antes dos dois experimentos
+  mínimos;
 - sem bootstrap manual de MixinExtras sem falha reproduzida.

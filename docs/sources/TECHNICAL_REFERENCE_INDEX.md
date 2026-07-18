@@ -245,12 +245,15 @@ Experimento mínimo prova o comportamento.
   comportamento de jogo.
 - Autoridade para: exemplo de pacote de componentes/versões de uma
   instância Babric compatível com MultiMC.
-- Não usar para: nada que implique uso do Prism Launcher — `AGENTS.md`
-  rejeita explicitamente esse launcher. O nome do repositório vem do fato
-  de que "instance pack" é um formato também usado pelo Prism Launcher,
-  mas o formato (`mmc-pack.json`) é o mesmo formato MultiMC que este
-  projeto já usa; a presença deste checkout não implica adoção do Prism
-  Launcher.
+- Não usar para: nada que implique que o projeto já usa o Prism Launcher
+  atualmente — MultiMC permanece o ambiente oficial atual (ver
+  `docs/decisions/0003-module-autonomy-and-optional-companion.md`), e
+  Prism é apenas uma possível alternativa opcional futura, não proibida
+  arquiteturalmente, mas também não em uso. O nome do repositório vem do
+  fato de que "instance pack" é um formato também usado pelo Prism
+  Launcher, mas o formato (`mmc-pack.json`) é o mesmo formato MultiMC que
+  este projeto já usa; a presença deste checkout não implica adoção
+  atual do Prism Launcher.
 - Estado: Ativo (pré-existente antes desta tarefa; apenas indexado aqui —
   ver `REFERENCE_MANIFEST.md`, que já o listava sem esta entrada detalhada
   correspondente, divergência corrigida nesta tarefa).
@@ -540,8 +543,12 @@ apenas uma cópia de conveniência para leitura/busca, e a exportação
 - Estado: Ativo
 - Como atualizar: `git -C _reference/docs/multimc-wiki pull`.
 - Como verificar: `git log -1`.
-- Observações: nenhuma. Projeto usa MultiMC, não Prism Launcher (ver
-  `AGENTS.md`).
+- Observações: esta aquisição e as evidências relacionadas foram
+  produzidas com MultiMC, que permanece o ambiente oficial atual do
+  Better Beta Program. Prism Launcher não foi utilizado nesta aquisição e
+  não está qualificado por este registro; ele permanece apenas uma
+  possível alternativa opcional para validação futura (ver
+  `docs/decisions/0003-module-autonomy-and-optional-companion.md`).
 
 ## Fontes mapeadas locais do Minecraft (não geradas nesta tarefa)
 

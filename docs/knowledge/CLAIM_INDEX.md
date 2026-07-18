@@ -18,12 +18,26 @@ evidências.
 | CLM-0008 | O limite de cadeia do Harvester 1.x inclui o bloco inicial | `PROVEN_WITHIN_SCOPE` | Código-fonte legado autorizado como evidência comportamental | [claims/CLM-0008.md](claims/CLM-0008.md) |
 | CLM-0009 | Espécies diferentes de tronco pertencem ao mesmo grupo legado | `PROVEN_WITHIN_SCOPE` | Código-fonte legado autorizado como evidência comportamental | [claims/CLM-0009.md](claims/CLM-0009.md) |
 | CLM-0010 | MixinExtras `0.5.0` foi observado inicializando automaticamente em três logs de `runServer` | `REPRODUCED` | Fabric Loader `0.18.4`, servidor de desenvolvimento no Windows; logs locais não hasheados | [claims/CLM-0010.md](claims/CLM-0010.md) |
+| CLM-0011 | O observador singleplayer de quebra de bloco captura quebras concluídas (log bruto preservado) | `PROVEN_WITHIN_SCOPE` | Log bruto localizado, hasheado e verificado nesta consolidação (`run/logs/2026-07-17-3.log.gz` + `debug-1.log.gz`) | [claims/CLM-0011.md](claims/CLM-0011.md) |
+| CLM-0012 | O núcleo de descoberta BFS satisfaz seu contrato comportamental especificado | `PROVEN_WITHIN_SCOPE` | Módulo puro `core`, 20 testes JUnit 5 executados nesta sessão, sem import de Minecraft/StationAPI/Fabric/Mixin | [claims/CLM-0012.md](claims/CLM-0012.md) |
+| CLM-0013 | **[REFUTADA]** O ID de bloco 17 não foi confirmado contra uma constante mapeada | `REFUTED` | Busca original case-sensitive falhou em encontrar `Block.LOG`; ver CLM-0014 | [claims/CLM-0013.md](claims/CLM-0013.md) |
+| CLM-0014 | `Block.LOG`/`Block.LOG.id` existem como constante mapeada do tronco vanilla | `PROVEN_WITHIN_SCOPE` | Mappings Biny pinados; uso confirmado em código StationAPI real | [claims/CLM-0014.md](claims/CLM-0014.md) |
+| CLM-0015 | StationAPI `2.0.0-alpha.6.2` fornece `BlockTags.LOGS` e `isIn(TagKey)`, cobrindo `minecraft:log` | `PROVEN_WITHIN_SCOPE` | `station-blocks-v0`/`station-flattening-v0`/`station-vanilla-fix-v0`, checkout pinado | [claims/CLM-0015.md](claims/CLM-0015.md) |
+| CLM-0016 | Tags da StationAPI não distinguem por metadata; issue #234 confirma limitação aberta | `PROVEN_WITHIN_SCOPE` | Leitura de código + consulta direta à issue `StationAPI#234` (OPEN, 2026-07-17) | [claims/CLM-0016.md](claims/CLM-0016.md) |
+| CLM-0017 | `null`/fake player em extensões de quebra da StationAPI não é contrato consolidado | `PROVEN_WITHIN_SCOPE` | Consulta direta à issue `StationAPI#232` (OPEN, 2026-07-17) | [claims/CLM-0017.md](claims/CLM-0017.md) |
+| CLM-0018 | A integração Mixin → adaptador → `ConnectedBlockFinder` → `HarvestPlan` funciona em runtime singleplayer real | `PROVEN_WITHIN_SCOPE` | Log bruto `run/logs/latest.log`/`debug.log`, tronco isolado e cadeia vertical de 6 blocos observados | [claims/CLM-0018.md](claims/CLM-0018.md) |
+| CLM-0019 | Classificação por `BlockTags.LOGS` e política explícita `NeighborhoodPolicy` funcionam em runtime singleplayer real (pós-refatoração) | `PROVEN_WITHIN_SCOPE` | Log bruto e saída de processo capturados diretamente pela agente; tronco isolado e cadeia vertical de 5 blocos observados | [claims/CLM-0019.md](claims/CLM-0019.md) |
+| CLM-0020 | `LegacyTwentySixNeighborhood` inclui candidatos conectados somente por aresta e somente por vértice em runtime real | `PROVEN_WITHIN_SCOPE` | Log bruto e exit code capturados diretamente pela agente; conexão por aresta, por vértice, e estrutura 2x2 observadas sob a política padrão de produção | [claims/CLM-0020.md](claims/CLM-0020.md) |
 
 ## Registros empíricos
 
 | ID | Tipo | Título | Conclusão | Arquivo |
 | --- | --- | --- | --- | --- |
 | EXP-0001 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Revisão de logs existentes sobre a inicialização do MixinExtras | `SUPPORTS` | [experiments/EXP-0001.md](experiments/EXP-0001.md) |
+| EXP-0002 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Observador singleplayer captura quebras concluídas (log bruto preservado) | `SUPPORTS` | [experiments/EXP-0002.md](experiments/EXP-0002.md) |
+| EXP-0003 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Runtime singleplayer da integração Mixin → adaptador → `ConnectedBlockFinder` → `HarvestPlan` | `SUPPORTS` | [experiments/EXP-0003.md](experiments/EXP-0003.md) |
+| EXP-0004 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Runtime singleplayer pós-refatoração: `BlockTags.LOGS` + `NeighborhoodPolicy` explícita | `SUPPORTS` | [experiments/EXP-0004.md](experiments/EXP-0004.md) |
+| EXP-0005 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: `LegacyTwentySixNeighborhood` inclui conexões por aresta e por vértice | `SUPPORTS` | [experiments/EXP-0005.md](experiments/EXP-0005.md) |
 
 ## Discrepâncias
 

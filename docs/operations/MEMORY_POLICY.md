@@ -29,14 +29,14 @@ Para determinar o estado real da engenharia, utilize a seguinte precedência:
 
 ## 2. Eventos que Exigem Atualização da Memória
 
-A memória persistente deve ser obrigatoriamente atualizada quando:
-- O build for modificado ou novas dependências integradas.
-- Testes de runtime forem executados e produzirem evidências.
-- Commits locais forem criados.
-- Novas decisões arquiteturais forem aceitas (gerando ADR correspondente).
-- Ocorrer um bloqueio técnico (adicionando a `OPEN_QUESTIONS.md`).
-- A etapa de desenvolvimento atual for encerrada ou transferida para outro agente (handoff).
-- Antes de qualquer operação de risco ou compactação de contexto previsível.
+A memória persistente deve ser atualizada apenas quando um destes eventos ocorrer:
+- uma decisão durável for tomada (arquitetural, de produto, ou de escopo);
+- evidência reutilizável for produzida (execução controlada, revisão retrospectiva, ou descoberta que outra tarefa vá reaproveitar);
+- houver mudança de fase (uma etapa de desenvolvimento for concluída ou substituída por outra);
+- um commit local for criado; ou
+- um handoff for explicitamente solicitado.
+
+Não existe obrigação de atualizar todos os documentos ao final de cada tarefa. Uma tarefa que não produzir nenhum dos eventos acima não precisa tocar a memória persistente.
 
 ---
 
