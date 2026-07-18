@@ -29,12 +29,18 @@
 - Configuração autônoma (`config/harvester.properties`): implementada e
   validada em runtime real (`CLM-0021`, `EXP-0006`) — ver `## Ledger`
   abaixo. Commitada em `minecraft-b1.7.3-harvester` `8fdcbd5`.
-- Pendente de validação manual: drops e durabilidade fora do que já foi
-  observado incidentalmente por log (dano subindo por bloco em
-  `EXP-0006`); runtime da cadeia completa em si já validado
-  (`CLM-0021`).
+- Mineração em veios singleplayer (troncos generalizados + minérios por
+  tag específica/fallback por identidade, gate de ferramenta
+  autoritativo, toggles `harvestLogs`/`harvestOres`): implementada e
+  validada em runtime real (`CLM-0022`, `EXP-0007`) — ver `## Ledger`
+  abaixo. 108 testes, 0 falhas. Commitada em `minecraft-b1.7.3-harvester`
+  `7be5980`.
+- Pendente de validação manual: drops por log (segue só observação
+  visual); cadeia multibloco de lápis; participação independente de
+  redstone apagada na mesma cadeia de uma acesa — as três com escopo
+  registrado em `CLM-0022`.
 - Não implementado: multiplayer, servidor dedicado com a mecânica do
-  Harvester.
+  Harvester. Próxima etapa planejada.
 
 ## Hook de quebra
 
@@ -152,6 +158,26 @@ trade-off aceito, em `OPEN_QUESTIONS.md`.
   `PROVEN_WITHIN_SCOPE`. Cenários de estrutura diagonal (B, D) dependem
   parcialmente de observação visual do operador, apoiada por contagem
   agregada de candidatos no log — ver limitações em `EXP-0006`.
+- `CLM-0022` (nova, `EXP-0007`): ~15 sessões de runtime real validam a
+  generalização de mineração em veios — troncos (`c:logs`) com
+  prioridade sobre minério; minérios por tag específica exata
+  (`c:ores/<material>`, nunca a tag genérica `c:ores` isolada); carvão,
+  ferro, ouro, e redstone acesa formando cadeias multibloco isoladas por
+  material (a maior, carvão, 35 blocos totais), nunca misturando
+  materiais adjacentes; gate de ferramenta por
+  `ItemStack.isSuitableFor` impedindo cadeia mineral com mão vazia ou
+  ferramenta de nível insuficiente sem afetar a quebra manual; uma
+  ferramenta quebrando no meio de uma cadeia mineral contando o bloco
+  como sucesso e parando imediatamente; `maxChain`/`neighborhood`/
+  `diagnosticLogging`/`harvestLogs`/`harvestOres` aplicados a minério
+  com o mesmo comportamento já confirmado para tronco.
+  `PROVEN_WITHIN_SCOPE` para o núcleo. Duas sub-afirmações com escopo
+  mais restrito (`STRONG_INFERENCE`, não observação direta): cadeia
+  multibloco de lápis (classificação confirmada, veio maior não
+  encontrado) e participação independente de redstone apagada na mesma
+  cadeia de uma acesa (tag compartilhada confirmada no código/dados da
+  StationAPI, mas nenhuma redstone apagada apareceu como origem própria
+  nos logs) — ver limitações em `EXP-0007`.
 
 ## Questões conceituais — todas decididas (2026-07-17)
 
@@ -233,12 +259,16 @@ Não bloqueiam os probes:
 
 ## Próxima ação
 
-1. validar drops e durabilidade além do que já foi observado
-   incidentalmente por log (`EXP-0006`) — runtime da cadeia completa e da
-   configuração autônoma já validados (`CLM-0021`);
+1. planejar o multiplayer opcional do Harvester, com compatibilidade
+   com servidores vanilla — a mineração em veios singleplayer está
+   estabilizada (`CLM-0022`) e passa a ser a base sobre a qual esse
+   planejamento se apoia;
 2. obter autorização humana para os dois probes da ADR 0002;
 3. executar Experimento A e B sem ampliar gameplay além do já aprovado;
 4. revisar a ADR 0002 com os resultados;
 5. só então decidir `Accepted`, revisão ou substituição da ADR 0002;
-6. multiplayer e servidor dedicado com a mecânica do Harvester
-   permanecem depois dos itens acima.
+6. cadeia multibloco de lápis, participação independente de redstone
+   apagada, e drops por log permanecem como lacunas pontuais, não
+   bloqueadoras do planejamento multiplayer;
+7. o mundo de debug usado nas sessões de validação pode ser reutilizado
+   futuramente para regressões, mas não deve ser versionado.

@@ -29,6 +29,7 @@ evidências.
 | CLM-0019 | Classificação por `BlockTags.LOGS` e política explícita `NeighborhoodPolicy` funcionam em runtime singleplayer real (pós-refatoração) | `PROVEN_WITHIN_SCOPE` | Log bruto e saída de processo capturados diretamente pela agente; tronco isolado e cadeia vertical de 5 blocos observados | [claims/CLM-0019.md](claims/CLM-0019.md) |
 | CLM-0020 | `LegacyTwentySixNeighborhood` inclui candidatos conectados somente por aresta e somente por vértice em runtime real | `PROVEN_WITHIN_SCOPE` | Log bruto e exit code capturados diretamente pela agente; conexão por aresta, por vértice, e estrutura 2x2 observadas sob a política padrão de produção | [claims/CLM-0020.md](claims/CLM-0020.md) |
 | CLM-0021 | O sistema de configuração autônomo do Harvester (`harvester.properties`) funciona corretamente em runtime real | `PROVEN_WITHIN_SCOPE` | 8 sessões singleplayer hasheadas: criação com padrões, teto de `maxChain`, `enabled=false` impede o discovery, isolamento de `diagnosticLogging`, fallback isolado por propriedade inválida | [claims/CLM-0021.md](claims/CLM-0021.md) |
+| CLM-0022 | A generalização de mineração em veios (troncos + minérios por tag específica/fallback por identidade, gate de ferramenta autoritativo) funciona em runtime real | `PROVEN_WITHIN_SCOPE` (núcleo); `STRONG_INFERENCE` (cadeia multibloco de lápis e redstone apagada na mesma cadeia) | ~15 sessões singleplayer; carvão/ferro/ouro/redstone acesa em cadeias multibloco isoladas, ferramenta inadequada e quebra de ferramenta corretas, toggles/limite/vizinhança/logging aplicados a minério | [claims/CLM-0022.md](claims/CLM-0022.md) |
 
 ## Registros empíricos
 
@@ -40,6 +41,7 @@ evidências.
 | EXP-0004 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Runtime singleplayer pós-refatoração: `BlockTags.LOGS` + `NeighborhoodPolicy` explícita | `SUPPORTS` | [experiments/EXP-0004.md](experiments/EXP-0004.md) |
 | EXP-0005 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: `LegacyTwentySixNeighborhood` inclui conexões por aresta e por vértice | `SUPPORTS` | [experiments/EXP-0005.md](experiments/EXP-0005.md) |
 | EXP-0006 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: configuração autônoma do Harvester (`harvester.properties`) | `SUPPORTS` | [experiments/EXP-0006.md](experiments/EXP-0006.md) |
+| EXP-0007 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime consolidada: mineração em veios singleplayer (R1–R10) | `SUPPORTS` | [experiments/EXP-0007.md](experiments/EXP-0007.md) |
 
 ## Discrepâncias
 

@@ -17,6 +17,11 @@
   implementada e validada em runtime real, 69 testes, 0 falhas
   (`CLM-0021`, `EXP-0006`); commitada em `minecraft-b1.7.3-harvester`
   `8fdcbd5`;
+- mineração em veios singleplayer (troncos generalizados + minérios por
+  tag específica/fallback por identidade, gate de ferramenta
+  autoritativo, toggles `harvestLogs`/`harvestOres`) implementada e
+  validada em runtime real, 108 testes, 0 falhas (`CLM-0022`,
+  `EXP-0007`); commitada em `minecraft-b1.7.3-harvester` `7be5980`;
 - ADR 0003 (autonomia de módulos e Companion opcional) aceita.
 
 ## Correção documental imediata
@@ -36,9 +41,12 @@ Antes de programar:
 
 ## Próxima etapa técnica
 
-Validar drops e durabilidade além do que já foi observado
-incidentalmente por log (`EXP-0006`) — runtime da cadeia completa e da
-configuração autônoma já validados (`CLM-0021`).
+Planejar o multiplayer opcional do Harvester, com compatibilidade com
+servidores vanilla — a mineração em veios singleplayer está
+estabilizada (`CLM-0022`) e passa a ser a base desse planejamento.
+Lacunas pontuais que não bloqueiam esse planejamento: cadeia multibloco
+de lápis, participação independente de redstone apagada na mesma cadeia
+de uma acesa, e drops confirmados por log (`CLM-0022`).
 
 Em paralelo, solicitar autorização humana para executar dois
 `CONTROLLED_EXPERIMENT` mínimos da ADR 0002.
@@ -75,11 +83,13 @@ A autorização dos experimentos não equivale a aceitar a ADR.
 
 - sem push ou release;
 - sem rebase/amend;
-- sem gameplay além da cadeia de troncos já implementada e validada por
-  build/testes, sem nova aprovação explícita da próxima etapa;
-- sem minérios ou GUI de configuração (configuração via arquivo já
-  implementada e validada, `CLM-0021`);
-- sem multiplayer ou servidor dedicado com a mecânica do Harvester;
+- sem gameplay além da mineração em veios (troncos e minérios) já
+  implementada e validada por build/testes/runtime, sem nova aprovação
+  explícita da próxima etapa;
+- sem GUI de configuração (configuração via arquivo já implementada e
+  validada, `CLM-0021`/`CLM-0022`);
+- sem implementar multiplayer ou servidor dedicado com a mecânica do
+  Harvester — planejar é a próxima etapa técnica, implementar não;
 - sem mudar a ADR 0002 para `Accepted` antes dos dois experimentos
   mínimos;
 - sem bootstrap manual de MixinExtras sem falha reproduzida.
