@@ -25,9 +25,14 @@
   automatizados (`CLM-0012`, `CLM-0019`, `CLM-0020`).
 - `harvester.mixins.json`: Mixins do Harvester implementados
   (`SingleplayerInteractionManagerObserverMixin` e o listener de
-  keybinding); ainda não commitados (working tree do Harvester).
-- Pendente de validação manual: runtime real da cadeia completa (vários
-  blocos em uma única ativação), drops, e durabilidade.
+  keybinding).
+- Configuração autônoma (`config/harvester.properties`): implementada e
+  validada em runtime real (`CLM-0021`, `EXP-0006`) — ver `## Ledger`
+  abaixo. Commitada em `minecraft-b1.7.3-harvester` `8fdcbd5`.
+- Pendente de validação manual: drops e durabilidade fora do que já foi
+  observado incidentalmente por log (dano subindo por bloco em
+  `EXP-0006`); runtime da cadeia completa em si já validado
+  (`CLM-0021`).
 - Não implementado: multiplayer, servidor dedicado com a mecânica do
   Harvester.
 
@@ -133,6 +138,20 @@ trade-off aceito, em `OPEN_QUESTIONS.md`.
   cobertura de runtime real para `LegacyTwentySixNeighborhood` como
   padrão de produção — `CLM-0018`/`CLM-0019` cobriam apenas sessões
   anteriores sob `OrthogonalSixNeighborhood`.
+- `CLM-0021` (nova, `EXP-0006`): 8 sessões de runtime real validam o
+  sistema de configuração autônomo (`config/harvester.properties`):
+  arquivo ausente criado com os quatro padrões documentados
+  (`enabled=true`, `maxChain=64`, `neighborhood=legacy_26`,
+  `diagnosticLogging=false`); `maxChain` respeita o teto de 100
+  (fallback isolado para 64 acima disso); `enabled=false` impede o
+  discovery/BFS em si, não só a execução da cadeia (linha DEBUG
+  explícita confirmada); `diagnosticLogging` isola exatamente os logs
+  por candidato e os snapshots de durabilidade, preservando resumos;
+  propriedades inválidas caem isoladamente no próprio padrão, no máximo
+  um aviso cada, mesmo com múltiplas inválidas simultaneamente.
+  `PROVEN_WITHIN_SCOPE`. Cenários de estrutura diagonal (B, D) dependem
+  parcialmente de observação visual do operador, apoiada por contagem
+  agregada de candidatos no log — ver limitações em `EXP-0006`.
 
 ## Questões conceituais — todas decididas (2026-07-17)
 
@@ -214,12 +233,12 @@ Não bloqueiam os probes:
 
 ## Próxima ação
 
-1. validar em runtime real a cadeia completa de candidatos (vários
-   blocos em uma única ativação), drops, e durabilidade;
-2. revisar e commitar as correções documentais e de código pendentes;
-3. obter autorização humana para os dois probes da ADR 0002;
-4. executar Experimento A e B sem ampliar gameplay além do já aprovado;
-5. revisar a ADR 0002 com os resultados;
-6. só então decidir `Accepted`, revisão ou substituição da ADR 0002;
-7. multiplayer e servidor dedicado com a mecânica do Harvester
+1. validar drops e durabilidade além do que já foi observado
+   incidentalmente por log (`EXP-0006`) — runtime da cadeia completa e da
+   configuração autônoma já validados (`CLM-0021`);
+2. obter autorização humana para os dois probes da ADR 0002;
+3. executar Experimento A e B sem ampliar gameplay além do já aprovado;
+4. revisar a ADR 0002 com os resultados;
+5. só então decidir `Accepted`, revisão ou substituição da ADR 0002;
+6. multiplayer e servidor dedicado com a mecânica do Harvester
    permanecem depois dos itens acima.

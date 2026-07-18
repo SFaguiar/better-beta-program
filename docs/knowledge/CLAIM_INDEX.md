@@ -28,6 +28,7 @@ evidências.
 | CLM-0018 | A integração Mixin → adaptador → `ConnectedBlockFinder` → `HarvestPlan` funciona em runtime singleplayer real | `PROVEN_WITHIN_SCOPE` | Log bruto `run/logs/latest.log`/`debug.log`, tronco isolado e cadeia vertical de 6 blocos observados | [claims/CLM-0018.md](claims/CLM-0018.md) |
 | CLM-0019 | Classificação por `BlockTags.LOGS` e política explícita `NeighborhoodPolicy` funcionam em runtime singleplayer real (pós-refatoração) | `PROVEN_WITHIN_SCOPE` | Log bruto e saída de processo capturados diretamente pela agente; tronco isolado e cadeia vertical de 5 blocos observados | [claims/CLM-0019.md](claims/CLM-0019.md) |
 | CLM-0020 | `LegacyTwentySixNeighborhood` inclui candidatos conectados somente por aresta e somente por vértice em runtime real | `PROVEN_WITHIN_SCOPE` | Log bruto e exit code capturados diretamente pela agente; conexão por aresta, por vértice, e estrutura 2x2 observadas sob a política padrão de produção | [claims/CLM-0020.md](claims/CLM-0020.md) |
+| CLM-0021 | O sistema de configuração autônomo do Harvester (`harvester.properties`) funciona corretamente em runtime real | `PROVEN_WITHIN_SCOPE` | 8 sessões singleplayer hasheadas: criação com padrões, teto de `maxChain`, `enabled=false` impede o discovery, isolamento de `diagnosticLogging`, fallback isolado por propriedade inválida | [claims/CLM-0021.md](claims/CLM-0021.md) |
 
 ## Registros empíricos
 
@@ -38,6 +39,7 @@ evidências.
 | EXP-0003 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Runtime singleplayer da integração Mixin → adaptador → `ConnectedBlockFinder` → `HarvestPlan` | `SUPPORTS` | [experiments/EXP-0003.md](experiments/EXP-0003.md) |
 | EXP-0004 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Runtime singleplayer pós-refatoração: `BlockTags.LOGS` + `NeighborhoodPolicy` explícita | `SUPPORTS` | [experiments/EXP-0004.md](experiments/EXP-0004.md) |
 | EXP-0005 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: `LegacyTwentySixNeighborhood` inclui conexões por aresta e por vértice | `SUPPORTS` | [experiments/EXP-0005.md](experiments/EXP-0005.md) |
+| EXP-0006 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: configuração autônoma do Harvester (`harvester.properties`) | `SUPPORTS` | [experiments/EXP-0006.md](experiments/EXP-0006.md) |
 
 ## Discrepâncias
 

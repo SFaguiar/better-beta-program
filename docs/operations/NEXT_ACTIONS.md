@@ -11,7 +11,12 @@
 - gameplay singleplayer iniciado: keybinding de ativação, observador de
   quebra, descoberta BFS (`BlockTags.LOGS`, 26 vizinhos), quebra
   adicional, e cadeia completa de candidatos — implementados e
-  validados por build e 40 testes automatizados;
+  validados por build e testes automatizados;
+- configuração autônoma (`config/harvester.properties`: `enabled`,
+  `maxChain` com teto de 100, `neighborhood`, `diagnosticLogging`)
+  implementada e validada em runtime real, 69 testes, 0 falhas
+  (`CLM-0021`, `EXP-0006`); commitada em `minecraft-b1.7.3-harvester`
+  `8fdcbd5`;
 - ADR 0003 (autonomia de módulos e Companion opcional) aceita.
 
 ## Correção documental imediata
@@ -31,9 +36,9 @@ Antes de programar:
 
 ## Próxima etapa técnica
 
-Validar em runtime real a cadeia completa de candidatos (vários blocos
-em uma única ativação), drops, e durabilidade — ainda pendentes apesar
-da implementação e cobertura de testes automatizados concluídas.
+Validar drops e durabilidade além do que já foi observado
+incidentalmente por log (`EXP-0006`) — runtime da cadeia completa e da
+configuração autônoma já validados (`CLM-0021`).
 
 Em paralelo, solicitar autorização humana para executar dois
 `CONTROLLED_EXPERIMENT` mínimos da ADR 0002.
@@ -72,7 +77,8 @@ A autorização dos experimentos não equivale a aceitar a ADR.
 - sem rebase/amend;
 - sem gameplay além da cadeia de troncos já implementada e validada por
   build/testes, sem nova aprovação explícita da próxima etapa;
-- sem minérios, GUI, ou configuração de usuário;
+- sem minérios ou GUI de configuração (configuração via arquivo já
+  implementada e validada, `CLM-0021`);
 - sem multiplayer ou servidor dedicado com a mecânica do Harvester;
 - sem mudar a ADR 0002 para `Accepted` antes dos dois experimentos
   mínimos;
