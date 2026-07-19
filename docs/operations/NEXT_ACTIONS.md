@@ -29,7 +29,15 @@
   commitada em `minecraft-b1.7.3-harvester`
   `5011f0c4098ba3ddc4cdc5f23ac1c3ea77088153`. NPE de autenticação
   vanilla sob `online-mode=true` investigado e refutado como regressão
-  do Harvester (`CLM-0023`, `CLM-0024`, `EXP-0008`).
+  do Harvester (`CLM-0023`, `CLM-0024`, `EXP-0008`);
+- contrato de compatibilidade multiplayer validado e consolidado: um
+  cliente StationAPI sem Harvester conecta normalmente a um servidor
+  `CURRENT` e ignora com segurança `harvester:support` (`CLM-0027`,
+  `EXP-0010`); matriz final de quatro pareamentos cliente/servidor
+  documentada em `ARCHITECTURE.md`; nenhuma alteração de código
+  necessária; commitado como
+  `minecraft-b1.7.3-harvester` `3e45ff3a6f2c7ffb0ec6601b27a014860020b063`
+  (`docs`-only).
 
 ## Correção documental imediata
 
@@ -73,7 +81,9 @@ multibloco de lápis, participação independente de redstone apagada, e
 drops confirmados por log (`CLM-0022`); e o achado negativo `CLM-0026`
 (cliente vanilla não completa login num servidor StationAPI atual) —
 dependência externa da StationAPI, fora do escopo de correção deste
-repositório.
+repositório. A matriz de compatibilidade multiplayer está completa e
+validada (`CLM-0025`, `CLM-0026`, `CLM-0027`) — não bloqueia nem exige
+retrabalho antes de iniciar a próxima tranche.
 
 ## Pendências não bloqueadoras
 

@@ -34,6 +34,7 @@ evidências.
 | CLM-0024 | O NPE de handshake sob `online-mode=true` é causado por um endpoint de autenticação legado vanilla, pré-existente e independente do Harvester | `PROVEN_WITHIN_SCOPE` | Disassembly de `ClientNetworkHandler.onHandshake` (bytecode 100% vanilla); `readLine()` retorna `null` do endpoint `joinserver.jsp` decomissionado; NPE desaparece só com `online-mode=false` | [claims/CLM-0024.md](claims/CLM-0024.md) |
 | CLM-0025 | A tranche 1 de multiplayer opcional do Harvester (descoberta de suporte `harvester:support`) funciona corretamente em runtime real | `PROVEN_WITHIN_SCOPE` | Dois ciclos completos de conectar/desconectar/reconectar, handshake independente e correto em cada um, `multiplayerAllowed=false` preservado, sem C2S, side-safety client/server confirmada | [claims/CLM-0025.md](claims/CLM-0025.md) |
 | CLM-0026 | Um cliente vanilla (sem StationAPI) não completa login num servidor StationAPI atual, por comportamento pré-existente independente do Harvester | `PROVEN_WITHIN_SCOPE` | `ServerRegistrySynchronizer` (StationAPI, não Harvester) envia sincronização de registro incondicionalmente; cliente sem StationAPI rejeita `Bad packet id 254` antes do login completar | [claims/CLM-0026.md](claims/CLM-0026.md) |
+| CLM-0027 | Matriz final de compatibilidade multiplayer: um cliente StationAPI sem Harvester funciona normalmente contra um servidor CURRENT | `PROVEN_WITHIN_SCOPE` | `isModded()` prova presença da StationAPI, não do Harvester; `MessagePacket`/`MessageListenerRegistry` descartam identificador desconhecido silenciosamente; runtime real confirma login, ~93s de sessão normal, sem `Bad packet id`, desconexão auto-iniciada | [claims/CLM-0027.md](claims/CLM-0027.md) |
 
 ## Registros empíricos
 
@@ -48,6 +49,7 @@ evidências.
 | EXP-0007 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime consolidada: mineração em veios singleplayer (R1–R10) | `SUPPORTS` | [experiments/EXP-0007.md](experiments/EXP-0007.md) |
 | EXP-0008 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Causa raiz do NPE de handshake vanilla sob `online-mode=true` e matriz BASE/CURRENT | `SUPPORTS` | [experiments/EXP-0008.md](experiments/EXP-0008.md) |
 | EXP-0009 | `CONTROLLED_EXPERIMENT` | Validação final de runtime da tranche 1 de multiplayer opcional (V1/V2) | `SUPPORTS` | [experiments/EXP-0009.md](experiments/EXP-0009.md) |
+| EXP-0010 | `CONTROLLED_EXPERIMENT` | Validação de compatibilidade: cliente StationAPI sem Harvester contra servidor CURRENT | `SUPPORTS` | [experiments/EXP-0010.md](experiments/EXP-0010.md) |
 
 ## Discrepâncias
 

@@ -1,9 +1,9 @@
 # Current State — Better Beta Program
 
-- Última revisão documental: 2026-07-18
+- Última revisão documental: 2026-07-19
 - Estado observado antes deste checkpoint:
-  - `better-beta-program`: `7aa3a58`
-  - `minecraft-b1.7.3-harvester`: `ee127c0`
+  - `better-beta-program`: `7955146`
+  - `minecraft-b1.7.3-harvester`: `5011f0c`
 - Consulte `git rev-parse HEAD` para os HEADs atuais. Este documento não deve
   tentar declarar o commit que o contém.
 
@@ -48,6 +48,19 @@
   ativo por jogador, hook de quebra, ou BFS server-side ainda. 133
   testes, 0 falhas. Commitada em `minecraft-b1.7.3-harvester`
   `5011f0c4098ba3ddc4cdc5f23ac1c3ea77088153`.
+- Compatibilidade multiplayer com clientes StationAPI sem Harvester:
+  validada em runtime real (`CLM-0027`, `EXP-0010`) — ver `## Ledger`
+  abaixo. `isModded()` confirmado (disassembly) como sinal de presença
+  da StationAPI, não do Harvester; identificador `MessagePacket`
+  desconhecido confirmado (disassembly) como no-op estrutural da
+  StationAPI, não código defensivo do Harvester; runtime real (cliente
+  `b1.7.3 - StationAPI Baseline`, sem Harvester, contra servidor
+  `CURRENT`) confirma login, ~93s de sessão normal, sem `Bad packet id`,
+  desconexão auto-iniciada. Matriz final de compatibilidade
+  (4 pareamentos cliente/servidor) consolidada em
+  `minecraft-b1.7.3-harvester/docs/ARCHITECTURE.md`. Nenhuma alteração de
+  código foi necessária. Commitada em `minecraft-b1.7.3-harvester`
+  `3e45ff3a6f2c7ffb0ec6601b27a014860020b063` (`docs`-only).
 - Não implementado: `harvester:active` (C2S), estado ativo por
   jogador, hook de quebra server-side, BFS server-side, servidor
   dedicado com a mecânica de gameplay do Harvester. Próxima etapa
@@ -219,6 +232,21 @@ trade-off aceito, em `OPEN_QUESTIONS.md`.
   no código-fonte mas comentado; o cliente sem StationAPI rejeita o
   pacote (`Bad packet id 254`) antes do login completar. Reproduziria
   identicamente no commit `BASE`, sem nenhuma tranche do Harvester.
+- `CLM-0027` (nova, `PROVEN_WITHIN_SCOPE`, `EXP-0010`): consolida a
+  matriz final de compatibilidade multiplayer — um cliente StationAPI
+  sem Harvester conecta normalmente a um servidor `CURRENT`, recebe
+  `harvester:support` (porque `isModded()` só prova presença da
+  StationAPI) e o descarta silenciosamente (nenhum listener registrado
+  em `MessageListenerRegistry`, mecanismo estrutural da StationAPI, não
+  código do Harvester). Disassembly de `NetworkHandlerMixin.isModded()`,
+  `ServerVanillaChecker`, `MessagePacket.apply`, e
+  `MessageListenerRegistry` confirmou o mecanismo; runtime real (cliente
+  `b1.7.3 - StationAPI Baseline`, servidor `CURRENT`) confirmou login,
+  ~93s de sessão normal, sem `Bad packet id`, desconexão auto-iniciada.
+  Substitui a formulação ambígua "cliente sem Harvester" pela
+  terminologia de três vias (sem StationAPI / com StationAPI sem
+  Harvester / com StationAPI e Harvester) em
+  `minecraft-b1.7.3-harvester/docs/ARCHITECTURE.md`.
 
 ## Questões conceituais — todas decididas (2026-07-17)
 
@@ -325,4 +353,7 @@ multibloco de lápis, participação independente de redstone apagada, e
 drops por log (todas com escopo registrado em `CLM-0022`); e o achado
 negativo `CLM-0026` (cliente vanilla não completa login num servidor
 StationAPI atual) — dependência externa da StationAPI, fora do escopo
-de correção deste repositório.
+de correção deste repositório. A matriz de compatibilidade multiplayer
+está agora completa e validada (`CLM-0025`, `CLM-0026`, `CLM-0027`) —
+nenhuma validação adicional de compatibilidade de cliente é necessária
+antes de iniciar a próxima tranche.
