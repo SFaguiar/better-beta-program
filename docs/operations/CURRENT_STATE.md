@@ -39,8 +39,19 @@
   visual); cadeia multibloco de lápis; participação independente de
   redstone apagada na mesma cadeia de uma acesa — as três com escopo
   registrado em `CLM-0022`.
-- Não implementado: multiplayer, servidor dedicado com a mecânica do
-  Harvester. Próxima etapa planejada.
+- Multiplayer opcional, tranche 1 (descoberta de suporte
+  `harvester:support`): implementada e validada em runtime real
+  (`CLM-0025`, `EXP-0009`) — ver `## Ledger` abaixo. Mesmo JAR com
+  separação client/server; máquina de estados de descoberta com
+  timeout de 5s; anúncio server-first, sem C2S;
+  `multiplayerAllowed=false` por padrão; sem `harvester:active`, estado
+  ativo por jogador, hook de quebra, ou BFS server-side ainda. 133
+  testes, 0 falhas. Commitada em `minecraft-b1.7.3-harvester`
+  `5011f0c4098ba3ddc4cdc5f23ac1c3ea77088153`.
+- Não implementado: `harvester:active` (C2S), estado ativo por
+  jogador, hook de quebra server-side, BFS server-side, servidor
+  dedicado com a mecânica de gameplay do Harvester. Próxima etapa
+  planejada (ver `## Próxima ação`).
 
 ## Hook de quebra
 
@@ -178,6 +189,36 @@ trade-off aceito, em `OPEN_QUESTIONS.md`.
   cadeia de uma acesa (tag compartilhada confirmada no código/dados da
   StationAPI, mas nenhuma redstone apagada apareceu como origem própria
   nos logs) — ver limitações em `EXP-0007`.
+- `CLM-0023` (nova, `REFUTED`, `EXP-0008`): a hipótese de que a tranche
+  de multiplayer opcional do Harvester causa o `NullPointerException`
+  de handshake sob `online-mode=true` é refutada — uma matriz isolada
+  2×2 (commit `BASE`=`7be5980` vs. árvore `CURRENT`) reproduziu o
+  mesmo NPE nos quatro pareamentos, incluindo BASE↔BASE, onde nenhum
+  dos dois lados contém código da tranche.
+- `CLM-0024` (nova, `PROVEN_WITHIN_SCOPE`, `EXP-0008`): a causa real do
+  NPE é um endpoint de autenticação legado vanilla pré-existente
+  (`joinserver.jsp`, decomissionado), ativado apenas sob
+  `online-mode=true`; `readLine()` retorna `null` e a chamada seguinte
+  `equalsIgnoreCase` lança o NPE — bytecode 100% vanilla, sem
+  StationAPI ou Harvester envolvidos. `online-mode=false` é agora
+  precondição operacional documentada dos servidores locais/dev desta
+  suíte, não requisito do protocolo do Harvester; nenhum workaround foi
+  adicionado ao código.
+- `CLM-0025` (nova, `PROVEN_WITHIN_SCOPE`, `EXP-0009`): a tranche 1 de
+  multiplayer opcional (handshake `harvester:support`) funciona
+  corretamente em runtime real sob `online-mode=false` — dois ciclos de
+  conectar/desconectar/reconectar produziram handshakes independentes e
+  corretos, sem vazamento de estado, com `multiplayerAllowed=false`
+  preservado e sem nenhum pacote cliente→servidor do Harvester.
+- `CLM-0026` (nova, `PROVEN_WITHIN_SCOPE`, `EXP-0009`, achado negativo
+  independente do Harvester): um cliente vanilla (sem StationAPI) não
+  completa login no servidor `CURRENT` — `ServerRegistrySynchronizer`
+  (dependência StationAPI, módulo `station-registry-sync-v0`, não
+  código do Harvester) envia sincronização de registro
+  incondicionalmente a qualquer peer, com o guard `isModded()` presente
+  no código-fonte mas comentado; o cliente sem StationAPI rejeita o
+  pacote (`Bad packet id 254`) antes do login completar. Reproduziria
+  identicamente no commit `BASE`, sem nenhuma tranche do Harvester.
 
 ## Questões conceituais — todas decididas (2026-07-17)
 
@@ -259,16 +300,29 @@ Não bloqueiam os probes:
 
 ## Próxima ação
 
-1. planejar o multiplayer opcional do Harvester, com compatibilidade
-   com servidores vanilla — a mineração em veios singleplayer está
-   estabilizada (`CLM-0022`) e passa a ser a base sobre a qual esse
-   planejamento se apoia;
-2. obter autorização humana para os dois probes da ADR 0002;
-3. executar Experimento A e B sem ampliar gameplay além do já aprovado;
-4. revisar a ADR 0002 com os resultados;
-5. só então decidir `Accepted`, revisão ou substituição da ADR 0002;
-6. cadeia multibloco de lápis, participação independente de redstone
-   apagada, e drops por log permanecem como lacunas pontuais, não
-   bloqueadoras do planejamento multiplayer;
-7. o mundo de debug usado nas sessões de validação pode ser reutilizado
-   futuramente para regressões, mas não deve ser versionado.
+A tranche 1 de multiplayer opcional (descoberta de suporte) está
+implementada, validada e commitada (`CLM-0025`, `EXP-0009`,
+`5011f0c4098ba3ddc4cdc5f23ac1c3ea77088153`). A próxima tranche, ainda
+não iniciada:
+
+1. implementar `harvester:active` (C2S) — pacote cliente→servidor de
+   transição de estado, só após `SUPPORT_AVAILABLE_ENABLED`;
+2. criar o estado transitório por jogador (`Map<ServerPlayerEntity,
+   HarvesterPlayerState>`, identidade por instância, não `UUID` — ver
+   "Per-player server state (design)" em `ARCHITECTURE.md`);
+3. aplicar o rate limit fixo de 4 transições/s/jogador (já `DECIDED`,
+   não configurável nesta versão);
+4. validar a limpeza de lifecycle (login, disconnect, respawn,
+   mudança de dimensão) em runtime real;
+5. observar o hook `ServerPlayerInteractionManager.tryBreakBlock` (log
+   apenas, sem executar cadeia) — Spike 7 da lista "Minimal
+   experiments" em `ARCHITECTURE.md`, ainda não executado;
+6. criar a ADR dedicada de multiplayer somente após o hook de quebra
+   ser validado em runtime — ADR 0002 permanece como está até lá.
+
+Lacunas pontuais que não bloqueiam esta próxima tranche: cadeia
+multibloco de lápis, participação independente de redstone apagada, e
+drops por log (todas com escopo registrado em `CLM-0022`); e o achado
+negativo `CLM-0026` (cliente vanilla não completa login num servidor
+StationAPI atual) — dependência externa da StationAPI, fora do escopo
+de correção deste repositório.

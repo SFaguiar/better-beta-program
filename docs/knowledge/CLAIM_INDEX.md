@@ -30,6 +30,10 @@ evidências.
 | CLM-0020 | `LegacyTwentySixNeighborhood` inclui candidatos conectados somente por aresta e somente por vértice em runtime real | `PROVEN_WITHIN_SCOPE` | Log bruto e exit code capturados diretamente pela agente; conexão por aresta, por vértice, e estrutura 2x2 observadas sob a política padrão de produção | [claims/CLM-0020.md](claims/CLM-0020.md) |
 | CLM-0021 | O sistema de configuração autônomo do Harvester (`harvester.properties`) funciona corretamente em runtime real | `PROVEN_WITHIN_SCOPE` | 8 sessões singleplayer hasheadas: criação com padrões, teto de `maxChain`, `enabled=false` impede o discovery, isolamento de `diagnosticLogging`, fallback isolado por propriedade inválida | [claims/CLM-0021.md](claims/CLM-0021.md) |
 | CLM-0022 | A generalização de mineração em veios (troncos + minérios por tag específica/fallback por identidade, gate de ferramenta autoritativo) funciona em runtime real | `PROVEN_WITHIN_SCOPE` (núcleo); `STRONG_INFERENCE` (cadeia multibloco de lápis e redstone apagada na mesma cadeia) | ~15 sessões singleplayer; carvão/ferro/ouro/redstone acesa em cadeias multibloco isoladas, ferramenta inadequada e quebra de ferramenta corretas, toggles/limite/vizinhança/logging aplicados a minério | [claims/CLM-0022.md](claims/CLM-0022.md) |
+| CLM-0023 | **[REFUTADA]** A tranche de multiplayer opcional do Harvester causa o NPE de handshake sob `online-mode=true` | `REFUTED` | Matriz isolada 2×2 BASE/CURRENT reproduziu o NPE idêntico nos quatro pareamentos, inclusive BASE↔BASE (sem nenhum código da tranche) | [claims/CLM-0023.md](claims/CLM-0023.md) |
+| CLM-0024 | O NPE de handshake sob `online-mode=true` é causado por um endpoint de autenticação legado vanilla, pré-existente e independente do Harvester | `PROVEN_WITHIN_SCOPE` | Disassembly de `ClientNetworkHandler.onHandshake` (bytecode 100% vanilla); `readLine()` retorna `null` do endpoint `joinserver.jsp` decomissionado; NPE desaparece só com `online-mode=false` | [claims/CLM-0024.md](claims/CLM-0024.md) |
+| CLM-0025 | A tranche 1 de multiplayer opcional do Harvester (descoberta de suporte `harvester:support`) funciona corretamente em runtime real | `PROVEN_WITHIN_SCOPE` | Dois ciclos completos de conectar/desconectar/reconectar, handshake independente e correto em cada um, `multiplayerAllowed=false` preservado, sem C2S, side-safety client/server confirmada | [claims/CLM-0025.md](claims/CLM-0025.md) |
+| CLM-0026 | Um cliente vanilla (sem StationAPI) não completa login num servidor StationAPI atual, por comportamento pré-existente independente do Harvester | `PROVEN_WITHIN_SCOPE` | `ServerRegistrySynchronizer` (StationAPI, não Harvester) envia sincronização de registro incondicionalmente; cliente sem StationAPI rejeita `Bad packet id 254` antes do login completar | [claims/CLM-0026.md](claims/CLM-0026.md) |
 
 ## Registros empíricos
 
@@ -42,6 +46,8 @@ evidências.
 | EXP-0005 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: `LegacyTwentySixNeighborhood` inclui conexões por aresta e por vértice | `SUPPORTS` | [experiments/EXP-0005.md](experiments/EXP-0005.md) |
 | EXP-0006 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime: configuração autônoma do Harvester (`harvester.properties`) | `SUPPORTS` | [experiments/EXP-0006.md](experiments/EXP-0006.md) |
 | EXP-0007 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Validação de runtime consolidada: mineração em veios singleplayer (R1–R10) | `SUPPORTS` | [experiments/EXP-0007.md](experiments/EXP-0007.md) |
+| EXP-0008 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Causa raiz do NPE de handshake vanilla sob `online-mode=true` e matriz BASE/CURRENT | `SUPPORTS` | [experiments/EXP-0008.md](experiments/EXP-0008.md) |
+| EXP-0009 | `CONTROLLED_EXPERIMENT` | Validação final de runtime da tranche 1 de multiplayer opcional (V1/V2) | `SUPPORTS` | [experiments/EXP-0009.md](experiments/EXP-0009.md) |
 
 ## Discrepâncias
 

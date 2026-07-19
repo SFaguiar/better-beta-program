@@ -39,8 +39,12 @@ MCP, Java 8 e ModLoader são contexto legado, não a plataforma do port.
   testes automatizados (`CLM-0012`, `CLM-0019`, `CLM-0020`);
 - runtime real da cadeia completa (vários blocos em uma única ativação),
   drops, e durabilidade: pendentes de validação manual;
-- multiplayer e servidor dedicado com a mecânica do Harvester: não
-  implementados.
+- multiplayer opcional, tranche 1 (descoberta de suporte
+  `harvester:support`, sem C2S, sem gameplay): implementada e validada
+  em runtime real (`CLM-0025`, `EXP-0009`); `harvester:active`, estado
+  ativo por jogador, hook de quebra server-side, e servidor dedicado
+  com a mecânica de gameplay do Harvester: ainda não implementados —
+  ver `NEXT_ACTIONS.md`.
 
 ## ADR 0002 e ADR 0003
 
