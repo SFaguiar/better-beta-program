@@ -1,22 +1,26 @@
 # Next Actions — Better Beta Program
 
-## Harvester 1.0.0 — concluído, versão inicial encerrada
+## Harvester 1.0.0 — designação de release final `SUPERSEDED`; agora `1.0.0-beta.1`
 
-Harvester atingiu sua primeira versão estável (`1.0.0`, tag local
-`v1.0.0`, `minecraft-b1.7.3-harvester` commit
-`338b36f5ac19678d404117cb4a20f99ad0625d94`; JAR
-`harvester-b1.7.3-1.0.0.jar`, SHA-256
-`9a6a58825619ca5d2053c121836f27f97a866c65f31274e7535468a2f3c22fb7`), com
-221 testes automatizados e 0 falhas. Isso fecha o "próximo marco técnico"
-descrito abaixo (execução server-authoritative da cadeia de quebra
-multiplayer), já implementado e validado no commit `3d590bb` antes desta
-sessão de release e agora registrado nesta governança (`CLM-0030`,
-`EXP-0012`). ADR 0002 aceita (`Revision 5`). Nenhuma etapa técnica
-adicional está pendente para o Harvester nesta versão — melhorias
-identificadas abaixo (rate limit configurável, GUI, servidor dedicado
-fora do Loom, cobertura ampliada de lápis/redstone) movem-se para
-backlog não bloqueador. **O próximo trabalho do programa pode avançar
-para outro mod.**
+A entrada anterior desta seção ("Harvester atingiu sua primeira versão
+estável `1.0.0`... o próximo trabalho do programa pode avançar para
+outro mod") está **`SUPERSEDED`**. A versão `1.0.0` não é mais
+considerada final. A tag local `v1.0.0` (nunca publicada remotamente) foi
+removida; o estado atual foi republicado como **`1.0.0-beta.1`**
+(`minecraft-b1.7.3-harvester` tag `v1.0.0-beta.1`, commit
+`e71d9b849ebb279600d81ba596df69d727da6753`; JAR
+`harvester-b1.7.3-1.0.0-beta.1.jar`, SHA-256
+`7a2dd72e286cd64acc10ef36979015f9e4e35029654e247fa914da80ada78e61`), na
+mesma sessão em que foi publicada no GitHub como pre-release.
+
+Não superado por esta reabertura: os 221 testes automatizados, a
+evidência técnica (`CLM-0030`/`EXP-0012`, tranche 3), e a ADR 0002
+(`Accepted`, Revision 5) — todos permanecem válidos. Superado
+exclusivamente: a conclusão de que essa era a versão **final/estável** e
+de que o programa poderia avançar para outro mod. Ver
+`minecraft-b1.7.3-harvester/docs/PRE_RELEASE_HANDOFF.md` para o backlog
+completo de ajustes obrigatórios antes de uma versão `1.0.0` final —
+resumido em "## Próxima etapa técnica" abaixo.
 
 ## Concluído
 
@@ -69,10 +73,17 @@ para outro mod.**
   multiplayer): implementada e validada, 221 testes, 0 falhas
   (`CLM-0030`, `EXP-0012`); ADR 0002 aceita (`Revision 5`); commitada em
   `minecraft-b1.7.3-harvester` `3d590bbd5fa6b91beb23ea43c3c078018ab706ad`;
-- **Harvester 1.0.0 lançado**: commit de release
-  `338b36f5ac19678d404117cb4a20f99ad0625d94`, tag local `v1.0.0`, JAR
-  `harvester-b1.7.3-1.0.0.jar` (SHA-256
-  `9a6a58825619ca5d2053c121836f27f97a866c65f31274e7535468a2f3c22fb7`).
+- **Harvester 1.0.0 lançado localmente** (designação de release final
+  posteriormente `SUPERSEDED` — ver seção no topo deste documento):
+  commit `338b36f5ac19678d404117cb4a20f99ad0625d94`, tag local `v1.0.0`
+  (removida), JAR `harvester-b1.7.3-1.0.0.jar` (SHA-256
+  `9a6a58825619ca5d2053c121836f27f97a866c65f31274e7535468a2f3c22fb7`);
+- **Harvester republicado e publicado no GitHub como `1.0.0-beta.1`**:
+  commit `e71d9b849ebb279600d81ba596df69d727da6753`, tag `v1.0.0-beta.1`,
+  JAR `harvester-b1.7.3-1.0.0-beta.1.jar` (SHA-256
+  `7a2dd72e286cd64acc10ef36979015f9e4e35029654e247fa914da80ada78e61`); 221
+  testes, 0 falhas; `docs/PRE_RELEASE_HANDOFF.md` criado, registrando o
+  backlog obrigatório antes de uma versão `1.0.0` final.
 
 ## Correção documental imediata
 
@@ -88,29 +99,57 @@ Antes de programar:
 3. revisar o diff;
 4. confirmar o status atual da ADR 0002 (`Accepted`, Revision 5, desde
    2026-07-22 — não presumir `Proposed` de memória);
-5. fazer commits locais, sem push.
+5. fazer commits locais; push somente mediante autorização explícita do
+   proprietário para a tarefa específica em questão (ex.: a publicação
+   de `1.0.0-beta.1` nesta mesma sessão foi explicitamente autorizada —
+   isso não generaliza para push automático em sessões futuras).
 
 ## Próxima etapa técnica
 
-Nenhuma. Harvester está concluído para a versão inicial (`1.0.0`); todas
-as três tranches de multiplayer opcional estão implementadas, validadas,
-e registradas (`CLM-0025`, `CLM-0028`, `CLM-0030`); ADR 0002 e ADR 0004
-estão ambas `Accepted`. A lacuna de `STRONG_INFERENCE` em troca de
-dimensão (`CLM-0029`) permanece como melhoria não bloqueadora — pode ser
-fechada com observação de runtime manual direta em uma sessão futura,
-quando conveniente, sem bloquear o avanço do programa para outro mod.
+Reaberta nesta sessão. Backlog obrigatório antes de uma versão `1.0.0`
+final poder ser declarada (detalhe completo em
+`minecraft-b1.7.3-harvester/docs/PRE_RELEASE_HANDOFF.md`; **nenhum item
+abaixo está planejado em detalhe arquitetural** — cada um precisa de sua
+própria decisão de design antes de qualquer implementação começar, sem
+exceção):
 
-Lacunas pontuais que não bloqueiam nem exigem retrabalho, movidas para
-backlog não bloqueador: cadeia multibloco de lápis, participação
-independente de redstone apagada, e drops confirmados por log
-(`CLM-0022`); rate limit de ativação multiplayer configurável (hoje
-fixo em 4/s); GUI de configuração; servidor dedicado em instalação
-limpa fora do Loom; e o achado negativo `CLM-0026` (cliente vanilla não
-completa login num servidor StationAPI atual) — dependência externa da
-StationAPI, fora do escopo de correção deste repositório. A matriz de
-compatibilidade multiplayer está completa e
-validada (`CLM-0025`, `CLM-0026`, `CLM-0027`) — não bloqueia nem exige
-retrabalho antes de iniciar o próximo marco.
+1. investigar e implementar integração adequada com a solução de
+   configuração gráfica disponível para Babric/StationAPI (ativação,
+   tecla configurável, limites, categorias, configurações relevantes);
+2. consolidar os drops da cadeia — combinar pilhas compatíveis, respeitar
+   o tamanho máximo normal, surgir no bloco originalmente quebrado pelo
+   jogador, preservando o cálculo vanilla de drop por bloco;
+3. exigir ferramenta correspondente — troncos somente com machado, mão
+   não ativa a cadeia de árvores;
+4. permitir habilitar/desabilitar categorias e blocos específicos
+   individualmente;
+5. adicionar terra e cascalho subterrâneos, somente com pá — detecção de
+   subsolo ainda sem decisão arquitetural;
+6. adicionar folhas, somente com tesoura;
+7. adicionar plantações completamente maduras, somente com enxada, nunca
+   imaturas;
+8. auditar outros gaps realmente relevantes antes da versão estável, sem
+   expansão arbitrária de escopo.
+
+Trabalho técnico já concluído e **não reaberto** por esta lista: as três
+tranches de multiplayer opcional (`CLM-0025`, `CLM-0028`, `CLM-0030`);
+ADR 0002 e ADR 0004, ambas `Accepted`. A lacuna de `STRONG_INFERENCE` em
+troca de dimensão (`CLM-0029`) permanece como melhoria não bloqueadora —
+pode ser fechada com observação de runtime manual direta quando
+conveniente, sem bloquear os itens acima.
+
+Lacunas pontuais que não bloqueiam nem exigem retrabalho, permanecendo em
+backlog não bloqueador (distinto do backlog obrigatório acima): cadeia
+multibloco de lápis, participação independente de redstone apagada, e
+drops confirmados por log via assert automatizado (`CLM-0022`); servidor
+dedicado em instalação limpa fora do Loom; e o achado negativo
+`CLM-0026` (cliente vanilla não completa login num servidor StationAPI
+atual) — dependência externa da StationAPI, fora do escopo de correção
+deste repositório. O rate limit de ativação multiplayer configurável
+(hoje fixo em 4/s) pode naturalmente ser resolvido junto do item 1
+acima. A matriz de compatibilidade multiplayer está completa e validada
+(`CLM-0025`, `CLM-0026`, `CLM-0027`) — não bloqueia nem exige retrabalho
+antes do backlog acima.
 
 ## Pendências não bloqueadoras
 
@@ -120,16 +159,24 @@ retrabalho antes de iniciar o próximo marco.
 
 ## Proibições
 
-- sem push (nenhum push foi feito na release `1.0.0`; a tag local
-  `v1.0.0` e o commit de release existem apenas localmente);
-- sem rebase/amend;
-- sem gameplay além do que já está implementado, validado, e lançado na
-  versão `1.0.0` (mineração em veios singleplayer, e multiplayer
-  opcional completo — descoberta de suporte, ativação por jogador, e
-  execução server-authoritative da cadeia de quebra, tranches 1–3) sem
-  nova aprovação explícita da próxima etapa;
-- sem GUI de configuração (configuração via arquivo já implementada e
-  validada, `CLM-0021`/`CLM-0022`);
+- sem push além do explicitamente autorizado para a publicação de
+  `1.0.0-beta.1` nesta sessão (branch `port/stationapi-v2` e tag
+  `v1.0.0-beta.1` do Harvester; `main` da governança) — sessões futuras
+  precisam de nova autorização explícita para qualquer push adicional;
+- nunca recriar ou publicar a tag `v1.0.0` — foi removida por não
+  representar mais a versão final; a próxima tag estável, quando
+  autorizada, deve ser uma versão nova (ex.: `1.0.0` novamente só após o
+  backlog abaixo, ou uma numeração posterior);
+- sem force-push, sem rebase/amend;
+- sem implementar qualquer item do backlog obrigatório listado em
+  "## Próxima etapa técnica" (integração de configuração gráfica,
+  consolidação de drops, gate de ferramenta para troncos, toggles por
+  categoria/bloco, terra/cascalho, folhas, plantações maduras) sem antes
+  passar por uma decisão de design explícita para aquele item
+  especificamente — nenhum foi arquiteturalmente planejado ainda;
+- sem gameplay além do que já está implementado e validado (mineração em
+  veios singleplayer, e multiplayer opcional completo — tranches 1–3)
+  sem nova aprovação explícita;
 - sem workaround de código para o NPE de autenticação vanilla sob
   `online-mode=true` (`CLM-0024`) ou para a lacuna de compatibilidade
   vanilla-cliente identificada em `CLM-0026` — ambos são comportamento
