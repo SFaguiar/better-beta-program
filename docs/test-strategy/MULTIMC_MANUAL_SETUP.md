@@ -1,6 +1,12 @@
 # MultiMC manual setup and qualification
 
-Do not use Prism Launcher and do not modify an existing instance in place.
+Do not use Prism Launcher for this qualification procedure. The evidence
+and instructions in this document are specifically based on MultiMC.
+Prism Launcher is not currently used or qualified by this procedure,
+although it may be evaluated separately as an optional launcher in the
+future; results produced on Prism must not be treated as automatically
+equivalent to MultiMC evidence. Do not modify an existing instance in
+place.
 
 ## Local layout template
 
@@ -29,11 +35,29 @@ For every new instance:
 
 | Instance | Mods | Expected result |
 | --- | --- | --- |
-| `b1.7.3 - Babric Clean` | Loader only | Main menu; no loader exception |
-| `b1.7.3 - StationAPI Baseline` | StationAPI 2.0.0-alpha.6.2 only | StationAPI initializes; no Mixin/metadata failure |
-| `b1.7.3 - Harvester Dev Test` | StationAPI plus current local Harvester artifact | Three minimal entrypoints log on their applicable sides; disposable worlds only |
+| `b1.7.3 - Babric Clean` | Loader only | Main menu; no loader exception. **PROVEN** (direct operator confirmation, 2026-07-16). |
+| `b1.7.3 - StationAPI Baseline` | StationAPI 2.0.0-alpha.6.2 only | StationAPI initializes; no Mixin/metadata failure. **PROVEN** (direct operator confirmation, 2026-07-16). |
+| `b1.7.3 - Harvester Dev Test` | StationAPI plus current local Harvester artifact | See entrypoint checklist below; disposable worlds only. **PENDING**. |
 | `b1.7.3 - Harvester Release Test` | StationAPI plus one checksum-identified candidate from clean files | No developer-cache dependency |
 | `b1.7.3 - Better Beta Compatibility` | Current qualified compatibility set | No keybind/config/Mixin conflict |
+
+### Entrypoint checklist per context (do not expect all three simultaneously)
+
+A given launch context only loads the entrypoints applicable to its side —
+never all three at once:
+
+```text
+Cliente MultiMC (b1.7.3 - Harvester Dev Test):
+- common entrypoint: esperado;
+- client entrypoint: esperado;
+- dedicated-server entrypoint: não esperado.
+
+Gradle/Loom runServer (evidência já preservada em
+minecraft-b1.7.3-harvester/docs/test-evidence/2026-07-16-runserver-runtime.md):
+- common entrypoint: esperado;
+- server entrypoint: esperado;
+- client entrypoint: não esperado.
+```
 
 Return instance name, Java test result, **Edit Instance → Version** component versions, and the sanitized `latest.log` segment from loader start through the expected state. Never return account files, tokens, usernames, or worlds.
 
