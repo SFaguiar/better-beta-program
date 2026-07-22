@@ -37,6 +37,7 @@ evidências.
 | CLM-0027 | Matriz final de compatibilidade multiplayer: um cliente StationAPI sem Harvester funciona normalmente contra um servidor CURRENT | `PROVEN_WITHIN_SCOPE` | `isModded()` prova presença da StationAPI, não do Harvester; `MessagePacket`/`MessageListenerRegistry` descartam identificador desconhecido silenciosamente; runtime real confirma login, ~93s de sessão normal, sem `Bad packet id`, desconexão auto-iniciada | [claims/CLM-0027.md](claims/CLM-0027.md) |
 | CLM-0028 | A tranche 2 de multiplayer opcional do Harvester (`harvester:active`, rate limit, lifecycle, observador de quebra) funciona corretamente | `PROVEN_WITHIN_SCOPE` | 194 testes automatizados; T1–T6 (T4 revalidado isoladamente, dois ciclos limpos); correção do hook de desconexão comum; observador sem alteração de comportamento; lifecycle por logout/kick/respawn/shutdown (troca de dimensão em `CLM-0029`) | [claims/CLM-0028.md](claims/CLM-0028.md) |
 | CLM-0029 | A limpeza de lifecycle da tranche 2 na troca de dimensão/mundo está correta, por inferência (unit test + inspeção de hook, não runtime manual direto) | `STRONG_INFERENCE` | `resetOnWorldChange` (unit test) mais leitura direta de `PlayerManagerLifecycleMixin#harvester$onDimensionChange` e do disassembly relatado de `changePlayerDimension`; sem observação de runtime manual dedicada | [claims/CLM-0029.md](claims/CLM-0029.md) |
+| CLM-0030 | A tranche 3 de multiplayer opcional do Harvester (execução server-authoritative da cadeia de quebra, guard de reentrância) funciona corretamente | `PROVEN_WITHIN_SCOPE` | 221 testes automatizados (27 novos/realocados); invariantes de arquitetura (`core`/`game` sem import de plataforma) reconfirmados; sessão guiada única de runtime (servidor dedicado + MultiMC) relida sem divergência, cadeia 5/5 `CHAIN_COMPLETED` sem exceções | [claims/CLM-0030.md](claims/CLM-0030.md) |
 
 ## Registros empíricos
 
@@ -53,6 +54,7 @@ evidências.
 | EXP-0009 | `CONTROLLED_EXPERIMENT` | Validação final de runtime da tranche 1 de multiplayer opcional (V1/V2) | `SUPPORTS` | [experiments/EXP-0009.md](experiments/EXP-0009.md) |
 | EXP-0010 | `CONTROLLED_EXPERIMENT` | Validação de compatibilidade: cliente StationAPI sem Harvester contra servidor CURRENT | `SUPPORTS` | [experiments/EXP-0010.md](experiments/EXP-0010.md) |
 | EXP-0011 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Revisão retrospectiva de runtime da tranche 2 de multiplayer opcional (`harvester:active`, rate limit, lifecycle, observer) | `SUPPORTS` | [experiments/EXP-0011.md](experiments/EXP-0011.md) |
+| EXP-0012 | `RETROSPECTIVE_EVIDENCE_REVIEW` | Revisão retrospectiva de runtime da tranche 3 de multiplayer opcional (execução server-authoritative da cadeia de quebra) | `SUPPORTS` | [experiments/EXP-0012.md](experiments/EXP-0012.md) |
 
 ## Discrepâncias
 

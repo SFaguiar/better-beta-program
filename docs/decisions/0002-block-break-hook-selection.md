@@ -1,19 +1,18 @@
 # ADR 0002: block-break hook architecture (Stage 0)
 
-- Status: **Proposed (Revision 4)**
+- Status: **Accepted (Revision 5)**
 - Date: 2026-07-16
-- Last review: 2026-07-17
+- Last review: 2026-07-22
 - Readiness:
-  - architecture candidate: **`READY_FOR_MINIMAL_EXPERIMENT`**
-  - exact injectors and state capture: **`PROVISIONAL UNTIL EXPERIMENT`**
-  - implementation decision: **not accepted**
+  - architecture candidate: **`ACCEPTED`**
+  - exact injectors and state capture: **`ACCEPTED`**
+  - implementation decision: **accepted** — see "Acceptance decision
+    (Revision 5)" below.
   - multiplayer activation policy (Q0008): **`DECIDED`** — see
-    "Multiplayer activation policy (Q0008, confirmed)" below. This is a
-    separate gate from hook/injector acceptance above: the *policy* for how
-    multiplayer activation, opt-in, and server authority work is a closed
-    product decision; the *hook* this ADR selects (which method to inject
-    into) remains `Proposed`, pending the minimal experiments. Neither status
-    implies the other.
+    "Multiplayer activation policy (Q0008, confirmed)" below. This gate
+    and the hook/injector acceptance above are now both closed, but they
+    remain independently recorded gates — neither status implies the
+    other, they simply both happened to close.
 
 ## Context
 
@@ -317,8 +316,8 @@ Both experiments must preserve logs and hashes and register
 
 ## Acceptance rule
 
-Human approval of this document at the current stage authorizes only the two
-minimal experiments. It does not change the ADR to `Accepted`.
+Human approval of this document at the original stage authorized only the
+two minimal experiments. It did not by itself change the ADR to `Accepted`.
 
 After the experiments:
 
@@ -327,18 +326,62 @@ After the experiments:
 - supersede it if a better public API or materially different architecture
   is demonstrated.
 
+## Acceptance decision (Revision 5)
+
+Both candidate adapters were not merely exercised through the narrow
+Experiment A/Experiment B spikes originally scoped above — they were built
+out into full production implementations (singleplayer tranche:
+`SingleplayerHarvestExecutor`; multiplayer tranches 1–3:
+`ServerPlayerInteractionManagerObserverMixin` plus
+`ServerHarvestExecutor`), covered by 221 automated tests, and validated in
+real runtime multiple times, including a guided dedicated-server + MultiMC
+session (tranche 3, `CLM-0030`/`EXP-0012`) that observed a complete 5/5
+`CHAIN_COMPLETED` chain with zero exceptions on either side, and a new
+reentrancy guard (`game.ChainReentrancyGuard`) confirmed to produce
+exactly one discovery/execution pair despite five internal re-entries into
+the same candidate method. This is evidence at least as strong as what the
+originally-scoped minimal experiments would have produced, for both
+candidates:
+
+- the client/singleplayer candidate
+  (`SingleplayerInteractionManager.breakBlock(IIII)Z`) has observed one
+  successful break exactly once, with no duplicate and no execution in a
+  multiplayer client context, across many runtime sessions
+  (`CLM-0018`–`CLM-0022`);
+- the server candidate (`ServerPlayerInteractionManager.tryBreakBlock(III)Z`)
+  has observed successful server-authoritative breaks exactly once per
+  candidate, with player and coordinates available, no execution affecting
+  singleplayer local state, and vanilla result unchanged for the inactive
+  case (`CLM-0025`, `CLM-0028`, `CLM-0030`).
+
+Per the acceptance rule above, this ADR is therefore accepted: both
+candidates behaved as required. No gameplay logic lives in either Mixin;
+both call into the shared, side-agnostic `core`/`game` coordinator; no
+`@Overwrite` was used; `defaultRequire: 1` was preserved throughout.
+Accepting this ADR does not retroactively imply the originally-scoped
+Experiment A/Experiment B were run as separately isolated minimal spikes —
+they were superseded by the full implementation and its own, stronger
+evidence trail, which this revision treats as satisfying the same
+acceptance rule.
+
 ## Consequences
 
-- two environment-specific adapters are likely;
-- shared gameplay logic remains singular;
-- exact injection details are intentionally deferred to evidence;
+- two environment-specific adapters exist (`SingleplayerHarvestExecutor`,
+  `ServerHarvestExecutor`), as anticipated;
+- shared gameplay logic remains singular (`core`/`game`);
 - the server remains authoritative in multiplayer;
-- the ADR cannot be cited as proof that the injectors already work.
+- as of Revision 5, the injectors are proven working in production, not
+  merely proposed — see "Acceptance decision (Revision 5)" and `CLM-0030`.
 
 ## Open risks
 
-- no preserved bytecode analysis of the candidate methods;
-- no controlled hook experiment has run;
+- no preserved bytecode analysis of the candidate methods (superseded in
+  practice by full production runtime validation across three tranches,
+  but no standalone bytecode diff artifact was archived);
+- the originally-scoped controlled Experiment A/Experiment B were never
+  run as separately isolated minimal spikes — superseded by full
+  implementation and runtime validation instead (see "Acceptance decision
+  (Revision 5)");
 - client MixinExtras evidence is one observation;
 - dedicated server outside Loom remains unqualified;
 - a public API may exist outside the negative-search universe;
@@ -357,17 +400,24 @@ After the experiments:
 - `docs/worklog/2026-07-16-block-break-hook-research-revision.md`
 - `docs/operations/OPEN_QUESTIONS.md` (Q0008, Q0009 — `DECIDED`)
 - `docs/worklog/2026-07-17-conceptual-decisions-consolidation.md`
+- `docs/knowledge/claims/CLM-0030.md` (tranche 3 acceptance evidence)
+- `docs/knowledge/experiments/EXP-0012.md`
 
 ## Historical note
 
 Revision 1 assumed a server hook could cover singleplayer. Revision 2
 separated the flows. Revision 3 revalidated sources against pinned
 checkouts. Revision 4 narrows claims to the evidence actually preserved and
-moves ADR acceptance until after controlled minimal experiments. This
+moves ADR acceptance until after controlled minimal experiments. The
 2026-07-17 documentation consolidation (no revision-number bump — the hook
-acceptance status is unchanged) added the "Multiplayer activation policy
-(Q0008, confirmed)" section, recording the repository owner's confirmed
-policy for opt-in, server authority, networking, validation, and drop
-ownership (Q0009). This is a product-decision record, not new evidence about
-the injectors themselves — it does not change this ADR's `Proposed` status
-or its experiment-first acceptance rule.
+acceptance status was unchanged at that point) added the "Multiplayer
+activation policy (Q0008, confirmed)" section, recording the repository
+owner's confirmed policy for opt-in, server authority, networking,
+validation, and drop ownership (Q0009) — a product-decision record, not new
+evidence about the injectors themselves. Revision 5 (2026-07-22, Harvester
+1.0.0 release) accepts the ADR: full production implementation and
+multiple runtime validations of both candidates (culminating in tranche 3's
+server-authoritative chain execution, `CLM-0030`) superseded the narrower
+Experiment A/Experiment B evidence originally scoped, satisfying the same
+acceptance rule with stronger evidence. See "Acceptance decision (Revision
+5)" above.

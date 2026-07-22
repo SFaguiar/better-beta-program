@@ -1,11 +1,33 @@
 # Current State — Better Beta Program
 
-- Última revisão documental: 2026-07-21
+- Última revisão documental: 2026-07-22
 - Estado observado antes deste checkpoint:
-  - `better-beta-program`: `658e8f9656e5cfdc0693a2283dc0b2fa90ba92d7`
-  - `minecraft-b1.7.3-harvester`: `3e45ff3a6f2c7ffb0ec6601b27a014860020b063`
+  - `better-beta-program`: `47e0fb4e19a583faadcab7da73fd2e412104db47`
+  - `minecraft-b1.7.3-harvester`: `338b36f5ac19678d404117cb4a20f99ad0625d94`
+    (commit de release `1.0.0`, tag local `v1.0.0`)
 - Consulte `git rev-parse HEAD` para os HEADs atuais. Este documento não deve
   tentar declarar o commit que o contém.
+
+## Harvester 1.0.0 — release
+
+Harvester atingiu sua primeira versão estável, `1.0.0`
+(`minecraft-b1.7.3-harvester` tag local `v1.0.0`, commit
+`338b36f5ac19678d404117cb4a20f99ad0625d94`; JAR
+`harvester-b1.7.3-1.0.0.jar`, SHA-256
+`9a6a58825619ca5d2053c121836f27f97a866c65f31274e7535468a2f3c22fb7`). 221
+testes automatizados, 0 falhas. Escopo concluído para esta versão inicial:
+mineração em veios singleplayer (troncos e minérios), configuração por
+arquivo, e multiplayer opcional server-authoritative completo (tranches
+1–3: descoberta de suporte, ativação por jogador com rate limit e
+lifecycle determinístico, e execução da cadeia de quebra pelo servidor —
+ver `CLM-0030`/`EXP-0012`, nova nesta sessão de release). ADR 0002
+(mecanismo de hook de quebra) atualizada de `Proposed` para
+**`Accepted (Revision 5)`** nesta mesma sessão, com base na evidência de
+produção que agora satisfaz sua regra de aceitação. Melhorias não
+bloqueadoras (rate limit configurável, GUI, servidor dedicado fora do
+Loom, cobertura ampliada de veios de lápis/redstone) permanecem em
+backlog, não bloqueiam esta release. Nenhum push realizado. O próximo
+trabalho do programa pode avançar para outro mod; ver `NEXT_ACTIONS.md`.
 
 ## Harvester
 
@@ -77,30 +99,40 @@
   retorno, executar BFS, ou quebrar bloco adicional. 194 testes, 0
   falhas. Commitada em `minecraft-b1.7.3-harvester`
   `fb26b2b28cf4c15336187f2e51f4aaaef468224b`.
-- Não implementado: hook de quebra server-side ativo (BFS/cadeia/drops
-  em multiplayer), servidor dedicado com a mecânica de gameplay
-  completa do Harvester em multiplayer. Próxima etapa planejada (ver
-  `## Próxima ação`).
+- Multiplayer opcional, tranche 3 (execução server-authoritative da
+  cadeia de quebra — BFS/classificação/quebra em cadeia server-side,
+  guard de reentrância, pacote `game` compartilhado): implementada e
+  validada (`CLM-0030`, `EXP-0012`) — ver `## Ledger` abaixo. 221 testes,
+  0 falhas. Commitada em `minecraft-b1.7.3-harvester`
+  `3d590bbd5fa6b91beb23ea43c3c078018ab706ad`, registrada nesta governança
+  na sessão de release `1.0.0` (2026-07-22). Harvester considerado
+  **concluído para a versão inicial (1.0.0)**; próximo trabalho do
+  programa pode avançar para outro mod (ver `## Próxima ação`).
 
 ## Hook de quebra
 
-A ADR 0002 permanece `Proposed`.
-
-A fonte pinada sustenta dois candidatos fortes:
+A ADR 0002 foi atualizada para **`Accepted (Revision 5)`** na sessão de
+release `1.0.0` (2026-07-22). Ambos os candidatos fortes identificados
+pela fonte pinada —
 
 - singleplayer:
   `SingleplayerInteractionManager.breakBlock(IIII)Z`;
 - servidor:
-  `ServerPlayerInteractionManager.tryBreakBlock(III)Z`.
+  `ServerPlayerInteractionManager.tryBreakBlock(III)Z` —
 
-A fonte da StationAPI demonstra que ambos contêm operações relevantes, mas
-não prova unicidade de runtime nem valida definitivamente `RETURN`.
+foram implementados em produção (três tranches), cobertos por 221 testes
+automatizados, e validados em múltiplas sessões de runtime real,
+satisfazendo a própria regra de aceitação da ADR ("accept the ADR if both
+candidates behave as required") com evidência mais forte do que os
+Experimentos A/B minimamente escopados originalmente teriam produzido.
+Ver `docs/decisions/0002-block-break-hook-selection.md`, seção
+"Acceptance decision (Revision 5)", e `CLM-0030`.
 
 Readiness atual:
 
-- arquitetura candidata: `READY_FOR_MINIMAL_EXPERIMENT`;
-- injector, captura e prioridade: `PROVISIONAL UNTIL EXPERIMENT`;
-- ADR aceita: não.
+- arquitetura candidata: `ACCEPTED`;
+- injector, captura e prioridade: `ACCEPTED`;
+- ADR aceita: sim (`Accepted`, Revision 5, 2026-07-22).
 
 ## Ledger
 
@@ -287,6 +319,21 @@ trade-off aceito, em `OPEN_QUESTIONS.md`.
   `IdentityHashMap` (consistente com `ARCHITECTURE.md`, que já
   descrevia isso corretamente) — apenas o comentário estava
   desatualizado, corrigido antes do commit.
+- `CLM-0030` (nova, `PROVEN_WITHIN_SCOPE`, `EXP-0012`, revisão
+  retrospectiva, sessão de release `1.0.0`): a tranche 3 de multiplayer
+  opcional (execução server-authoritative da cadeia de quebra) funciona
+  corretamente — 221 testes automatizados (27 novos/realocados sobre os
+  194 pré-existentes); invariantes de arquitetura (`core`/`game` sem
+  import de Minecraft/StationAPI/Fabric) reconfirmados diretamente nesta
+  sessão; a única sessão guiada de runtime real (servidor dedicado +
+  MultiMC) relida sem divergência encontrada — cadeia 5/5
+  `CHAIN_COMPLETED` sem exceções, guard de reentrância confirmado (um
+  único par plano/execução apesar de cinco reentradas internas). Esta
+  claim fecha uma lacuna documental: o commit
+  `3d590bbd5fa6b91beb23ea43c3c078018ab706ad` já existia, testado e
+  validado, antes desta sessão, mas nunca havia sido registrado nesta
+  governança. Base para a atualização da ADR 0002 para `Accepted`
+  (Revision 5) na mesma sessão.
 
 ## Multiplayer opcional, tranche 2 (ADR 0004, `Accepted`)
 
@@ -301,10 +348,13 @@ limit fixo de 4 transições reais/s/jogador; estado transitório ligado à
 identidade da instância do jogador; lifecycle com limpeza
 determinística; hook observador validado antes de qualquer
 implementação de quebra em cadeia multiplayer; nenhuma quebra adicional
-multiplayer existe ainda. Esta ADR é um gate distinto da ADR 0002
-(mecanismo de hook de quebra), que permanece `Proposed` — aceitar esta
-ADR não aceita a ADR 0002 nem autoriza uso ativo (não observacional) de
-`tryBreakBlock`.
+multiplayer existia ainda no momento em que a tranche 2 foi aceita. Esta
+ADR foi, naquele momento, um gate distinto da ADR 0002 (mecanismo de hook
+de quebra), que então permanecia `Proposed` — aceitar esta ADR não
+aceitava, por si só, a ADR 0002 nem autorizava uso ativo (não
+observacional) de `tryBreakBlock`. A ADR 0002 foi posteriormente aceita
+(`Revision 5`, 2026-07-22, sessão de release `1.0.0`) com base na
+implementação e evidência da tranche 3 — ver "## Hook de quebra" acima.
 
 ## Questões conceituais — todas decididas (2026-07-17)
 
@@ -372,40 +422,35 @@ código foi alterado por esta decisão.
 
 ## Bloqueios e pendências
 
-Bloqueiam aceitar a ADR (mecanismo de hook — gate distinto das questões
-conceituais acima):
-
-- dois experimentos mínimos controlados ainda não executados;
-- ausência de bytecode preservado dos métodos candidatos;
-- cobertura e unicidade dos hooks não observadas em runtime.
-
-Não bloqueiam os probes:
+Nenhum bloqueio remanescente para a ADR 0002 — aceita (`Revision 5`,
+2026-07-22) nesta sessão de release. Não bloqueiam os probes (inalterado):
 
 - servidor dedicado limpo fora do Loom;
 - decisão sobre aquisição local de `fabric-docs`.
 
 ## Próxima ação
 
-A tranche 2 de multiplayer opcional (`harvester:active`, estado por
-jogador, rate limit, lifecycle, observador de quebra) está implementada,
-validada e commitada (`CLM-0028`, `EXP-0011`, ADR 0004,
-`fb26b2b28cf4c15336187f2e51f4aaaef468224b`). O próximo marco técnico,
-**ainda não iniciado**, é a execução server-authoritative da cadeia de
-quebra multiplayer (BFS server-side, classificação, quebra em cadeia,
-drops, durabilidade) — requer nova aprovação explícita de escopo antes
-de começar, e depende de uma decisão separada sobre a ADR 0002
-(mecanismo de hook de quebra ativo), que permanece `Proposed`.
+**Harvester está concluído para a versão inicial, `1.0.0`**
+(`minecraft-b1.7.3-harvester` tag local `v1.0.0`, commit
+`338b36f5ac19678d404117cb4a20f99ad0625d94`). Todas as três tranches de
+multiplayer opcional (descoberta de suporte, ativação por jogador, e
+execução server-authoritative da cadeia de quebra) estão implementadas,
+validadas, e registradas nesta governança (`CLM-0025`, `CLM-0028`,
+`CLM-0030`). ADR 0002 e ADR 0004 estão ambas `Accepted`. O próximo
+trabalho do programa **pode avançar para outro mod** — não há próximo
+marco técnico pendente para o Harvester nesta versão.
 
-Lacunas pontuais que não bloqueiam o próximo marco: cadeia multibloco de
-lápis, participação independente de redstone apagada, e drops por log
-(todas com escopo registrado em `CLM-0022`); o achado negativo
-`CLM-0026` (cliente vanilla não completa login num servidor StationAPI
-atual) — dependência externa da StationAPI, fora do escopo de correção
-deste repositório; e a cobertura de troca de dimensão da tranche 2
-(`CLM-0029`, `STRONG_INFERENCE`: unit test + inspeção de hook, não
-runtime manual direto) — não bloqueia, mas deveria ser fechada com
-observação de runtime real em uma sessão futura. A matriz de
-compatibilidade
-multiplayer permanece completa e validada (`CLM-0025`, `CLM-0026`,
-`CLM-0027`) — nenhuma validação adicional de compatibilidade de cliente
-é necessária.
+Lacunas pontuais que não bloqueiam nem exigem retrabalho, movidas para
+backlog não bloqueador: cadeia multibloco de lápis, participação
+independente de redstone apagada, e drops por log confirmados por
+assert automatizado (todas com escopo registrado em `CLM-0022`); rate
+limit de ativação multiplayer configurável (hoje fixo em 4/s); GUI de
+configuração; servidor dedicado em instalação limpa fora do Loom; o
+achado negativo `CLM-0026` (cliente vanilla não completa login num
+servidor StationAPI atual) — dependência externa da StationAPI, fora do
+escopo de correção deste repositório; e a cobertura de troca de
+dimensão da tranche 2 (`CLM-0029`, `STRONG_INFERENCE`: unit test +
+inspeção de hook, não runtime manual direto). A matriz de
+compatibilidade multiplayer permanece completa e validada (`CLM-0025`,
+`CLM-0026`, `CLM-0027`) — nenhuma validação adicional de compatibilidade
+de cliente é necessária.

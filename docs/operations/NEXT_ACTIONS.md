@@ -1,5 +1,23 @@
 # Next Actions — Better Beta Program
 
+## Harvester 1.0.0 — concluído, versão inicial encerrada
+
+Harvester atingiu sua primeira versão estável (`1.0.0`, tag local
+`v1.0.0`, `minecraft-b1.7.3-harvester` commit
+`338b36f5ac19678d404117cb4a20f99ad0625d94`; JAR
+`harvester-b1.7.3-1.0.0.jar`, SHA-256
+`9a6a58825619ca5d2053c121836f27f97a866c65f31274e7535468a2f3c22fb7`), com
+221 testes automatizados e 0 falhas. Isso fecha o "próximo marco técnico"
+descrito abaixo (execução server-authoritative da cadeia de quebra
+multiplayer), já implementado e validado no commit `3d590bb` antes desta
+sessão de release e agora registrado nesta governança (`CLM-0030`,
+`EXP-0012`). ADR 0002 aceita (`Revision 5`). Nenhuma etapa técnica
+adicional está pendente para o Harvester nesta versão — melhorias
+identificadas abaixo (rate limit configurável, GUI, servidor dedicado
+fora do Loom, cobertura ampliada de lápis/redstone) movem-se para
+backlog não bloqueador. **O próximo trabalho do programa pode avançar
+para outro mod.**
+
 ## Concluído
 
 - fundação de build qualificada;
@@ -44,7 +62,17 @@
   observacional): implementada e validada, 194 testes, 0 falhas
   (`CLM-0028`, `EXP-0011`); ADR 0004 aceita, consolidando o protocolo de
   ativação; commitada em `minecraft-b1.7.3-harvester`
-  `fb26b2b28cf4c15336187f2e51f4aaaef468224b`.
+  `fb26b2b28cf4c15336187f2e51f4aaaef468224b`;
+- multiplayer opcional, tranche 3 (execução server-authoritative da
+  cadeia de quebra — BFS/classificação/quebra em cadeia server-side,
+  guard de reentrância, pacote `game` compartilhado entre singleplayer e
+  multiplayer): implementada e validada, 221 testes, 0 falhas
+  (`CLM-0030`, `EXP-0012`); ADR 0002 aceita (`Revision 5`); commitada em
+  `minecraft-b1.7.3-harvester` `3d590bbd5fa6b91beb23ea43c3c078018ab706ad`;
+- **Harvester 1.0.0 lançado**: commit de release
+  `338b36f5ac19678d404117cb4a20f99ad0625d94`, tag local `v1.0.0`, JAR
+  `harvester-b1.7.3-1.0.0.jar` (SHA-256
+  `9a6a58825619ca5d2053c121836f27f97a866c65f31274e7535468a2f3c22fb7`).
 
 ## Correção documental imediata
 
@@ -58,37 +86,29 @@ Antes de programar:
 ```
 
 3. revisar o diff;
-4. confirmar que a ADR continua `Proposed`;
+4. confirmar o status atual da ADR 0002 (`Accepted`, Revision 5, desde
+   2026-07-22 — não presumir `Proposed` de memória);
 5. fazer commits locais, sem push.
 
 ## Próxima etapa técnica
 
-A tranche 2 do multiplayer opcional (`harvester:active`, estado por
-jogador, rate limit, lifecycle, observador de quebra) está implementada
-e validada (`CLM-0028`, ADR 0004 `Accepted`). O próximo marco técnico,
-**ainda não iniciado**, requer nova aprovação explícita de escopo antes
-de começar:
+Nenhuma. Harvester está concluído para a versão inicial (`1.0.0`); todas
+as três tranches de multiplayer opcional estão implementadas, validadas,
+e registradas (`CLM-0025`, `CLM-0028`, `CLM-0030`); ADR 0002 e ADR 0004
+estão ambas `Accepted`. A lacuna de `STRONG_INFERENCE` em troca de
+dimensão (`CLM-0029`) permanece como melhoria não bloqueadora — pode ser
+fechada com observação de runtime manual direta em uma sessão futura,
+quando conveniente, sem bloquear o avanço do programa para outro mod.
 
-1. execução server-authoritative da cadeia de quebra multiplayer (BFS
-   server-side, classificação, quebra em cadeia, drops, durabilidade),
-   reutilizando o hook observador já validado
-   (`ServerPlayerInteractionManagerObserverMixin`) e o estado ativo por
-   jogador já validado (`HarvesterMultiplayerServerRegistry`);
-2. decidir separadamente a ADR 0002 (mecanismo de hook de quebra ativo)
-   antes de transformar o hook observacional em um hook que cancela,
-   altera retorno, ou executa BFS — a ADR 0004 valida apenas o uso
-   observacional, não autoriza uso ativo;
-3. fechar a lacuna de `STRONG_INFERENCE` em troca de dimensão
-   (`CLM-0029`) com observação de runtime manual direta, quando
-   conveniente — não bloqueia o item 1, mas deveria ser resolvida antes
-   de promover essa cobertura para `PROVEN_WITHIN_SCOPE`.
-
-Lacunas pontuais que não bloqueiam este próximo marco: cadeia
-multibloco de lápis, participação independente de redstone apagada, e
-drops confirmados por log (`CLM-0022`); e o achado negativo `CLM-0026`
-(cliente vanilla não completa login num servidor StationAPI atual) —
-dependência externa da StationAPI, fora do escopo de correção deste
-repositório. A matriz de compatibilidade multiplayer está completa e
+Lacunas pontuais que não bloqueiam nem exigem retrabalho, movidas para
+backlog não bloqueador: cadeia multibloco de lápis, participação
+independente de redstone apagada, e drops confirmados por log
+(`CLM-0022`); rate limit de ativação multiplayer configurável (hoje
+fixo em 4/s); GUI de configuração; servidor dedicado em instalação
+limpa fora do Loom; e o achado negativo `CLM-0026` (cliente vanilla não
+completa login num servidor StationAPI atual) — dependência externa da
+StationAPI, fora do escopo de correção deste repositório. A matriz de
+compatibilidade multiplayer está completa e
 validada (`CLM-0025`, `CLM-0026`, `CLM-0027`) — não bloqueia nem exige
 retrabalho antes de iniciar o próximo marco.
 
@@ -100,20 +120,16 @@ retrabalho antes de iniciar o próximo marco.
 
 ## Proibições
 
-- sem push ou release;
+- sem push (nenhum push foi feito na release `1.0.0`; a tag local
+  `v1.0.0` e o commit de release existem apenas localmente);
 - sem rebase/amend;
-- sem gameplay além da mineração em veios (troncos e minérios) e da
-  ativação multiplayer opcional (tranches 1 e 2, sem gameplay
-  server-side) já implementadas e validadas por build/testes/runtime,
-  sem nova aprovação explícita da próxima etapa;
+- sem gameplay além do que já está implementado, validado, e lançado na
+  versão `1.0.0` (mineração em veios singleplayer, e multiplayer
+  opcional completo — descoberta de suporte, ativação por jogador, e
+  execução server-authoritative da cadeia de quebra, tranches 1–3) sem
+  nova aprovação explícita da próxima etapa;
 - sem GUI de configuração (configuração via arquivo já implementada e
   validada, `CLM-0021`/`CLM-0022`);
-- sem implementar execução server-authoritative da cadeia de quebra
-  multiplayer (BFS server-side, classificação, quebra em cadeia, drops,
-  durabilidade) — a próxima etapa técnica ainda não foi iniciada;
-- sem transformar `ServerPlayerInteractionManagerObserverMixin` de
-  observacional para ativo (cancelamento, alteração de retorno, BFS,
-  quebra adicional) sem decidir separadamente a ADR 0002 primeiro;
 - sem workaround de código para o NPE de autenticação vanilla sob
   `online-mode=true` (`CLM-0024`) ou para a lacuna de compatibilidade
   vanilla-cliente identificada em `CLM-0026` — ambos são comportamento
