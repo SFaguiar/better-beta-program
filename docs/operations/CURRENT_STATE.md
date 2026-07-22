@@ -1,9 +1,9 @@
 # Current State — Better Beta Program
 
-- Última revisão documental: 2026-07-19
+- Última revisão documental: 2026-07-21
 - Estado observado antes deste checkpoint:
-  - `better-beta-program`: `7955146`
-  - `minecraft-b1.7.3-harvester`: `5011f0c`
+  - `better-beta-program`: `658e8f9656e5cfdc0693a2283dc0b2fa90ba92d7`
+  - `minecraft-b1.7.3-harvester`: `3e45ff3a6f2c7ffb0ec6601b27a014860020b063`
 - Consulte `git rev-parse HEAD` para os HEADs atuais. Este documento não deve
   tentar declarar o commit que o contém.
 
@@ -61,10 +61,26 @@
   `minecraft-b1.7.3-harvester/docs/ARCHITECTURE.md`. Nenhuma alteração de
   código foi necessária. Commitada em `minecraft-b1.7.3-harvester`
   `3e45ff3a6f2c7ffb0ec6601b27a014860020b063` (`docs`-only).
-- Não implementado: `harvester:active` (C2S), estado ativo por
-  jogador, hook de quebra server-side, BFS server-side, servidor
-  dedicado com a mecânica de gameplay do Harvester. Próxima etapa
-  planejada (ver `## Próxima ação`).
+- Multiplayer opcional, tranche 2 (`harvester:active` C2S, estado ativo
+  por jogador, rate limit, lifecycle determinístico, observador de
+  quebra server-side): implementada e validada (`CLM-0028`, `EXP-0011`,
+  ADR 0004 `Accepted`) — ver `## Ledger` abaixo. `harvester:active`
+  estrito (um booleano, sem campo extra); servidor autoritativo
+  (`isModded()` + `supportAnnounced` + `multiplayerAllowed` ao vivo);
+  estado por jogador em `HarvesterMultiplayerServerRegistry`
+  (`IdentityHashMap`, sem GC); rate limit fixo de 4 transições/s/jogador
+  (janela deslizante); quatro hooks de lifecycle determinísticos
+  (desconexão comum, kick, respawn, troca de dimensão) mais
+  encerramento do servidor; hook observador
+  (`ServerPlayerInteractionManagerObserverMixin` em
+  `tryBreakBlock(III)Z`) puramente observacional, sem cancelar, alterar
+  retorno, executar BFS, ou quebrar bloco adicional. 194 testes, 0
+  falhas. Commitada em `minecraft-b1.7.3-harvester`
+  `fb26b2b28cf4c15336187f2e51f4aaaef468224b`.
+- Não implementado: hook de quebra server-side ativo (BFS/cadeia/drops
+  em multiplayer), servidor dedicado com a mecânica de gameplay
+  completa do Harvester em multiplayer. Próxima etapa planejada (ver
+  `## Próxima ação`).
 
 ## Hook de quebra
 
@@ -247,6 +263,48 @@ trade-off aceito, em `OPEN_QUESTIONS.md`.
   terminologia de três vias (sem StationAPI / com StationAPI sem
   Harvester / com StationAPI e Harvester) em
   `minecraft-b1.7.3-harvester/docs/ARCHITECTURE.md`.
+- `CLM-0028` (nova, `PROVEN_WITHIN_SCOPE`, `EXP-0011`, revisão
+  retrospectiva): a tranche 2 de multiplayer opcional
+  (`harvester:active`, estado por jogador, rate limit, lifecycle,
+  observador de quebra) funciona corretamente — 194 testes
+  automatizados; T1–T6 relidos (não reexecutados nesta tarefa de
+  checkpoint), incluindo a correção do hook de desconexão comum
+  (`ServerPlayNetworkHandlerDisconnectMixin`, motivada por T6) e a
+  natureza puramente observacional do hook de quebra server-side (T5);
+  o relato original de T4 não cumpriu o roteiro literal (uma única
+  conexão confusa, já documentada como tal em `ARCHITECTURE.md`), e a
+  revalidação isolada subsequente produziu dois ciclos independentes,
+  cada um com exatamente 1 `true` aceito, 1 `false` aceito, 0
+  duplicatas, 0 rejeições, 0 avisos. `CLM-0029` (nova, `STRONG_INFERENCE`,
+  `EXP-0011`) isola separadamente a troca de dimensão, coberta apenas
+  por unit test e inspeção de hook, não por runtime manual direto —
+  mantida como claim distinta para preservar um único status
+  epistemológico por claim (`CLM-0028` não inclui a troca de dimensão em
+  seu próprio `PROVEN_WITHIN_SCOPE`). Uma correção textual foi feita
+  durante a auditoria desta tarefa: o Javadoc de
+  `ServerPlayerEntityDisconnectMixin` afirmava incorretamente que o
+  registro usava `WeakHashMap`; a classe real sempre usou
+  `IdentityHashMap` (consistente com `ARCHITECTURE.md`, que já
+  descrevia isso corretamente) — apenas o comentário estava
+  desatualizado, corrigido antes do commit.
+
+## Multiplayer opcional, tranche 2 (ADR 0004, `Accepted`)
+
+`docs/decisions/0004-multiplayer-activation-protocol.md` consolida o
+protocolo de ativação: multiplayer é opcional; mesmo JAR opera em
+client/server quando StationAPI está presente; servidor é autoridade;
+cliente envia somente um booleano de estado ativo, nunca coordenadas,
+plano de BFS, material, ferramenta, drops ou resultados; suporte é
+anunciado pelo servidor; ativação exige opt-in local por endpoint e
+permissão do servidor; default seguro `multiplayerAllowed=false`; rate
+limit fixo de 4 transições reais/s/jogador; estado transitório ligado à
+identidade da instância do jogador; lifecycle com limpeza
+determinística; hook observador validado antes de qualquer
+implementação de quebra em cadeia multiplayer; nenhuma quebra adicional
+multiplayer existe ainda. Esta ADR é um gate distinto da ADR 0002
+(mecanismo de hook de quebra), que permanece `Proposed` — aceitar esta
+ADR não aceita a ADR 0002 nem autoriza uso ativo (não observacional) de
+`tryBreakBlock`.
 
 ## Questões conceituais — todas decididas (2026-07-17)
 
@@ -328,32 +386,26 @@ Não bloqueiam os probes:
 
 ## Próxima ação
 
-A tranche 1 de multiplayer opcional (descoberta de suporte) está
-implementada, validada e commitada (`CLM-0025`, `EXP-0009`,
-`5011f0c4098ba3ddc4cdc5f23ac1c3ea77088153`). A próxima tranche, ainda
-não iniciada:
+A tranche 2 de multiplayer opcional (`harvester:active`, estado por
+jogador, rate limit, lifecycle, observador de quebra) está implementada,
+validada e commitada (`CLM-0028`, `EXP-0011`, ADR 0004,
+`fb26b2b28cf4c15336187f2e51f4aaaef468224b`). O próximo marco técnico,
+**ainda não iniciado**, é a execução server-authoritative da cadeia de
+quebra multiplayer (BFS server-side, classificação, quebra em cadeia,
+drops, durabilidade) — requer nova aprovação explícita de escopo antes
+de começar, e depende de uma decisão separada sobre a ADR 0002
+(mecanismo de hook de quebra ativo), que permanece `Proposed`.
 
-1. implementar `harvester:active` (C2S) — pacote cliente→servidor de
-   transição de estado, só após `SUPPORT_AVAILABLE_ENABLED`;
-2. criar o estado transitório por jogador (`Map<ServerPlayerEntity,
-   HarvesterPlayerState>`, identidade por instância, não `UUID` — ver
-   "Per-player server state (design)" em `ARCHITECTURE.md`);
-3. aplicar o rate limit fixo de 4 transições/s/jogador (já `DECIDED`,
-   não configurável nesta versão);
-4. validar a limpeza de lifecycle (login, disconnect, respawn,
-   mudança de dimensão) em runtime real;
-5. observar o hook `ServerPlayerInteractionManager.tryBreakBlock` (log
-   apenas, sem executar cadeia) — Spike 7 da lista "Minimal
-   experiments" em `ARCHITECTURE.md`, ainda não executado;
-6. criar a ADR dedicada de multiplayer somente após o hook de quebra
-   ser validado em runtime — ADR 0002 permanece como está até lá.
-
-Lacunas pontuais que não bloqueiam esta próxima tranche: cadeia
-multibloco de lápis, participação independente de redstone apagada, e
-drops por log (todas com escopo registrado em `CLM-0022`); e o achado
-negativo `CLM-0026` (cliente vanilla não completa login num servidor
-StationAPI atual) — dependência externa da StationAPI, fora do escopo
-de correção deste repositório. A matriz de compatibilidade multiplayer
-está agora completa e validada (`CLM-0025`, `CLM-0026`, `CLM-0027`) —
-nenhuma validação adicional de compatibilidade de cliente é necessária
-antes de iniciar a próxima tranche.
+Lacunas pontuais que não bloqueiam o próximo marco: cadeia multibloco de
+lápis, participação independente de redstone apagada, e drops por log
+(todas com escopo registrado em `CLM-0022`); o achado negativo
+`CLM-0026` (cliente vanilla não completa login num servidor StationAPI
+atual) — dependência externa da StationAPI, fora do escopo de correção
+deste repositório; e a cobertura de troca de dimensão da tranche 2
+(`CLM-0029`, `STRONG_INFERENCE`: unit test + inspeção de hook, não
+runtime manual direto) — não bloqueia, mas deveria ser fechada com
+observação de runtime real em uma sessão futura. A matriz de
+compatibilidade
+multiplayer permanece completa e validada (`CLM-0025`, `CLM-0026`,
+`CLM-0027`) — nenhuma validação adicional de compatibilidade de cliente
+é necessária.

@@ -37,7 +37,14 @@
   documentada em `ARCHITECTURE.md`; nenhuma alteração de código
   necessária; commitado como
   `minecraft-b1.7.3-harvester` `3e45ff3a6f2c7ffb0ec6601b27a014860020b063`
-  (`docs`-only).
+  (`docs`-only);
+- multiplayer opcional, tranche 2 (`harvester:active` C2S, estado ativo
+  por jogador, rate limit fixo de 4/s, lifecycle determinístico de
+  quatro hooks, observador de quebra server-side puramente
+  observacional): implementada e validada, 194 testes, 0 falhas
+  (`CLM-0028`, `EXP-0011`); ADR 0004 aceita, consolidando o protocolo de
+  ativação; commitada em `minecraft-b1.7.3-harvester`
+  `fb26b2b28cf4c15336187f2e51f4aaaef468224b`.
 
 ## Correção documental imediata
 
@@ -56,34 +63,34 @@ Antes de programar:
 
 ## Próxima etapa técnica
 
-A tranche 1 do multiplayer opcional (descoberta de suporte) está
-implementada e validada (`CLM-0025`). A próxima tranche, ainda não
-iniciada, requer nova aprovação explícita de escopo antes de começar:
+A tranche 2 do multiplayer opcional (`harvester:active`, estado por
+jogador, rate limit, lifecycle, observador de quebra) está implementada
+e validada (`CLM-0028`, ADR 0004 `Accepted`). O próximo marco técnico,
+**ainda não iniciado**, requer nova aprovação explícita de escopo antes
+de começar:
 
-1. implementar `harvester:active` (C2S) — pacote cliente→servidor de
-   transição de estado, só após `SUPPORT_AVAILABLE_ENABLED`;
-2. criar o estado transitório por jogador (`Map<ServerPlayerEntity,
-   HarvesterPlayerState>`, identidade por instância — decisão já
-   `PROVEN_WITHIN_SCOPE`, ver "Per-player server state (design)" em
-   `ARCHITECTURE.md`);
-3. aplicar o rate limit fixo de 4 transições/s/jogador (já `DECIDED`,
-   não configurável nesta versão);
-4. validar a limpeza de lifecycle (login, disconnect, respawn, mudança
-   de dimensão) em runtime real;
-5. observar o hook `ServerPlayerInteractionManager.tryBreakBlock`
-   (log apenas, sem executar cadeia) — Spike 7 da lista "Minimal
-   experiments" em `ARCHITECTURE.md`, ainda não executado;
-6. criar a ADR dedicada de multiplayer somente após o passo 5 ser
-   validado em runtime real — ADR 0002 permanece como está até lá.
+1. execução server-authoritative da cadeia de quebra multiplayer (BFS
+   server-side, classificação, quebra em cadeia, drops, durabilidade),
+   reutilizando o hook observador já validado
+   (`ServerPlayerInteractionManagerObserverMixin`) e o estado ativo por
+   jogador já validado (`HarvesterMultiplayerServerRegistry`);
+2. decidir separadamente a ADR 0002 (mecanismo de hook de quebra ativo)
+   antes de transformar o hook observacional em um hook que cancela,
+   altera retorno, ou executa BFS — a ADR 0004 valida apenas o uso
+   observacional, não autoriza uso ativo;
+3. fechar a lacuna de `STRONG_INFERENCE` em troca de dimensão
+   (`CLM-0029`) com observação de runtime manual direta, quando
+   conveniente — não bloqueia o item 1, mas deveria ser resolvida antes
+   de promover essa cobertura para `PROVEN_WITHIN_SCOPE`.
 
-Lacunas pontuais que não bloqueiam esta próxima tranche: cadeia
+Lacunas pontuais que não bloqueiam este próximo marco: cadeia
 multibloco de lápis, participação independente de redstone apagada, e
 drops confirmados por log (`CLM-0022`); e o achado negativo `CLM-0026`
 (cliente vanilla não completa login num servidor StationAPI atual) —
 dependência externa da StationAPI, fora do escopo de correção deste
 repositório. A matriz de compatibilidade multiplayer está completa e
 validada (`CLM-0025`, `CLM-0026`, `CLM-0027`) — não bloqueia nem exige
-retrabalho antes de iniciar a próxima tranche.
+retrabalho antes de iniciar o próximo marco.
 
 ## Pendências não bloqueadoras
 
@@ -96,17 +103,17 @@ retrabalho antes de iniciar a próxima tranche.
 - sem push ou release;
 - sem rebase/amend;
 - sem gameplay além da mineração em veios (troncos e minérios) e da
-  descoberta de suporte multiplayer (tranche 1, sem C2S) já
-  implementadas e validadas por build/testes/runtime, sem nova
-  aprovação explícita da próxima etapa;
+  ativação multiplayer opcional (tranches 1 e 2, sem gameplay
+  server-side) já implementadas e validadas por build/testes/runtime,
+  sem nova aprovação explícita da próxima etapa;
 - sem GUI de configuração (configuração via arquivo já implementada e
   validada, `CLM-0021`/`CLM-0022`);
-- sem implementar `harvester:active` (C2S), estado ativo por jogador,
-  hook de quebra server-side, ou BFS server-side — a próxima etapa
-  técnica lista a ordem de implementação exigida, ainda não iniciada;
-- sem mudar a ADR 0002 para `Accepted` antes do hook de quebra
-  server-side ser observado em runtime real (passo 5 da próxima etapa
-  técnica);
+- sem implementar execução server-authoritative da cadeia de quebra
+  multiplayer (BFS server-side, classificação, quebra em cadeia, drops,
+  durabilidade) — a próxima etapa técnica ainda não foi iniciada;
+- sem transformar `ServerPlayerInteractionManagerObserverMixin` de
+  observacional para ativo (cancelamento, alteração de retorno, BFS,
+  quebra adicional) sem decidir separadamente a ADR 0002 primeiro;
 - sem workaround de código para o NPE de autenticação vanilla sob
   `online-mode=true` (`CLM-0024`) ou para a lacuna de compatibilidade
   vanilla-cliente identificada em `CLM-0026` — ambos são comportamento
