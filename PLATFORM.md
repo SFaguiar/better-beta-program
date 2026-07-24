@@ -8,7 +8,15 @@
 - Java 17 selected explicitly per project and launcher instance.
 - Pinned Gradle Wrapper and compatible Loom/Ploceus plugin.
 - Sponge Mixin only where public APIs and events cannot provide a stable hook.
-- MultiMC for manual execution; Prism Launcher is unsupported for this program.
+- MultiMC is the Better Beta Program's current and officially documented
+  environment for manual execution, qualification, and evidence
+  collection. Prism Launcher is not currently used by the project; it may
+  be treated as an optional compatible alternative after separate
+  validation, but it is never a dependency, requirement, or replacement
+  for the documented MultiMC procedures (see
+  `docs/decisions/0003-module-autonomy-and-optional-companion.md`). Manual
+  installation and other Babric-compatible launchers remain equally
+  valid, and no launcher is a runtime dependency of any mod.
 
 Exact qualified versions, commits, licenses, and test evidence belong in `docs/research/PLATFORM_QUALIFICATION.md`. Dynamic versions, open ranges, `latest`, `+`, and snapshots are prohibited in reproducible builds.
 
