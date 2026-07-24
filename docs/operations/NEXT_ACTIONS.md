@@ -1,6 +1,31 @@
 # Next Actions — Better Beta Program
 
-## Harvester 1.0.0 — designação de release final `SUPERSEDED`; agora `1.0.0-beta.1`
+## Harvester `1.0.0` — release final publicada (2026-07-24)
+
+**Supera a seção seguinte** ("Harvester 1.0.0 — designação de release
+final `SUPERSEDED`; agora `1.0.0-beta.1`"). O backlog obrigatório de 8
+itens listado ali ("## Próxima etapa técnica" abaixo) foi implementado,
+testado (279 testes automatizados, 0 falhas), validado em runtime manual
+(10/10 `PASS`, conforme declarado pelo proprietário na autorização desta
+release), e publicado como a versão final `1.0.0`:
+
+- commit final de `main`: `932a6bfb7141a74fe70ad83461285e0310bf2a8c`;
+- tag `v1.0.0`; GitHub Release:
+  https://github.com/SFaguiar/minecraft-b1.7.3-harvester/releases/tag/v1.0.0;
+- JAR `harvester-b1.7.3-1.0.0.jar`, SHA-256
+  `15d5de139fa02b8b4a96b7c1716a322ec833e0602014645f3d207cb6bbe686ef`;
+- licença `0BSD` para o código próprio, autorizada pelo proprietário
+  (`docs/decisions/0004-ownership-and-0bsd-authorization.md`);
+- `v1.0.0-beta.1` (tag e prerelease) preservada sem alteração.
+
+Nenhum item do backlog obrigatório abaixo permanece pendente. As
+proibições de push/tag/release desta seção que se referiam
+especificamente a essa `1.0.0` pendente estão satisfeitas por esta
+publicação, explicitamente autorizada pelo proprietário para esta tarefa
+— isso não generaliza para pushes, tags, ou releases futuras sem nova
+autorização explícita.
+
+## Harvester 1.0.0 — designação de release final `SUPERSEDED`; agora `1.0.0-beta.1` (histórico, ver seção acima)
 
 A entrada anterior desta seção ("Harvester atingiu sua primeira versão
 estável `1.0.0`... o próximo trabalho do programa pode avançar para
@@ -84,6 +109,14 @@ resumido em "## Próxima etapa técnica" abaixo.
   `7a2dd72e286cd64acc10ef36979015f9e4e35029654e247fa914da80ada78e61`); 221
   testes, 0 falhas; `docs/PRE_RELEASE_HANDOFF.md` criado, registrando o
   backlog obrigatório antes de uma versão `1.0.0` final.
+- **Backlog obrigatório de 8 itens implementado, testado, e publicado
+  como a release final `1.0.0`** (2026-07-24, ver seção no topo deste
+  documento): commit final de `main`
+  `932a6bfb7141a74fe70ad83461285e0310bf2a8c`, tag `v1.0.0`, JAR
+  `harvester-b1.7.3-1.0.0.jar` (SHA-256
+  `15d5de139fa02b8b4a96b7c1716a322ec833e0602014645f3d207cb6bbe686ef`); 279
+  testes, 0 falhas; 10/10 gate de runtime manual `PASS`; licença `0BSD`
+  autorizada pelo proprietário; `v1.0.0-beta.1` preservada sem alteração.
 
 ## Correção documental imediata
 
@@ -104,9 +137,14 @@ Antes de programar:
    de `1.0.0-beta.1` nesta mesma sessão foi explicitamente autorizada —
    isso não generaliza para push automático em sessões futuras).
 
-## Próxima etapa técnica
+## Próxima etapa técnica (histórico — backlog concluído em 2026-07-24)
 
-Reaberta nesta sessão. Backlog obrigatório antes de uma versão `1.0.0`
+**Este backlog de 8 itens foi concluído, testado, e publicado como a
+release final `1.0.0` em 2026-07-24 (ver seção no topo deste
+documento).** Lista preservada abaixo como registro histórico do
+planejamento original — nenhum item permanece pendente.
+
+Backlog obrigatório antes de uma versão `1.0.0`
 final poder ser declarada (detalhe completo em
 `minecraft-b1.7.3-harvester/docs/PRE_RELEASE_HANDOFF.md`; **nenhum item
 abaixo está planejado em detalhe arquitetural** — cada um precisa de sua
@@ -159,21 +197,28 @@ antes do backlog acima.
 
 ## Proibições
 
-- sem push além do explicitamente autorizado para a publicação de
-  `1.0.0-beta.1` nesta sessão (branch `port/stationapi-v2` e tag
-  `v1.0.0-beta.1` do Harvester; `main` da governança) — sessões futuras
-  precisam de nova autorização explícita para qualquer push adicional;
-- nunca recriar ou publicar a tag `v1.0.0` — foi removida por não
-  representar mais a versão final; a próxima tag estável, quando
-  autorizada, deve ser uma versão nova (ex.: `1.0.0` novamente só após o
-  backlog abaixo, ou uma numeração posterior);
+- sem push além do explicitamente autorizado para a tarefa específica em
+  questão — cada sessão de push/release precisa da sua própria
+  autorização explícita do proprietário, sem generalização automática
+  para sessões futuras (a publicação de `1.0.0-beta.1` em 2026-07-22 e a
+  publicação da release final `1.0.0` em 2026-07-24, incluindo branch
+  `release/1.0.0`, PR, squash merge em `main`, e tag `v1.0.0`, foram cada
+  uma explicitamente autorizadas para aquela sessão específica);
+- **correção (2026-07-24)**: a proibição anterior de "nunca recriar a tag
+  `v1.0.0`" está superada — aplicava-se à tag local de uma release ainda
+  não publicada remotamente; a tag `v1.0.0` foi legitimamente criada e
+  publicada em 2026-07-24, sob autorização explícita do proprietário,
+  como a versão final real (backlog completo, 279 testes, gate manual
+  10/10). Não recriar nem mover `v1.0.0` novamente sem nova causa
+  documentada; `v1.0.0-beta.1` permanece intocada;
 - sem force-push, sem rebase/amend;
-- sem implementar qualquer item do backlog obrigatório listado em
-  "## Próxima etapa técnica" (integração de configuração gráfica,
-  consolidação de drops, gate de ferramenta para troncos, toggles por
-  categoria/bloco, terra/cascalho, folhas, plantações maduras) sem antes
-  passar por uma decisão de design explícita para aquele item
-  especificamente — nenhum foi arquiteturalmente planejado ainda;
+- o backlog obrigatório antigo listado em "## Próxima etapa técnica"
+  (integração de configuração gráfica, consolidação de drops, gate de
+  ferramenta para troncos, toggles por categoria/bloco, terra/cascalho,
+  folhas, plantações maduras) foi implementado e publicado em `1.0.0`
+  (2026-07-24) — esta proibição não se aplica mais a esses itens
+  especificamente; continua válida para qualquer gameplay **novo**, além
+  do já implementado e validado, sem nova aprovação explícita;
 - sem gameplay além do que já está implementado e validado (mineração em
   veios singleplayer, e multiplayer opcional completo — tranches 1–3)
   sem nova aprovação explícita;

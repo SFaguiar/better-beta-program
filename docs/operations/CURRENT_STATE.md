@@ -1,14 +1,56 @@
 # Current State — Better Beta Program
 
-- Última revisão documental: 2026-07-22 (sessão de reabertura pré-release)
+- Última revisão documental: 2026-07-24 (sessão de release final `1.0.0`)
 - Estado observado antes deste checkpoint:
-  - `better-beta-program`: `dec0fba7020a9e343f50911bb855ef90ba5c215d`
-  - `minecraft-b1.7.3-harvester`: `e71d9b849ebb279600d81ba596df69d727da6753`
-    (commit de pré-release `1.0.0-beta.1`, tag local `v1.0.0-beta.1`)
+  - `better-beta-program`: `864e96c7549fe773f2fc9242a9c885bb748f2507`
+  - `minecraft-b1.7.3-harvester`: `932a6bfb7141a74fe70ad83461285e0310bf2a8c`
+    (commit final de `main` após squash merge de `release: Harvester 1.0.0`,
+    tag `v1.0.0`)
 - Consulte `git rev-parse HEAD` para os HEADs atuais. Este documento não deve
   tentar declarar o commit que o contém.
 
-## Harvester 1.0.0 → 1.0.0-beta.1 — designação de release final `SUPERSEDED`
+## Harvester `1.0.0` — release final publicada (2026-07-24)
+
+**Supera a reabertura registrada na seção seguinte** ("Harvester 1.0.0 →
+1.0.0-beta.1 — designação de release final `SUPERSEDED`"): o backlog de 8
+itens obrigatórios listado naquela reabertura (integração de configuração
+gráfica, consolidação de drops, gate de ferramenta para troncos, toggles
+por categoria/bloco, terra/cascalho subterrâneos, folhas, plantações
+maduras, auditoria de gaps) foi implementado, testado, e publicado nesta
+sessão como a versão final `1.0.0` — não mais `1.0.0-beta.1`.
+
+- Commit final de `main`: `932a6bfb7141a74fe70ad83461285e0310bf2a8c`
+  (squash merge do PR
+  [#3](https://github.com/SFaguiar/minecraft-b1.7.3-harvester/pull/3),
+  "release: Harvester 1.0.0").
+- Tag anotada: `v1.0.0`, apontando exatamente para esse commit.
+- GitHub Release:
+  https://github.com/SFaguiar/minecraft-b1.7.3-harvester/releases/tag/v1.0.0
+  (não é prerelease, não é draft).
+- JAR: `harvester-b1.7.3-1.0.0.jar`, SHA-256
+  `15d5de139fa02b8b4a96b7c1716a322ec833e0602014645f3d207cb6bbe686ef`
+  (confirmado idêntico entre build local e asset remoto pelo digest
+  reportado pela própria API do GitHub).
+- 279 testes automatizados, 0 falhas (verificado nesta sessão, tanto no
+  commit de release quanto no commit final de `main` após o squash
+  merge).
+- Gate de runtime manual: 10 testes finais, todos `PASS`, sem ressalvas
+  (singleplayer, multiplayer, servidor dedicado) — conforme declarado
+  pelo proprietário na autorização desta release; não reexecutado por
+  este agente nesta sessão, que verificou apenas build, testes
+  automatizados, e conteúdo/hash do artefato.
+- Licença: código próprio do Harvester sob `0BSD`
+  (`minecraft-b1.7.3-harvester/LICENSE`,
+  `docs/decisions/0004-ownership-and-0bsd-authorization.md`); dependências
+  preservadas sob suas próprias licenças (`docs/LICENSE_AUDIT.md`). Ver
+  `Q0001` em `OPEN_QUESTIONS.md` (encerrada).
+- `Q0009` (`OPEN_QUESTIONS.md`): `SUPERSEDED` pela consolidação de drops
+  entregue nesta release.
+- `v1.0.0-beta.1` (tag e GitHub prerelease) preservada sem alteração —
+  não movida, não apagada.
+- Nenhum bloqueador conhecido para esta release.
+
+## Harvester 1.0.0 → 1.0.0-beta.1 — designação de release final `SUPERSEDED` (histórico, ver seção acima)
 
 **`SUPERSEDED`.** A seção abaixo ("Harvester 1.0.0 — release") e o worklog
 `docs/worklog/2026-07-22-harvester-1.0.0-release.md` registraram, na

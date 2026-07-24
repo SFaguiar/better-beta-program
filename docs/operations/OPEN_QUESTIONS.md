@@ -22,7 +22,7 @@ apoio à decisão, mas o campo `Estado` da questão em si usa `DECIDED`.
 
 | Questão | Estado | Decisão resumida |
 | --- | --- | --- |
-| `Q0001` | `DECIDED` | `0BSD` para código novo; release ainda `RELEASE_BLOCKED` pela auditoria de proveniência |
+| `Q0001` | `DECIDED` | `0BSD` para código novo; gate `RELEASE_BLOCKED` satisfeito e Harvester `1.0.0` publicado em 2026-07-24 — ver consolidação de 2026-07-24 abaixo |
 | `Q0002` | `DECIDED` | o limite (`maxChain`) inclui o bloco original |
 | `Q0003` | `DECIDED` | grupo semântico único `c:logs` |
 | `Q0004` | `DECIDED` | paridade exata de ordem com o flood fill do legado |
@@ -30,7 +30,7 @@ apoio à decisão, mas o campo `Estado` da questão em si usa `DECIDED`.
 | `Q0006` | `DECIDED` | grupo semântico `c:ores/lapis`, sem tratamento especial |
 | `Q0007` | `DECIDED` | uma operação de desgaste vanilla-equivalente por bloco adicional |
 | `Q0008` | `DECIDED` | multiplayer opt-in por servidor, padrão desativado, servidor autoritativo |
-| `Q0009` | `DECIDED` | drops individuais, produzidos exclusivamente pela autoridade do mundo |
+| `Q0009` | `SUPERSEDED` | substituída pela consolidação de drops na origem, implementada e publicada em `1.0.0` — ver consolidação de 2026-07-24 abaixo |
 | `Q0010` | `DECIDED` | `BlockTags.LOGS` (já implementado e testado em runtime) |
 | `Q0011` | `DECIDED` | `LegacyTwentySixNeighborhood` como padrão (já implementado e testado em runtime) |
 | `Q0012` | `DECIDED` (nova) | grupos de minério por `c:ores/<material>`, com fallback conservador |
@@ -40,6 +40,46 @@ listados em cada seção abaixo (auditoria de licença, implementação de
 networking/configuração/GUI, testes de runtime adicionais, servidor
 dedicado) são **gates de implementação, auditoria, integração, ou
 validação experimental** — não decisões de produto em aberto.
+
+---
+
+## Consolidação de 2026-07-24 — `Q0001` encerrada pela publicação de `v1.0.0`; `Q0009` substituída pela consolidação de drops
+
+Esta consolidação não reabre nem altera o texto histórico das seções
+`Q0001`/`Q0009` abaixo — preservado integralmente como registro do
+raciocínio original. Registra apenas o desfecho operacional de cada gate.
+
+**`Q0001` — encerrada.** O gate `RELEASE_BLOCKED` descrito na seção
+original está satisfeito pela combinação de: auditoria técnica de todo o
+histórico Git do repositório moderno (autoria única confirmada em todos
+os commits; nenhum marcador de decompilador, ofuscação MCP, ou copyright
+Mojang encontrado; nenhum asset Mojang presente); autorização explícita
+do proprietário (Samuel Aguiar), registrada em
+`minecraft-b1.7.3-harvester/docs/decisions/0004-ownership-and-0bsd-authorization.md`;
+aplicação da licença `0BSD` ao código próprio (`LICENSE`,
+`fabric.mod.json`, `README.md`, `LICENSES/README.md` — commit
+`release: prepare Harvester 1.0.0`); e publicação da release
+`v1.0.0` (tag e GitHub Release, commit final de `main`
+`932a6bfb7141a74fe70ad83461285e0310bf2a8c`). Esta auditoria é um
+inventário técnico, não uma certificação jurídica absoluta — dependências
+continuam sob suas próprias licenças (`docs/LICENSE_AUDIT.md`).
+
+**`Q0009` — `SUPERSEDED`.** A decisão original abaixo (drops individuais,
+sem consolidação, para preservar compatibilidade com mods) foi substituída
+pela implementação de consolidação de drops entregue e publicada em
+`1.0.0`: o cálculo vanilla de drop por bloco é preservado inalterado;
+apenas uma captura estreita (por operação, não global) intercepta as
+entidades de item já calculadas pela vanilla; a fusão respeita
+compatibilidade de stack (mesmo item/dados) e o limite normal de tamanho
+de stack, nunca inventando um teto maior; os drops surgem no bloco de
+origem que o jogador quebrou por mão; a limpeza do estado de captura
+ocorre em `finally`, garantindo remoção mesmo sob exceção; o comportamento
+final foi aprovado no gate de runtime manual (10/10, singleplayer e
+multiplayer, servidor autoritativo) desta mesma release. A autoridade do
+mundo sobre quebra e drops (servidor em multiplayer, processo local em
+singleplayer) descrita na seção original **não é alterada** — apenas
+*onde* os drops já calculados pela vanilla surgem passou a ser
+consolidado, nunca recalculado pelo Harvester.
 
 ---
 
